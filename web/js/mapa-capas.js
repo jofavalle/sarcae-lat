@@ -120,18 +120,25 @@ export function resumenCalor(geojson, punto) {
 }
 
 /**
- * Clases de igual ancho entre el mínimo y el máximo, con sus límites a una décima. Cada una va
- * de `desde` a `hasta` sin llegar, salvo la última, que llega: como los datos tienen una
- * décima, `hastaVisible` es la última décima que cae en la clase.
+ * Clases de igual ancho entre el mínimo y el máximo, con sus límites a una décima, como los
+ * datos. Son `n` como mucho, y menos si el rango no da para clases de una décima: con 30,0 y
+ * 30,3 °C salen tres. Los bordes no se repiten nunca, porque el `step` de MapLibre los pide
+ * estrictamente crecientes y, si no, rechaza el estilo entero (#117). Cada clase va de `desde`
+ * a `hasta` sin llegar, salvo la última, que llega: `hastaVisible` es la última décima que cae
+ * en la clase.
  */
 export function clasesCalor(min, max, n = CLASES_CALOR) {
-  if (!(max > min)) return [{ desde: min, hasta: max, hastaVisible: max }];
-  const bordes = Array.from({ length: n + 1 }, (_, i) => Math.round((min + ((max - min) * i) / n) * 10) / 10);
-  bordes[0] = min;
-  bordes[n] = max;
-  return bordes.slice(0, -1).map((desde, i) => {
-    const hasta = bordes[i + 1];
-    return { desde, hasta, hastaVisible: i === n - 1 ? hasta : Math.max(desde, Math.round(hasta * 10 - 1) / 10) };
+  const pasos = Math.min(n, Math.round((max - min) * 10));
+  if (!(pasos >= 1)) return [{ desde: min, hasta: max, hastaVisible: max }];
+  const bordes = Array.from({ length: pasos + 1 }, (_, i) => (i === 0 ? min : i === pasos ? max
+    : Math.round((min + ((max - min) * i) / pasos) * 10) / 10));
+  // Con pasos de una décima o más el redondeo no junta dos bordes; si aun así coincidieran, se
+  // queda uno.
+  const unicos = bordes.filter((b, i) => i === 0 || b > bordes[i - 1]);
+  return unicos.slice(0, -1).map((desde, i, lista) => {
+    const hasta = unicos[i + 1];
+    const ultima = i === lista.length - 1;
+    return { desde, hasta, hastaVisible: ultima ? hasta : Math.max(desde, Math.round(hasta * 10 - 1) / 10) };
   });
 }
 

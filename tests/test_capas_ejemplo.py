@@ -173,3 +173,57 @@ def test_un_calor_sin_ningun_dato_se_trata_como_si_faltara(tmp_path):
     assert r["lleno"]["mediana"] == valores[len(valores) // 2]
     assert r["lleno"]["escuela"]["t"] == leer(capas_ejemplo.ESQUEMA, RAIZ)["calor_landsat"]["t_superficie"]
     assert {"calor", "calor-sin-dato", "calor-escuela"} <= set(r["capasLleno"])
+
+
+@pytest.mark.skipif(NODE is None, reason="hace falta Node para importar el módulo del mapa")
+def test_las_clases_del_calor_no_repiten_borde_con_un_rango_pequeno(tmp_path):
+    # El caso de la revisión del #117: dos cuadros con dato, 30,0 y 30,3 °C, y el resto
+    # sin_dato. Con cinco clases redondeadas a una décima, dos bordes salían iguales, y MapLibre
+    # rechazaba el estilo entero.
+    calor = leer("calor.geojson")
+    for i, f in enumerate(calor["features"]):
+        f["properties"].update(t_superficie_c=[30.0, 30.3][i] if i < 2 else None,
+                               n_escenas=12 if i < 2 else 2, sin_dato=i >= 2)
+    errores = contrato.Errores()
+    contrato.validar_calor(errores, calor, "ejemplo", True, {})
+    assert errores.lista == []
+    (tmp_path / "calor.geojson").write_text(json.dumps(calor), encoding="utf-8")
+
+    modulo = (RAIZ / "web" / "js" / "mapa-capas.js").as_uri()
+    programa = f"""
+        import {{ readFileSync }} from "node:fs";
+        import {{ clasesCalor, estilo, resumenCalor }} from "{modulo}";
+        const calor = JSON.parse(readFileSync(process.argv[1], "utf8"));
+        const punto = {{ lat: {capas_ejemplo.LAT}, lon: {capas_ejemplo.LON} }};
+        const resumen = resumenCalor(calor, punto);
+        const capa = estilo({{
+          capas: {{ calorGeojson: calor }}, urls: {{}}, punto, sol: null, capa: "calor", vista: "2d",
+          calor: resumen,
+          colores: {{ fondo: "#000000", calor: ["#111111", "#222222", "#333333", "#444444", "#555555"] }},
+        }}).layers.find((l) => l.id === "calor");
+        // Todos los rangos de 0,0 a 30,0 °C, en décimas, desde tres mínimos.
+        const barrido = [27.5, 30.0, 33.7].flatMap((min) => Array.from({{ length: 301 }}, (_, d) => {{
+          const max = Math.round((min + d / 10) * 10) / 10;
+          return {{ min, max, d, clases: clasesCalor(min, max) }};
+        }}));
+        console.log(JSON.stringify({{ clases: resumen.clases, color: capa.paint["fill-color"], barrido }}));
+    """
+    salida = subprocess.run([NODE, "--input-type=module", "-e", programa, str(tmp_path / "calor.geojson")],
+                            capture_output=True, text=True, encoding="utf-8", check=True)
+    r = json.loads(salida.stdout)
+
+    # Tres clases de una décima, y los escalones del step, estrictamente crecientes.
+    assert [(c["desde"], c["hastaVisible"]) for c in r["clases"]] == [(30.0, 30.0), (30.1, 30.1), (30.2, 30.3)]
+    assert r["color"][0] == "step"
+    escalones = r["color"][3::2]
+    assert escalones == [30.1, 30.2]
+    assert all(a < b for a, b in zip(escalones, escalones[1:]))
+
+    # En cualquier rango: cinco clases como mucho, del mínimo al máximo, sin repetir borde.
+    for caso in r["barrido"]:
+        clases = caso["clases"]
+        desdes = [c["desde"] for c in clases]
+        assert len(clases) == max(1, min(5, caso["d"])), caso
+        assert desdes[0] == caso["min"] and clases[-1]["hasta"] == caso["max"], caso
+        assert all(a < b for a, b in zip(desdes, desdes[1:])), caso
+        assert all(c["desde"] <= c["hastaVisible"] <= c["hasta"] for c in clases), caso
