@@ -12,3 +12,158 @@
   border-color: CanvasText;
 }
 .avisos * { color: inherit; }
+
+/* #74: la ficha en papel, la que imprime src/imprimir.py en web/material/. Lleva el clima, el
+   recorrido en texto con sus preguntas, los límites, las fuentes con su URL escrita y el
+   glosario, en el registro de la URL. Deja fuera lo que solo se usa en pantalla: el lienzo, el
+   mapa, la maqueta y su escenario de lluvia hora a hora, los mandos, el panel del recorrido, el
+   asistente y los enlaces al propio material. Los colores siguen la regla de la #64: los del
+   sistema y mezclas de ellos, sin valores nuevos; el calor y el agua conservan los de
+   tokens.css, que solo pintan datos. */
+@media print {
+  @page {
+    size: letter;
+    margin: 12mm 14mm 14mm;
+    @bottom-right {
+      content: "Página " counter(page) " de " counter(pages);
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      font-size: 7.5pt;
+    }
+  }
+
+  /* Fondo claro y texto oscuro: los tokens de la dirección Noche, en tinta sobre papel. */
+  [data-direccion="noche"] {
+    color-scheme: light;
+    --fondo: Canvas;
+    --fondo-escena: Canvas;
+    --halo: none;
+    --superficie: Canvas;
+    --superficie-fuerte: Canvas;
+    --superficie-solida: Canvas;
+    --superficie-2: transparent;
+    --borde: color-mix(in srgb, CanvasText 22%, Canvas);
+    --borde-fuerte: color-mix(in srgb, CanvasText 55%, Canvas);
+    --sombra-panel: none;
+    --texto: CanvasText;
+    --texto-2: color-mix(in srgb, CanvasText 78%, Canvas);
+    --accion: CanvasText;
+    --accion-texto: Canvas;
+    --accion-suave: transparent;
+    --foco: CanvasText;
+  }
+
+  /* La escala de tokens.css va en rem: con la raíz a 9,25 pt, el cuerpo queda en 9,25 pt y la
+     nota en 7 pt, lo habitual en una hoja de clase. */
+  html { font-size: 9.25pt; }
+  html, body { background: Canvas; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Lo que no se imprime. */
+  .saltar,
+  .cabecera nav,
+  .eleccion .campo,
+  .entrada,
+  .lectura-hora,
+  .capa-info > .rotulo,
+  #ficha-lecturas,
+  .capa-info > .nota,
+  .lienzo,
+  #mapa,
+  #maqueta,
+  #recorrido-panel,
+  .mando,
+  .serie-tabla,
+  #recorrido .lluvia,
+  #preguntar,
+  #material { display: none !important; }
+
+  /* La cabecera y la primera parte: la marca, la escuela, el título y el registro. */
+  .cabecera { padding: 0 0 6pt; border-bottom: 1px solid var(--borde-fuerte); }
+  .avisos { margin: 8pt 0 0; }
+  .escenario {
+    display: block; min-height: 0; padding: 0; margin-top: 10pt;
+    background: none; border: 0;
+  }
+  .capa-info { gap: 4pt; }
+  .capa-info h1 { margin: 0; font-size: 1.5rem; }
+  /* El registro que se imprime, dicho en una línea: «Para quién es el texto: Docente». */
+  .eleccion fieldset.con-leyenda { display: flex; gap: 0.4em; align-items: baseline; }
+  .eleccion legend { float: left; margin: 0; }
+  .eleccion legend::after { content: ":"; }
+  .eleccion .segmentado { display: inline; padding: 0; border: 0; background: none; }
+  .eleccion .segmentado label:not(:has(input:checked)) { display: none; }
+  .eleccion .segmentado input:checked + span {
+    display: inline; padding: 0; background: none; color: var(--texto);
+    font-size: var(--t-rotulo); font-weight: 600;
+  }
+
+  /* Las secciones, a todo el ancho del papel y más juntas que en pantalla. En papel son
+     bloques y no rejillas: así lo que llevan dentro se reparte bien entre páginas. */
+  .seccion { display: block; max-width: none; margin: 0; padding: 10pt 0 0; }
+  .seccion > * + *, .lluvia > * + * { margin-top: 6pt; }
+  .seccion h2 { font-size: 1.35rem; }
+  .seccion h3 { margin-top: 4pt; }
+  .entradilla, .lista-limites, .glosario { max-width: none; }
+  .tabla th, .tabla td { padding-top: 3pt; padding-bottom: 3pt; }
+  .seccion .tabla tbody th { padding-top: 3pt; padding-bottom: 3pt; }
+
+  /* El clima: los gráficos se escalan al ancho del papel con su proporción, y la tabla de
+     meses va en cuatro columnas de tres meses, en orden por columnas. */
+  .graficos { gap: 6pt; }
+  .grafico .lamina, .lluvia-grafico .lamina { height: auto; overflow: visible; }
+  .serie { width: 100%; height: auto; }
+  .tabla-meses { max-width: none; display: grid; }
+  .tabla-meses caption { display: block; }
+  .tabla-meses thead { display: none; }
+  .tabla-meses tbody {
+    display: grid; grid-auto-flow: column;
+    grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, auto); column-gap: 18pt;
+  }
+  .tabla-meses tr { display: flex; justify-content: space-between; border-bottom: 1px solid var(--borde); }
+  .seccion .tabla-meses tbody th, .tabla-meses td { border: 0; padding: 2pt 0; }
+
+  /* El recorrido en texto: dos columnas de texto, que se leen de arriba abajo y no dejan el
+     hueco de una rejilla; cada parada entera en su columna, con el número al lado del título. */
+  .lista-paradas { display: block; columns: 2; column-gap: 18pt; }
+  .lista-paradas li { display: block; margin-bottom: 8pt; }
+  .lista-paradas li > * + * { margin-top: 3pt; }
+  .numero-grande {
+    float: left; width: 14pt; height: 14pt; margin: 0 5pt 0 0;
+    font-size: var(--t-nota); border: 1px solid var(--texto); background: none;
+  }
+  .lista-paradas h3 { margin: 0; font-size: var(--t-cuerpo); }
+  .lista-paradas p { color: var(--texto); }
+  .lista-paradas .pregunta-texto { clear: left; border-left-width: 2pt; }
+
+  /* Las fuentes, con su URL escrita detrás del nombre: en papel no se puede pulsar. La primera
+     columna se lleva el ancho, para que la URL quepa en una línea o dos. */
+  #fuentes .tabla { table-layout: fixed; }
+  #fuentes thead th:nth-child(1) { width: 60%; }
+  #fuentes thead th:nth-child(2) { width: 17%; }
+  #fuentes td a { color: var(--texto); text-decoration: none; }
+  #fuentes td a[href^="http"]::after {
+    content: " " attr(href);
+    font-family: var(--fuente-datos);
+    font-size: var(--t-nota);
+    color: var(--texto-2);
+    overflow-wrap: anywhere;
+  }
+  #fuentes td .secundario { font-size: var(--t-nota); }
+
+  /* El glosario, en dos columnas de texto y en letra pequeña: cada término en negrita y su
+     definición en la misma línea, que no se pueden separar entre columnas ni páginas. */
+  .glosario { display: block; columns: 2; column-gap: 18pt; font-size: var(--t-pequeno); }
+  .glosario dt, .glosario dd { display: inline; margin: 0; color: var(--texto); }
+  .glosario dt::after { content: ": "; }
+  .glosario dd::after { content: ""; display: block; height: 3pt; }
+
+  .pie { margin-top: 10pt; padding: 4pt 0 0; }
+  .pie p { max-width: none; }
+
+  /* Saltos de página limpios: un título no queda solo al pie, y una parada, un límite, una
+     fila, un término o un gráfico no se parten entre dos páginas. */
+  h1, h2, h3, caption, figcaption, .entradilla, .recorrido-titulo,
+  #limites-registro, #recorrido > .nota { break-after: avoid; }
+  .lista-paradas li, .lista-limites li, .grafico, tr, .nota { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+}
