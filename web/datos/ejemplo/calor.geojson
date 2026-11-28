@@ -1,0 +1,1256 @@
+{
+  "type": "FeatureCollection",
+  "metadatos": {
+    "contrato": 1,
+    "ejemplo": true,
+    "aviso": "Capas de ejemplo con cifras ficticias: un relieve sintético, con una ladera y una loma, y el esquema de una escuela tipo colocado en el punto del ejemplo. No son de ninguna escuela ni salen de NASADEM, Landsat, WorldCover ni Open Buildings.",
+    "generado": {
+      "utc": "2026-11-28T21:27:25+00:00",
+      "commit": "2603d7b4ef56bb9d9c48aa087d56179bcbaad60b",
+      "comando": "python -m src.capas_ejemplo"
+    },
+    "fuentes": [
+      {
+        "nombre": "SARCAE-LAT, capas de ejemplo del mapa",
+        "version": "1",
+        "licencia": "CC-BY-4.0",
+        "url": "https://github.com/jofavalle/sarcae-lat/blob/main/src/capas_ejemplo.py",
+        "atribucion": "Capas de ejemplo de SARCAE-LAT, con cifras ficticias"
+      },
+      {
+        "nombre": "Esquema de una escuela tipo, dibujo del equipo Itzpapálotl",
+        "version": "sha256:6b73aefb598c192bfc4864add216360682d3a5ec74c2985dfc0a9d1c42c5830d",
+        "licencia": "CC-BY-4.0",
+        "url": "https://github.com/jofavalle/sarcae-lat/blob/main/web/direcciones/escuela-esquema.json"
+      }
+    ],
+    "limite": "Ejemplo: temperaturas de superficie inventadas. Landsat estima la de techos y suelos cuando pasa el satélite, no la del aire."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 44.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.203236,
+              13.697738
+            ],
+            [
+              -89.202312,
+              13.697738
+            ],
+            [
+              -89.202312,
+              13.698643
+            ],
+            [
+              -89.203236,
+              13.698643
+            ],
+            [
+              -89.203236,
+              13.697738
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 46.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.202312,
+              13.697738
+            ],
+            [
+              -89.201387,
+              13.697738
+            ],
+            [
+              -89.201387,
+              13.698643
+            ],
+            [
+              -89.202312,
+              13.698643
+            ],
+            [
+              -89.202312,
+              13.697738
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 48.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.201387,
+              13.697738
+            ],
+            [
+              -89.200462,
+              13.697738
+            ],
+            [
+              -89.200462,
+              13.698643
+            ],
+            [
+              -89.201387,
+              13.698643
+            ],
+            [
+              -89.201387,
+              13.697738
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 49.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.200462,
+              13.697738
+            ],
+            [
+              -89.199538,
+              13.697738
+            ],
+            [
+              -89.199538,
+              13.698643
+            ],
+            [
+              -89.200462,
+              13.698643
+            ],
+            [
+              -89.200462,
+              13.697738
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 47.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.199538,
+              13.697738
+            ],
+            [
+              -89.198613,
+              13.697738
+            ],
+            [
+              -89.198613,
+              13.698643
+            ],
+            [
+              -89.199538,
+              13.698643
+            ],
+            [
+              -89.199538,
+              13.697738
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 45.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.198613,
+              13.697738
+            ],
+            [
+              -89.197688,
+              13.697738
+            ],
+            [
+              -89.197688,
+              13.698643
+            ],
+            [
+              -89.198613,
+              13.698643
+            ],
+            [
+              -89.198613,
+              13.697738
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 43.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.197688,
+              13.697738
+            ],
+            [
+              -89.196764,
+              13.697738
+            ],
+            [
+              -89.196764,
+              13.698643
+            ],
+            [
+              -89.197688,
+              13.698643
+            ],
+            [
+              -89.197688,
+              13.697738
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 42.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.203236,
+              13.698643
+            ],
+            [
+              -89.202312,
+              13.698643
+            ],
+            [
+              -89.202312,
+              13.699548
+            ],
+            [
+              -89.203236,
+              13.699548
+            ],
+            [
+              -89.203236,
+              13.698643
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 45.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.202312,
+              13.698643
+            ],
+            [
+              -89.201387,
+              13.698643
+            ],
+            [
+              -89.201387,
+              13.699548
+            ],
+            [
+              -89.202312,
+              13.699548
+            ],
+            [
+              -89.202312,
+              13.698643
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 49.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.201387,
+              13.698643
+            ],
+            [
+              -89.200462,
+              13.698643
+            ],
+            [
+              -89.200462,
+              13.699548
+            ],
+            [
+              -89.201387,
+              13.699548
+            ],
+            [
+              -89.201387,
+              13.698643
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 51.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.200462,
+              13.698643
+            ],
+            [
+              -89.199538,
+              13.698643
+            ],
+            [
+              -89.199538,
+              13.699548
+            ],
+            [
+              -89.200462,
+              13.699548
+            ],
+            [
+              -89.200462,
+              13.698643
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 48.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.199538,
+              13.698643
+            ],
+            [
+              -89.198613,
+              13.698643
+            ],
+            [
+              -89.198613,
+              13.699548
+            ],
+            [
+              -89.199538,
+              13.699548
+            ],
+            [
+              -89.199538,
+              13.698643
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 44.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.198613,
+              13.698643
+            ],
+            [
+              -89.197688,
+              13.698643
+            ],
+            [
+              -89.197688,
+              13.699548
+            ],
+            [
+              -89.198613,
+              13.699548
+            ],
+            [
+              -89.198613,
+              13.698643
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 41.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.197688,
+              13.698643
+            ],
+            [
+              -89.196764,
+              13.698643
+            ],
+            [
+              -89.196764,
+              13.699548
+            ],
+            [
+              -89.197688,
+              13.699548
+            ],
+            [
+              -89.197688,
+              13.698643
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 40.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.203236,
+              13.699548
+            ],
+            [
+              -89.202312,
+              13.699548
+            ],
+            [
+              -89.202312,
+              13.700452
+            ],
+            [
+              -89.203236,
+              13.700452
+            ],
+            [
+              -89.203236,
+              13.699548
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 43.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.202312,
+              13.699548
+            ],
+            [
+              -89.201387,
+              13.699548
+            ],
+            [
+              -89.201387,
+              13.700452
+            ],
+            [
+              -89.202312,
+              13.700452
+            ],
+            [
+              -89.202312,
+              13.699548
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 46.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.201387,
+              13.699548
+            ],
+            [
+              -89.200462,
+              13.699548
+            ],
+            [
+              -89.200462,
+              13.700452
+            ],
+            [
+              -89.201387,
+              13.700452
+            ],
+            [
+              -89.201387,
+              13.699548
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 47.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.200462,
+              13.699548
+            ],
+            [
+              -89.199538,
+              13.699548
+            ],
+            [
+              -89.199538,
+              13.700452
+            ],
+            [
+              -89.200462,
+              13.700452
+            ],
+            [
+              -89.200462,
+              13.699548
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 46.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.199538,
+              13.699548
+            ],
+            [
+              -89.198613,
+              13.699548
+            ],
+            [
+              -89.198613,
+              13.700452
+            ],
+            [
+              -89.199538,
+              13.700452
+            ],
+            [
+              -89.199538,
+              13.699548
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 42.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.198613,
+              13.699548
+            ],
+            [
+              -89.197688,
+              13.699548
+            ],
+            [
+              -89.197688,
+              13.700452
+            ],
+            [
+              -89.198613,
+              13.700452
+            ],
+            [
+              -89.198613,
+              13.699548
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 39.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.197688,
+              13.699548
+            ],
+            [
+              -89.196764,
+              13.699548
+            ],
+            [
+              -89.196764,
+              13.700452
+            ],
+            [
+              -89.197688,
+              13.700452
+            ],
+            [
+              -89.197688,
+              13.699548
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 38.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.203236,
+              13.700452
+            ],
+            [
+              -89.202312,
+              13.700452
+            ],
+            [
+              -89.202312,
+              13.701357
+            ],
+            [
+              -89.203236,
+              13.701357
+            ],
+            [
+              -89.203236,
+              13.700452
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 40.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.202312,
+              13.700452
+            ],
+            [
+              -89.201387,
+              13.700452
+            ],
+            [
+              -89.201387,
+              13.701357
+            ],
+            [
+              -89.202312,
+              13.701357
+            ],
+            [
+              -89.202312,
+              13.700452
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 44.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.201387,
+              13.700452
+            ],
+            [
+              -89.200462,
+              13.700452
+            ],
+            [
+              -89.200462,
+              13.701357
+            ],
+            [
+              -89.201387,
+              13.701357
+            ],
+            [
+              -89.201387,
+              13.700452
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 45.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.200462,
+              13.700452
+            ],
+            [
+              -89.199538,
+              13.700452
+            ],
+            [
+              -89.199538,
+              13.701357
+            ],
+            [
+              -89.200462,
+              13.701357
+            ],
+            [
+              -89.200462,
+              13.700452
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 43.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.199538,
+              13.700452
+            ],
+            [
+              -89.198613,
+              13.700452
+            ],
+            [
+              -89.198613,
+              13.701357
+            ],
+            [
+              -89.199538,
+              13.701357
+            ],
+            [
+              -89.199538,
+              13.700452
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 40.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.198613,
+              13.700452
+            ],
+            [
+              -89.197688,
+              13.700452
+            ],
+            [
+              -89.197688,
+              13.701357
+            ],
+            [
+              -89.198613,
+              13.701357
+            ],
+            [
+              -89.198613,
+              13.700452
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 37.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.197688,
+              13.700452
+            ],
+            [
+              -89.196764,
+              13.700452
+            ],
+            [
+              -89.196764,
+              13.701357
+            ],
+            [
+              -89.197688,
+              13.701357
+            ],
+            [
+              -89.197688,
+              13.700452
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 36.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.203236,
+              13.701357
+            ],
+            [
+              -89.202312,
+              13.701357
+            ],
+            [
+              -89.202312,
+              13.702262
+            ],
+            [
+              -89.203236,
+              13.702262
+            ],
+            [
+              -89.203236,
+              13.701357
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 38.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.202312,
+              13.701357
+            ],
+            [
+              -89.201387,
+              13.701357
+            ],
+            [
+              -89.201387,
+              13.702262
+            ],
+            [
+              -89.202312,
+              13.702262
+            ],
+            [
+              -89.202312,
+              13.701357
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 41.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.201387,
+              13.701357
+            ],
+            [
+              -89.200462,
+              13.701357
+            ],
+            [
+              -89.200462,
+              13.702262
+            ],
+            [
+              -89.201387,
+              13.702262
+            ],
+            [
+              -89.201387,
+              13.701357
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 42.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.200462,
+              13.701357
+            ],
+            [
+              -89.199538,
+              13.701357
+            ],
+            [
+              -89.199538,
+              13.702262
+            ],
+            [
+              -89.200462,
+              13.702262
+            ],
+            [
+              -89.200462,
+              13.701357
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 40.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.199538,
+              13.701357
+            ],
+            [
+              -89.198613,
+              13.701357
+            ],
+            [
+              -89.198613,
+              13.702262
+            ],
+            [
+              -89.199538,
+              13.702262
+            ],
+            [
+              -89.199538,
+              13.701357
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 38.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.198613,
+              13.701357
+            ],
+            [
+              -89.197688,
+              13.701357
+            ],
+            [
+              -89.197688,
+              13.702262
+            ],
+            [
+              -89.198613,
+              13.702262
+            ],
+            [
+              -89.198613,
+              13.701357
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "t_superficie_c": 36.0,
+        "n_escenas": 20,
+        "sin_dato": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.197688,
+              13.701357
+            ],
+            [
+              -89.196764,
+              13.701357
+            ],
+            [
+              -89.196764,
+              13.702262
+            ],
+            [
+              -89.197688,
+              13.702262
+            ],
+            [
+              -89.197688,
+              13.701357
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

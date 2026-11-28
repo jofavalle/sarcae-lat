@@ -1,0 +1,150 @@
+{
+  "type": "FeatureCollection",
+  "metadatos": {
+    "contrato": 1,
+    "ejemplo": true,
+    "aviso": "Capas de ejemplo con cifras ficticias: un relieve sintético, con una ladera y una loma, y el esquema de una escuela tipo colocado en el punto del ejemplo. No son de ninguna escuela ni salen de NASADEM, Landsat, WorldCover ni Open Buildings.",
+    "generado": {
+      "utc": "2026-11-28T21:27:25+00:00",
+      "commit": "2603d7b4ef56bb9d9c48aa087d56179bcbaad60b",
+      "comando": "python -m src.capas_ejemplo"
+    },
+    "fuentes": [
+      {
+        "nombre": "SARCAE-LAT, capas de ejemplo del mapa",
+        "version": "1",
+        "licencia": "CC-BY-4.0",
+        "url": "https://github.com/jofavalle/sarcae-lat/blob/main/src/capas_ejemplo.py",
+        "atribucion": "Capas de ejemplo de SARCAE-LAT, con cifras ficticias"
+      },
+      {
+        "nombre": "Esquema de una escuela tipo, dibujo del equipo Itzpapálotl",
+        "version": "sha256:6b73aefb598c192bfc4864add216360682d3a5ec74c2985dfc0a9d1c42c5830d",
+        "licencia": "CC-BY-4.0",
+        "url": "https://github.com/jofavalle/sarcae-lat/blob/main/web/direcciones/escuela-esquema.json"
+      }
+    ],
+    "limite": "Ejemplo: las líneas están dibujadas a mano sobre el esquema de una escuela tipo, no calculadas sobre un relieve. Muestran por dónde tendería a correr el agua y dónde tiende a juntarse; no simulan caudal ni profundidad."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escorrentia",
+        "acumulacion_celdas": 60
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.200185,
+            13.700098
+          ],
+          [
+            -89.200203,
+            13.700018
+          ],
+          [
+            -89.20024,
+            13.699946
+          ],
+          [
+            -89.200277,
+            13.699904
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escorrentia",
+        "acumulacion_celdas": 75
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.2,
+            13.700098
+          ],
+          [
+            -89.200028,
+            13.700018
+          ],
+          [
+            -89.200074,
+            13.699946
+          ],
+          [
+            -89.200111,
+            13.699904
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escorrentia",
+        "acumulacion_celdas": 55
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.199778,
+            13.700072
+          ],
+          [
+            -89.199834,
+            13.699982
+          ],
+          [
+            -89.199889,
+            13.699904
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "escorrentia",
+        "acumulacion_celdas": 210
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -89.199908,
+            13.6999
+          ],
+          [
+            -89.200333,
+            13.6999
+          ],
+          [
+            -89.200351,
+            13.699787
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tipo": "punto_bajo",
+        "relleno_m": 0.5,
+        "area_m2": 60
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.200351,
+          13.699783
+        ]
+      }
+    }
+  ]
+}

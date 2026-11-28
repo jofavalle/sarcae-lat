@@ -1,0 +1,65 @@
+{
+  "contrato": 1,
+  "ejemplo": true,
+  "aviso": "Capas de ejemplo con cifras ficticias: un relieve sintético, con una ladera y una loma, y el esquema de una escuela tipo colocado en el punto del ejemplo. No son de ninguna escuela ni salen de NASADEM, Landsat, WorldCover ni Open Buildings.",
+  "generado": {
+    "utc": "2026-11-28T21:27:25+00:00",
+    "commit": "2603d7b4ef56bb9d9c48aa087d56179bcbaad60b",
+    "comando": "python -m src.capas_ejemplo"
+  },
+  "fuentes": [
+    {
+      "nombre": "SARCAE-LAT, capas de ejemplo del mapa",
+      "version": "1",
+      "licencia": "CC-BY-4.0",
+      "url": "https://github.com/jofavalle/sarcae-lat/blob/main/src/capas_ejemplo.py",
+      "atribucion": "Capas de ejemplo de SARCAE-LAT, con cifras ficticias"
+    }
+  ],
+  "escuela": "ejemplo",
+  "granulos": [
+    "sintetico"
+  ],
+  "bounds": [
+    -89.205547,
+    13.694573,
+    -89.194453,
+    13.705427
+  ],
+  "minzoom": 13,
+  "maxzoom": 15,
+  "precision_m": 0.25,
+  "altitud_escuela_m": 412.3,
+  "punto": {
+    "lat": 13.7,
+    "lon": -89.2
+  },
+  "lado_km": 1.2,
+  "relieve": {
+    "ladera": {
+      "este": 0.035,
+      "norte": 0.05
+    },
+    "loma": {
+      "x": 320.0,
+      "y": 260.0,
+      "alto_m": 30.0,
+      "sigma_m": 130.0
+    }
+  },
+  "proyeccion": "EPSG:3857",
+  "codificacion": "terrarium",
+  "tamano_px": 256,
+  "elevacion_recorte_m": {
+    "min": 361,
+    "max": 468
+  },
+  "teselas": [
+    "13/2066/3781.png",
+    "14/4132/7562.png",
+    "15/8264/15124.png",
+    "15/8264/15125.png",
+    "15/8265/15124.png",
+    "15/8265/15125.png"
+  ]
+}

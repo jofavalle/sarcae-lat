@@ -298,6 +298,12 @@ mapa.
 - Las horas de los 12 meses suman el promedio anual de 1996–2025, y los 110 días sobre el p99
   de 1961–1990 dan 3,7 al año.
 - El ejemplo no está en `escuelas.json`: la interfaz lo abre con `?escuela=ejemplo`.
+- Las capas del mapa las escribe `python -m src.capas_ejemplo` (#66). El relieve es sintético:
+  una ladera que sube hacia el noreste y una loma al noreste de la escuela, en un recorte de
+  1,2 km de lado, con zum de 13 a 15. Su altura en el punto es la de `escuela.json`. Los
+  edificios, los cuadros de calor y las líneas de agua son los del esquema, colocados en el
+  punto. En las capas GeoJSON, `ejemplo` y `aviso` van en `metadatos`, con el resto de la
+  cabecera.
 
 ## El validador
 

@@ -1,0 +1,79 @@
+{
+  "contrato": 1,
+  "ejemplo": true,
+  "aviso": "Capas de ejemplo con cifras ficticias: un relieve sintético, con una ladera y una loma, y el esquema de una escuela tipo colocado en el punto del ejemplo. No son de ninguna escuela ni salen de NASADEM, Landsat, WorldCover ni Open Buildings.",
+  "generado": {
+    "utc": "2026-11-28T21:27:25+00:00",
+    "commit": "2603d7b4ef56bb9d9c48aa087d56179bcbaad60b",
+    "comando": "python -m src.capas_ejemplo"
+  },
+  "fuentes": [
+    {
+      "nombre": "SARCAE-LAT, capas de ejemplo del mapa",
+      "version": "1",
+      "licencia": "CC-BY-4.0",
+      "url": "https://github.com/jofavalle/sarcae-lat/blob/main/src/capas_ejemplo.py",
+      "atribucion": "Capas de ejemplo de SARCAE-LAT, con cifras ficticias"
+    },
+    {
+      "nombre": "Esquema de una escuela tipo, dibujo del equipo Itzpapálotl",
+      "version": "sha256:6b73aefb598c192bfc4864add216360682d3a5ec74c2985dfc0a9d1c42c5830d",
+      "licencia": "CC-BY-4.0",
+      "url": "https://github.com/jofavalle/sarcae-lat/blob/main/web/direcciones/escuela-esquema.json"
+    }
+  ],
+  "cobertura": {
+    "esquinas": [
+      [
+        -89.205548,
+        13.705428
+      ],
+      [
+        -89.194452,
+        13.705428
+      ],
+      [
+        -89.194452,
+        13.694572
+      ],
+      [
+        -89.205548,
+        13.694572
+      ]
+    ]
+  },
+  "clases": [
+    {
+      "clase": 10,
+      "nombre": "Arbolado",
+      "color": "#406857"
+    },
+    {
+      "clase": 30,
+      "nombre": "Pastos",
+      "color": "#536e50"
+    },
+    {
+      "clase": 40,
+      "nombre": "Cultivos",
+      "color": "#78784a"
+    },
+    {
+      "clase": 50,
+      "nombre": "Zona construida",
+      "color": "#738094"
+    }
+  ],
+  "landsat": {
+    "periodo": {
+      "desde": "2024-01-01",
+      "hasta": "2025-12-31"
+    },
+    "escenas": 20,
+    "hora_local": "10:15"
+  },
+  "edificios": {
+    "con_altura": 4,
+    "sin_altura": 0
+  }
+}
