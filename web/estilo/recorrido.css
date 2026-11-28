@@ -1,2 +1,38 @@
-/* Estilo de web/js/recorrido.js. Lo llena la orden #68; la #64 lo deja vacío y enlazado
-   desde index.html. Todo valor sale de tokens.css. */
+/* Estilo de web/js/recorrido.js: el panel del recorrido, su versión en texto y el escenario
+   de lluvia intensa. Todo valor sale de tokens.css; las listas de paradas y las tablas ya
+   están en base.css y ficha.css. */
+
+/* El panel: las paradas debajo de la cabecera, y la parada actual anunciada como rótulo. */
+#recorrido-panel .paradas { margin-bottom: var(--e-4); }
+.panel-anuncio { margin: 0 0 var(--e-1); color: var(--texto-2); }
+#panel-titulo { margin: 0 0 var(--e-2); }
+#recorrido-panel .panel-texto { margin-bottom: var(--e-4); }
+
+/* La versión en texto: el rótulo del registro entre la entradilla y las paradas. */
+.recorrido-titulo { margin-bottom: 0; }
+
+/* El escenario de lluvia. */
+.lluvia { display: grid; gap: var(--e-3); margin-top: var(--e-8); }
+.lluvia h3 { margin: 0; }
+.lluvia .campo { max-width: 22rem; }
+.lluvia-texto { max-width: 40rem; }
+
+.lluvia-grafico .lamina { height: 180px; overflow: hidden; }
+
+/* La hora actual no depende solo del color: la barra lleva contorno y la fila, negrita y
+   una marca. */
+.lluvia-serie .barras.lluvia rect.actual {
+  fill: var(--accion);
+  stroke: var(--accion);
+  stroke-width: 1.5;
+}
+.tabla-lluvia tr.actual th,
+.tabla-lluvia tr.actual td { font-weight: 600; color: var(--texto); }
+.tabla-lluvia tr.actual th::before { content: "▸ "; }
+.tabla-lluvia .fila-total th,
+.tabla-lluvia .fila-total td { border-top: 2px solid var(--borde-fuerte); font-weight: 600; }
+
+.tabla-lluvia { max-width: 24rem; }
+
+.lluvia-controles { align-items: center; flex-wrap: wrap; }
+.lluvia-controles .rotulo { margin: 0; min-width: 14rem; color: var(--texto-2); }
