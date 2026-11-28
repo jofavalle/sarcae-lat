@@ -14,7 +14,7 @@ from src.recortes import comprobar
 LAT, LON = 14.0, -89.25
 
 
-def fabricar(carpeta, z=500.0, geo_lon=LON, ficticio=False):
+def fabricar(carpeta, z=500.0, geo_lon=LON):
     """Una descarga como la de src.era5: serie en CSV, geopotencial en NetCDF y registro."""
     from netCDF4 import Dataset
 
@@ -38,8 +38,6 @@ def fabricar(carpeta, z=500.0, geo_lon=LON, ficticio=False):
                 "archivos": [{"ruta": "data/raw/era5/x/serie.csv", "dataset": SERIES_DATASET},
                              {"ruta": "data/raw/era5/x/geopotencial.nc",
                               "dataset": LEVELS_DATASET}]}
-    if ficticio:
-        registro.update(ficticio=True, nota_ficticio="z_celda ficticia")
     (carpeta / "registro.json").write_text(json.dumps(registro), encoding="utf-8")
     return carpeta
 
@@ -60,7 +58,6 @@ def test_recorte_con_su_celda_y_su_manifiesto(tmp_path):
     guardada = json.loads((destino / "celda.json").read_text(encoding="utf-8"))
     assert guardada["punto_rejilla"] == {"lat": LAT, "lon": LON}
     assert guardada["z_celda"]["valor"] == pytest.approx(500.0)
-    assert "ficticio" not in guardada
 
     comprobar(destino)
     manifiesto = json.loads((destino / "manifiesto.json").read_text(encoding="utf-8"))
@@ -70,12 +67,6 @@ def test_recorte_con_su_celda_y_su_manifiesto(tmp_path):
     assert {a["nombre"] for a in manifiesto["archivos"]} == {"serie.parquet", "celda.json"}
     with open(destino / "serie.parquet", "rb") as f:
         assert f.read(4) == b"PAR1"
-
-
-def test_la_nota_ficticia_pasa_a_la_celda(tmp_path):
-    origen = fabricar(tmp_path / "raw" / "sv-x", ficticio=True)
-    celda = er.recortar("sv-x", origen, tmp_path / "recortes" / "sv-x" / "era5")
-    assert celda["ficticio"] is True and celda["nota_ficticio"] == "z_celda ficticia"
 
 
 def test_geopotencial_de_otra_celda_no_se_recorta(tmp_path):

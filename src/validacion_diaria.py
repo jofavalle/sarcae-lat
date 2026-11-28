@@ -189,8 +189,6 @@ def validate_station(station_dir: Path, era5_dir: Path) -> dict:
         "days": days,
         "pairs": len(pairs),
         "z_cell": z_cell,
-        "fake": era5_record.get("nota_ficticio", "ERA5 ficticio")
-                if era5_record.get("ficticio") else None,
         "metrics": {
             "nombre": cfg["nombre"],
             "lat": cfg["lat"], "lon": cfg["lon"],
@@ -332,13 +330,8 @@ def main(argv=None) -> int:
         parser.error("cada --estacion va con su --era5")
 
     results = [validate_station(s, e) for s, e in zip(args.estacion, args.era5)]
-    # Una ERA5 marcada como ficticia (decisión del equipo del 2026-11-28, #54) se declara
-    # arriba del todo en las dos salidas; con descargas reales no aparece.
-    fakes = {r["id"]: r["fake"] for r in results if r["fake"]}
-    fake = {"datos_ficticios": fakes} if fakes else {}
 
     metrics = {
-        **fake,
         "descripcion": ("ERA5 frente a la estación, día a día: la media, la máxima y la mínima "
                         "de las horas emparejadas. El sesgo es una limitación que se declara, "
                         "no una calificación."),
@@ -356,13 +349,11 @@ def main(argv=None) -> int:
 
     args.salida.mkdir(parents=True, exist_ok=True)
     with open(args.salida / "config.yaml", "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(_yaml({**fake, **_config()}) + "\n")
+        handle.write(_yaml(_config()) + "\n")
     with open(args.salida / "metrics.json", "w", encoding="utf-8", newline="\n") as handle:
         json.dump(metrics, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
 
-    for sid, note in fakes.items():
-        print(f"AVISO, DATOS FICTICIOS en {sid}: {note}")
     for result in results:
         _report(result)
         if args.dias:

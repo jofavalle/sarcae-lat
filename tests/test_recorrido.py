@@ -76,16 +76,6 @@ def test_comprobar_compara_sin_el_bloque_generado(caso, capsys):
     assert "distinto en paradas" in capsys.readouterr().out
 
 
-def test_datos_ficticios_se_repiten_y_se_avisan(caso, capsys):
-    datos, ejecutar = caso
-    clima = _leer(datos / "clima.json")
-    clima["datos_ficticios"] = "Serie ficticia de prueba."
-    (datos / "clima.json").write_text(json.dumps(clima, ensure_ascii=False), encoding="utf-8")
-    assert ejecutar() == 0
-    assert _leer(datos / "recorrido.json")["datos_ficticios"] == "Serie ficticia de prueba."
-    assert "AVISO, DATOS FICTICIOS: Serie ficticia de prueba." in capsys.readouterr().out
-
-
 def _texto(i, reg, nuevo):
     def cambio(doc):
         doc["paradas"][i]["texto"][reg] = nuevo

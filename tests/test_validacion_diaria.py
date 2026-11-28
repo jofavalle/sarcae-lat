@@ -180,7 +180,6 @@ def test_end_to_end_writes_only_the_metric(tmp_path, monkeypatch, capsys):
 
     metrics_text = (out / "metrics.json").read_text(encoding="utf-8")
     metrics = json.loads(metrics_text)
-    assert "datos_ficticios" not in metrics
     assert str(tmp_path) not in metrics_text and str(tmp_path) not in (
         out / "config.yaml").read_text(encoding="utf-8")
     station = metrics["estaciones"]["COI0000SKBO"]
@@ -196,21 +195,3 @@ def test_end_to_end_writes_only_the_metric(tmp_path, monkeypatch, capsys):
     assert days["fecha_local"].tolist() == ["2024-03-02"]
     assert days["estacion_maxima_c"].iloc[0] == pytest.approx(14 + 23 * 0.25)
     assert days["primera_hora_utc"].iloc[0] == "2024-03-02 05:00"
-
-
-def test_fake_era5_is_declared_at_the_top(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(vd, "ROOT", tmp_path)
-    monkeypatch.setattr(vd, "DAYS_DIR", tmp_path / "data" / "processed" / "validacion-replicas")
-    monkeypatch.setattr(vd, "_commit", lambda: "abc123")
-    station_dir = tmp_path / "data" / "raw" / "ghcnh" / "COI0000SKBO"
-    write_station(station_dir, {2024: []})
-    series = pd.DataFrame({"time": hours("2024-01-01", 24), "t2m": np.full(24, 290.0)})
-    record = {"punto_pedido": {}, "archivos": [], "ficticio": True, "nota_ficticio": "z falsa"}
-    monkeypatch.setattr(vd, "read_era5", lambda d: (series, (4.75, -74.25), 2400.0, record))
-    out = tmp_path / "salida"
-    vd.main(["--estacion", str(station_dir), "--era5", "x", "--salida", str(out)])
-    metrics = json.loads((out / "metrics.json").read_text(encoding="utf-8"))
-    assert next(iter(metrics)) == "datos_ficticios"
-    assert metrics["datos_ficticios"] == {"COI0000SKBO": "z falsa"}
-    assert (out / "config.yaml").read_text(encoding="utf-8").startswith("datos_ficticios:")
-    assert "AVISO, DATOS FICTICIOS en COI0000SKBO: z falsa" in capsys.readouterr().out

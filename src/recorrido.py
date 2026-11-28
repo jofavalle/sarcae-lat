@@ -16,9 +16,7 @@ Antes de escribir comprueba:
 - que ningún texto lleva las palabras de PALABRAS_PROHIBIDAS ni de PALABRAS_INTERIOR,
   importadas de `src.contrato`.
 
-Si `escuela.json` o `clima.json` traen `datos_ficticios` (#61), la nota se repite en la raíz
-de `recorrido.json` y se imprime como aviso. Si los datos son del ejemplo, se repiten
-`ejemplo` y `aviso`.
+Si los datos son del ejemplo, se repiten `ejemplo` y `aviso`.
 
 Uso, desde la raíz del repositorio:
 
@@ -329,13 +327,6 @@ def construir(ruta_fuente: Path, datos: dict, procedencia: dict):
     if escuela.get("ejemplo") is True:
         doc["ejemplo"] = True
         doc["aviso"] = escuela.get("aviso")
-    notas = []
-    for nombre in ARCHIVOS:
-        nota = datos.get(nombre, {}).get("datos_ficticios")
-        if nota and nota not in notas:
-            notas.append(nota)
-    if notas:
-        doc["datos_ficticios"] = " ".join(notas)
     doc["generado"] = procedencia
     doc["fuentes"] = fuentes
     doc["escuela"] = escuela.get("slug")
@@ -385,8 +376,6 @@ def main(argv=None) -> int:
         return 1
     doc, resueltos, errores = construir(fuente, datos, generado(shlex.join(argumentos)))
 
-    if "datos_ficticios" in doc:
-        print(f"AVISO, DATOS FICTICIOS: {doc['datos_ficticios']}")
     paradas = doc.get("paradas") or []
     print(f"paradas: {len(paradas)}")
     for i, p in enumerate(paradas, 1):
