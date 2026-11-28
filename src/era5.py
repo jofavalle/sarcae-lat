@@ -17,6 +17,7 @@ Uso, desde la raíz del repositorio:
     python -m src.era5 --lat 13.70 --lon -89.12 --nombre prueba-ilopango-2025 \\
         --inicio 2025-01-01 --fin 2025-12-31
     python -m src.era5 --comprobar data/raw/era5/prueba-ilopango
+    python -m src.era5 --comprobar data/raw/era5/co-nicolas-esguerra --sede co
 
 Las credenciales van en `~/.cdsapirc`, nunca en el repositorio, y antes hay que aceptar la
 licencia de los dos datasets en su pestaña "Download".
@@ -37,7 +38,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.era5_checks import G0, nearest_index, run_checks, summarize, wrap_longitude
+from src.era5_checks import (G0, RANGOS, nearest_index, run_checks, summarize,
+                             wrap_longitude)
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "era5"
@@ -249,7 +251,7 @@ def download(name: str, lat: float, lon: float, start: str, end: str) -> Path:
 
 # Comprobación
 
-def check(directory: Path) -> int:
+def check(directory: Path, sede: str = "sv") -> int:
     """Imprime el resumen y los controles de una descarga. Devuelve 0 o 1."""
     directory = directory.resolve()
     with open(directory / "registro.json", encoding="utf-8") as handle:
@@ -261,7 +263,8 @@ def check(directory: Path) -> int:
     point = grid_point(series)
     geo_lat, geo_lon, height = read_geopotential(by_dataset[LEVELS_DATASET], *point)
     summary = summarize(series)
-    checks = run_checks(series, start, end, point, (geo_lat, geo_lon))
+    checks = run_checks(series, start, end, point, (geo_lat, geo_lon),
+                        rangos=RANGOS[sede])
 
     print(f"serie: {_relative(by_dataset[SERIES_DATASET])}")
     print(f"filas: {summary['rows']}")
@@ -285,6 +288,9 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--comprobar", type=Path, metavar="CARPETA",
                         help="comprueba una descarga ya hecha")
+    parser.add_argument("--sede", choices=sorted(RANGOS), default="sv",
+                        help="sede de la serie comprobada: decide los rangos de los "
+                             "controles (por defecto sv)")
     parser.add_argument("--lat", type=float)
     parser.add_argument("--lon", type=float)
     parser.add_argument("--nombre", help="carpeta de destino dentro de data/raw/era5/")
@@ -296,7 +302,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     if args.comprobar is not None:
-        return check(args.comprobar)
+        return check(args.comprobar, args.sede)
     if args.lat is None or args.lon is None or not args.nombre:
         parser.error("para descargar hacen falta --lat, --lon y --nombre")
     download(args.nombre, args.lat, args.lon, args.inicio, args.fin)

@@ -7,10 +7,10 @@ La tabla tiene las columnas `time` (hora UTC, con zona), `t2m` y `d2m` (temperat
 de rocío a 2 m, en K) y `tp` (lluvia acumulada en la hora, en m), que son las unidades en que
 ERA5 llega del Climate Data Store.
 
-Los rangos de los controles valen para un punto de El Salvador (UTC-6). Son anchos a
-propósito: no miden la calidad de ERA5, sino que detectan los errores de manejo que dan un
-número plausible, como unas horas en hora local, una lluvia en milímetros o grados Celsius
-tomados por kelvin.
+Los rangos de los controles van por sede, en `RANGOS`. Son anchos a propósito: no miden
+la calidad de ERA5, sino que detectan los errores de manejo que dan un número plausible,
+como unas horas en hora local, una lluvia en milímetros o grados Celsius tomados por
+kelvin.
 """
 
 from dataclasses import dataclass
@@ -21,15 +21,23 @@ import pandas as pd
 # Gravedad estándar con la que ECMWF define el geopotencial: altura = z / G0.
 G0 = 9.80665  # m/s2
 
-# El máximo del ciclo diario de la temperatura cae entre el mediodía y la primera tarde
-# local, de 11 a 15 en El Salvador, que son de 17 a 21 UTC. Una serie guardada en hora
-# local lo pondría entre las 11 y las 15.
-PEAK_HOUR_UTC = (17, 21)
-# El Salvador recibe del orden de 1,5 a 2 m de lluvia al año. Un factor 1000 (milímetros
-# por metros) lo saca del rango por tres órdenes de magnitud.
-ANNUAL_RAIN_M = (1.0, 3.5)
-# Una media anual de 17 a 32 °C. En grados Celsius la media sería de unos 25.
-MEAN_T2M_K = (290.0, 305.0)
+# Rangos de los controles por sede: la hora UTC del máximo del ciclo diario, la lluvia
+# anual en m y la temperatura media en K. El máximo cae entre el mediodía y la primera
+# tarde local; una serie guardada en hora local lo pondría entre las 11 y las 15 en `sv`
+# y entre las 12 y las 16 en `co` y `ve`. La ventana UTC de `ve` no puede pasar de cuatro
+# horas: con cinco, una serie en hora local con el máximo a las 16 quedaría dentro.
+# `sv`: El Salvador (UTC-6), con del orden de 1,5 a 2 m de lluvia al año y una media de
+# 17 a 32 °C. `co`: Bogotá (UTC-5), según las normales del IDEAM para El Dorado: media
+# de unos 14 °C y alrededor de 1 m de lluvia al año. `ve`: Maracaibo (UTC-4), según las
+# normales del INAMEH y la OMM para La Chinita: media de unos 28 °C y unos 0,5 m al año.
+RANGOS = {
+    "sv": {"peak_hour_utc": (17, 21), "annual_rain_m": (1.0, 3.5),
+           "mean_t2m_k": (290.0, 305.0)},
+    "co": {"peak_hour_utc": (17, 21), "annual_rain_m": (0.5, 3.0),
+           "mean_t2m_k": (280.0, 293.0)},
+    "ve": {"peak_hour_utc": (17, 20), "annual_rain_m": (0.2, 2.0),
+           "mean_t2m_k": (295.0, 305.0)},
+}
 # El geopotencial y la serie tienen que ser el mismo punto de la rejilla de 0,25°.
 GRID_TOL_DEG = 1e-6
 
@@ -84,11 +92,13 @@ def _inside(value: float, bounds: tuple) -> bool:
 
 
 def run_checks(series: pd.DataFrame, start: str, end: str,
-               series_point: tuple, geo_point: tuple) -> list:
+               series_point: tuple, geo_point: tuple,
+               rangos: dict = RANGOS["sv"]) -> list:
     """Controles de la serie de `start` a `end`. Devuelve una lista de `Check`.
 
     `series_point` es el punto de rejilla (lat, lon) que devolvió la serie, y `geo_point`,
-    el del geopotencial con el que se calcula la altura de la celda.
+    el del geopotencial con el que se calcula la altura de la celda. `rangos` es una de
+    las entradas de `RANGOS`, con la sede de la serie; por defecto, la de El Salvador.
     """
     expected = expected_hours(start, end)
     times = pd.DatetimeIndex(series["time"])
@@ -100,6 +110,9 @@ def run_checks(series: pd.DataFrame, start: str, end: str,
     hours_ok = (len(times) == len(expected) and repeated == 0
                 and missing == 0 and outside == 0)
     peak = summary["peak_hour_utc"]
+    peak_range = rangos["peak_hour_utc"]
+    rain_range = rangos["annual_rain_m"]
+    t2m_range = rangos["mean_t2m_k"]
     rain = summary["annual_rain_m"]
     t2m = summary["mean_t2m_k"]
     d2m = summary["mean_d2m_k"]
@@ -110,14 +123,14 @@ def run_checks(series: pd.DataFrame, start: str, end: str,
         Check("horas", hours_ok,
               f"{len(times)} filas de {len(expected)} esperadas; {repeated} repetidas, "
               f"{missing} huecos y {outside} fuera del periodo"),
-        Check("ciclo diario", _inside(peak, PEAK_HOUR_UTC),
+        Check("ciclo diario", _inside(peak, peak_range),
               f"máximo medio a las {peak} UTC; se espera entre las "
-              f"{PEAK_HOUR_UTC[0]} y las {PEAK_HOUR_UTC[1]}"),
-        Check("lluvia", _inside(rain, ANNUAL_RAIN_M),
-              f"{rain:.3f} m al año; se espera entre {ANNUAL_RAIN_M[0]} y {ANNUAL_RAIN_M[1]} m"),
-        Check("temperatura", _inside(t2m, MEAN_T2M_K),
-              f"media de {t2m:.2f} K; se espera entre {MEAN_T2M_K[0]:.0f} y "
-              f"{MEAN_T2M_K[1]:.0f} K"),
+              f"{peak_range[0]} y las {peak_range[1]}"),
+        Check("lluvia", _inside(rain, rain_range),
+              f"{rain:.3f} m al año; se espera entre {rain_range[0]} y {rain_range[1]} m"),
+        Check("temperatura", _inside(t2m, t2m_range),
+              f"media de {t2m:.2f} K; se espera entre {t2m_range[0]:.0f} y "
+              f"{t2m_range[1]:.0f} K"),
         Check("punto de rocío", bool(d2m < t2m),
               f"media de {d2m:.2f} K, por debajo de la temperatura ({t2m:.2f} K)"
               if d2m < t2m else

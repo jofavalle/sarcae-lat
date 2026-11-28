@@ -17,16 +17,17 @@ import pandas as pd
 import pytest
 
 import src.era5 as era5
-from src.era5_checks import G0, expected_hours, run_checks, summarize
+from src.era5_checks import G0, RANGOS, expected_hours, run_checks, summarize
 
 START, END = "2025-01-01", "2025-12-31"
 POINT = (13.75, -89.0)
 
 
-def make_series(peak_hour: int = 19, annual_rain_m: float = 1.8) -> pd.DataFrame:
+def make_series(peak_hour: int = 19, annual_rain_m: float = 1.8,
+                mean_t2m: float = 297.0) -> pd.DataFrame:
     time = expected_hours(START, END)
     hours = time.hour.to_numpy(dtype="float64")
-    t2m = 297.0 + 4.0 * np.cos(2.0 * np.pi * (hours - peak_hour) / 24.0)
+    t2m = mean_t2m + 4.0 * np.cos(2.0 * np.pi * (hours - peak_hour) / 24.0)
     return pd.DataFrame({
         "time": time,
         "t2m": t2m,
@@ -35,8 +36,11 @@ def make_series(peak_hour: int = 19, annual_rain_m: float = 1.8) -> pd.DataFrame
     })
 
 
-def failed(series: pd.DataFrame, geo_point=POINT) -> list:
-    return [c.name for c in run_checks(series, START, END, POINT, geo_point) if not c.ok]
+def failed(series: pd.DataFrame, geo_point=POINT, rangos=None) -> list:
+    if rangos is None:
+        rangos = RANGOS["sv"]
+    return [c.name for c in run_checks(series, START, END, POINT, geo_point, rangos)
+            if not c.ok]
 
 
 def test_summary_matches_the_analytic_series():
@@ -111,6 +115,49 @@ def test_missing_hour_fails_the_hours_check():
 
 def test_other_grid_point_fails_the_grid_check():
     assert failed(make_series(), geo_point=(13.5, -89.0)) == ["rejilla"]
+
+
+def test_bogota_series_passes_with_co_ranges():
+    # Bogotá: media de unos 13 °C, máximo de la tarde a las 19 UTC y un metro de lluvia.
+    series = make_series(peak_hour=19, annual_rain_m=1.0, mean_t2m=286.0)
+    assert failed(series, rangos=RANGOS["co"]) == []
+
+
+def test_maracaibo_series_passes_with_ve_ranges():
+    # Maracaibo: media de unos 27 °C, máximo a las 18 UTC y medio metro de lluvia.
+    series = make_series(peak_hour=18, annual_rain_m=0.6, mean_t2m=300.0)
+    assert failed(series, rangos=RANGOS["ve"]) == []
+
+
+def test_bogota_series_fails_with_sv_ranges():
+    # 286 K queda por debajo del rango de El Salvador: sin --sede se marcaba la serie.
+    series = make_series(peak_hour=19, annual_rain_m=1.0, mean_t2m=286.0)
+    assert failed(series) == ["temperatura"]
+
+
+def test_maracaibo_series_fails_with_sv_ranges():
+    # 0,6 m de lluvia queda por debajo del rango de El Salvador.
+    series = make_series(peak_hour=18, annual_rain_m=0.6, mean_t2m=300.0)
+    assert failed(series) == ["lluvia"]
+
+
+def test_co_series_in_local_time_fails_the_daily_cycle():
+    # Máximo de las 14 h locales de Bogotá (UTC-5) etiquetado como UTC.
+    series = make_series(peak_hour=14, annual_rain_m=1.0, mean_t2m=286.0)
+    assert failed(series, rangos=RANGOS["co"]) == ["ciclo diario"]
+
+
+def test_ve_series_in_local_time_fails_the_daily_cycle():
+    # Máximo de las 14 h locales de Maracaibo (UTC-4) etiquetado como UTC.
+    series = make_series(peak_hour=14, annual_rain_m=0.6, mean_t2m=300.0)
+    assert failed(series, rangos=RANGOS["ve"]) == ["ciclo diario"]
+
+
+def test_ve_window_does_not_admit_a_local_peak_at_16():
+    # Una serie en hora local leería el máximo real de las 20 UTC como 16. Con una
+    # ventana de cinco horas (16 a 20) pasaría el control; con cuatro, no.
+    series = make_series(peak_hour=16, annual_rain_m=0.6, mean_t2m=300.0)
+    assert failed(series, rangos=RANGOS["ve"]) == ["ciclo diario"]
 
 
 def test_reader_joins_a_zip_with_one_csv_per_variable(tmp_path):
