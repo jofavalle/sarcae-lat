@@ -153,6 +153,13 @@ def test_ve_series_in_local_time_fails_the_daily_cycle():
     assert failed(series, rangos=RANGOS["ve"]) == ["ciclo diario"]
 
 
+def test_ve_window_does_not_admit_a_local_peak_at_16():
+    # Una serie en hora local leería el máximo real de las 20 UTC como 16. Con una
+    # ventana de cinco horas (16 a 20) pasaría el control; con cuatro, no.
+    series = make_series(peak_hour=16, annual_rain_m=0.6, mean_t2m=300.0)
+    assert failed(series, rangos=RANGOS["ve"]) == ["ciclo diario"]
+
+
 def test_reader_joins_a_zip_with_one_csv_per_variable(tmp_path):
     series = make_series()
     csv = series.assign(time=series["time"].dt.strftime("%Y-%m-%d %H:%M:%S"))

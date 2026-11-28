@@ -23,17 +23,19 @@ G0 = 9.80665  # m/s2
 
 # Rangos de los controles por sede: la hora UTC del máximo del ciclo diario, la lluvia
 # anual en m y la temperatura media en K. El máximo cae entre el mediodía y la primera
-# tarde local; una serie guardada en hora local lo pondría entre las 11 y las 15.
+# tarde local; una serie guardada en hora local lo pondría entre las 11 y las 15 en `sv`
+# y entre las 12 y las 16 en `co` y `ve`. La ventana UTC de `ve` no puede pasar de cuatro
+# horas: con cinco, una serie en hora local con el máximo a las 16 quedaría dentro.
 # `sv`: El Salvador (UTC-6), con del orden de 1,5 a 2 m de lluvia al año y una media de
-# 17 a 32 °C. `co`: Bogotá (UTC-5), según las normales del IDEAM: media de unos 14 °C y
-# alrededor de 1 m de lluvia al año. `ve`: Maracaibo (UTC-4), según las normales del
-# INAMEH y la OMM: media de unos 28 °C y unos 0,5 m al año.
+# 17 a 32 °C. `co`: Bogotá (UTC-5), según las normales del IDEAM para El Dorado: media
+# de unos 14 °C y alrededor de 1 m de lluvia al año. `ve`: Maracaibo (UTC-4), según las
+# normales del INAMEH y la OMM para La Chinita: media de unos 28 °C y unos 0,5 m al año.
 RANGOS = {
     "sv": {"peak_hour_utc": (17, 21), "annual_rain_m": (1.0, 3.5),
            "mean_t2m_k": (290.0, 305.0)},
     "co": {"peak_hour_utc": (17, 21), "annual_rain_m": (0.5, 3.0),
            "mean_t2m_k": (280.0, 293.0)},
-    "ve": {"peak_hour_utc": (16, 20), "annual_rain_m": (0.2, 2.0),
+    "ve": {"peak_hour_utc": (17, 20), "annual_rain_m": (0.2, 2.0),
            "mean_t2m_k": (295.0, 305.0)},
 }
 # El geopotencial y la serie tienen que ser el mismo punto de la rejilla de 0,25°.
