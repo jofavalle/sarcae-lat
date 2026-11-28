@@ -150,13 +150,17 @@ export function iniciar(ctx) {
 
   const bloqueLluvia = el("div", { class: "lluvia" });
   let lluvia = null;
+  // El estado de la reproducción, fuera del bloque: el suscriptor de alCambiar la para si la
+  // persona cambia de parada o de capa.
+  let reproduciendo = false;
+  const pararLluvia = () => { reproduciendo = false; };
   const episodios = clima?.episodios?.lista ?? [];
   if (episodios.length) {
     const selector = el("select", { id: "episodio" });
     episodios.forEach((e, i) => selector.add(new Option(
       `${fechaLarga(e.fecha)}: ${d1(e.lluvia_total)} ${clima.episodios.unidades.lluvia}`, String(i))));
     selector.addEventListener("change", () => {
-      parar();
+      pararLluvia();
       ctx.cambiar({ episodio: Number(selector.value), capa: "agua", horaEpisodio: 0 });
     });
 
@@ -177,15 +181,13 @@ export function iniciar(ctx) {
         el("th", { scope: "col", class: "num", texto: "Lluvia" }))),
       cuerpo, el("tfoot", {}, totalFila));
     const nota = el("p", { class: "nota lluvia-texto" });
-    const parar = () => { reproduciendo = false; };
-    let reproduciendo = false;
 
     const indice = (estado) => Math.min(episodios.length - 1, Math.max(0, estado.episodio ?? 0));
     const hora = (estado) => Math.min(23, Math.max(0, estado.horaEpisodio ?? 0));
     const irAHora = (h) => ctx.cambiar({ episodio: indice(ctx.estado), capa: "agua", horaEpisodio: h });
 
-    bAnt.addEventListener("click", () => { parar(); irAHora(Math.max(0, hora(ctx.estado) - 1)); });
-    bSig.addEventListener("click", () => { parar(); irAHora(Math.min(23, hora(ctx.estado) + 1)); });
+    bAnt.addEventListener("click", () => { pararLluvia(); irAHora(Math.max(0, hora(ctx.estado) - 1)); });
+    bSig.addEventListener("click", () => { pararLluvia(); irAHora(Math.min(23, hora(ctx.estado) + 1)); });
     bPlay.addEventListener("click", () => {
       reproduciendo = !reproduciendo;
       pintarLluvia(ctx.estado);
@@ -193,12 +195,12 @@ export function iniciar(ctx) {
 
     // La reproducción automática solo existe sin movimiento reducido, y nunca arranca sola.
     const movimiento = matchMedia("(prefers-reduced-motion: reduce)");
-    movimiento.addEventListener("change", () => { if (movimiento.matches) parar(); pintarLluvia(ctx.estado); });
+    movimiento.addEventListener("change", () => { if (movimiento.matches) pararLluvia(); pintarLluvia(ctx.estado); });
     setInterval(() => {
       if (!reproduciendo) return;
       const h = hora(ctx.estado);
       if (h >= 23) {
-        parar();
+        pararLluvia();
         pintarLluvia(ctx.estado);
       } else {
         irAHora(h + 1);
@@ -266,7 +268,8 @@ export function iniciar(ctx) {
       cuerpo.replaceChildren(...filas);
       totalFila.lastElementChild.textContent = `${d1(e.lluvia_total)} ${clima.episodios.unidades.lluvia}`;
       tabla.querySelector("caption").textContent =
-        `Lluvia de cada hora del ${e.fecha}, en milímetros: la fila «Hora que termina» marca la hora local a la que termina cada lectura.`;
+        `Lluvia de cada hora del ${e.fecha}, en milímetros: la columna «Hora que termina» marca la hora local a la que termina cada lectura. ` +
+        "Cada hora va redondeada a una décima: su suma puede diferir del total del día en décimas.";
     }
     lluvia = pintarLluvia;
 
@@ -288,7 +291,17 @@ export function iniciar(ctx) {
   ctx.alCambiar((estado, cambiadas) => {
     if (cambiadas.some((c) => ["parada", "registro"].includes(c))) pintarPanel(estado);
     if (cambiadas.includes("registro")) pintarTexto(estado);
-    if (lluvia && cambiadas.some((c) => ["episodio", "horaEpisodio"].includes(c))) lluvia(estado);
+    if (lluvia) {
+      // La reproducción pone la capa en agua a cada paso: si la persona cambia de parada o de
+      // capa, se para para no pisar su elección.
+      if (reproduciendo && (cambiadas.includes("parada") ||
+          (cambiadas.includes("capa") && estado.capa !== "agua"))) {
+        pararLluvia();
+        lluvia(estado);
+      } else if (cambiadas.some((c) => ["episodio", "horaEpisodio"].includes(c))) {
+        lluvia(estado);
+      }
+    }
   });
   pintarPanel(ctx.estado);
   pintarTexto(ctx.estado);

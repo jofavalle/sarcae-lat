@@ -11,10 +11,11 @@
 /* La versión en texto: el rótulo del registro entre la entradilla y las paradas. */
 .recorrido-titulo { margin-bottom: 0; }
 
-/* El escenario de lluvia. */
-.lluvia { display: grid; gap: var(--e-3); margin-top: var(--e-8); }
-.lluvia h3 { margin: 0; }
-.lluvia .campo { max-width: 22rem; }
+/* El escenario de lluvia. Las reglas van bajo #recorrido: el grupo de barras del gráfico
+   también lleva la clase lluvia, para heredar el color de ficha.css. */
+#recorrido .lluvia { display: grid; gap: var(--e-3); margin-top: var(--e-8); }
+#recorrido .lluvia h3 { margin: 0; }
+#recorrido .lluvia .campo { max-width: 22rem; }
 .lluvia-texto { max-width: 40rem; }
 
 .lluvia-grafico .lamina { height: 180px; overflow: hidden; }
