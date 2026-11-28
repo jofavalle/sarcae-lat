@@ -54,34 +54,6 @@ function icono(nombre) {
   return n;
 }
 
-// Una escuela con datos provisionales lleva `datos_ficticios` en escuela.json o clima.json
-// (comentario de la #61 en la #64). Mientras esté, el aviso va junto a las cifras, en los tres
-// registros y también al imprimir. Sin el campo, no se enseña nada.
-const AVISO_FICTICIOS = "Cifras provisionales y ficticias: la serie de ERA5 de esta escuela todavía no está descargada.";
-
-function notasFicticias(datos) {
-  const notas = [datos.escuela?.datos_ficticios, datos.clima?.datos_ficticios]
-    .filter((t) => typeof t === "string" && t.trim() !== "");
-  return [...new Set(notas)];
-}
-
-// desplegable: en la primera pantalla, la nota va en un <details> para no alargar la columna.
-function avisoFicticios(notas, { desplegable }) {
-  const caja = el("div", { class: "aviso-datos", role: "note" },
-    el("p", {}, el("strong", { texto: "Aviso: " }), AVISO_FICTICIOS));
-  const textos = notas.map((n) => el("p", { class: "nota", texto: n }));
-  if (desplegable) caja.append(el("details", {}, el("summary", { texto: "Qué es ficticio" }), ...textos));
-  else caja.append(...textos);
-  return caja;
-}
-
-function pintarAviso(ctx) {
-  const caja = document.getElementById("ficha-aviso");
-  const notas = notasFicticias(ctx.datos);
-  caja.replaceChildren(...(notas.length ? [avisoFicticios(notas, { desplegable: true })] : []));
-  caja.hidden = notas.length === 0;
-}
-
 const falta = (que) => el("p", { class: "hueco", texto: `Todavía no hay ${que} para esta escuela.` });
 const url = (ruta) => new URL(`../${ruta}`, import.meta.url).href;
 
@@ -303,9 +275,7 @@ function pintarClima(ctx) {
         el("td", { class: "num", texto: coma(p.horas) }),
         el("td", { class: "num", texto: dias.has(p.anio) ? coma(dias.get(p.anio)) : "—" }))))));
 
-  const ficticias = notasFicticias(ctx.datos);
-  const aviso = ficticias.length ? [avisoFicticios(ficticias, { desplegable: false })] : [];
-  seccion.replaceChildren(...cabeza, ...aviso, tabla, notas,
+  seccion.replaceChildren(...cabeza, tabla, notas,
     el("h3", { texto: "Cómo ha cambiado desde 1940" }), graficos, serie,
     el("h3", { texto: "En qué meses hace más calor en horario de clase" }), meses);
   for (const s of series) s.pintar();
@@ -398,7 +368,6 @@ function pintarMaterial(ctx) {
 
 export function iniciar(ctx) {
   pintarEscuela(ctx);
-  pintarAviso(ctx);
   pintarLecturas(ctx);
   pintarClima(ctx);
   pintarLimites(ctx);

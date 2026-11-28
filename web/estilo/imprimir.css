@@ -2,13 +2,13 @@
    prepara la orden #74; las órdenes que llenan un módulo añaden aquí lo suyo, cada una en su
    bloque. */
 
-/* #64: los avisos de cifras ficticias y del ejemplo salen en papel, en tinta oscura sobre
-   blanco: el papel no lleva el fondo oscuro de la pantalla. Son colores del sistema, no
-   valores nuevos: tokens.css sigue siendo la única fuente de color. */
-.avisos, .aviso-datos {
+/* #64: los avisos de la página (el del ejemplo y el de una escuela que no existe) salen en
+   papel, en tinta oscura sobre blanco: el papel no lleva el fondo oscuro de la pantalla. Son
+   colores del sistema, no valores nuevos: tokens.css sigue siendo la única fuente de color. */
+.avisos {
   color-scheme: light;
   color: CanvasText;
   background: Canvas;
   border-color: CanvasText;
 }
-.avisos *, .aviso-datos * { color: inherit; }
+.avisos * { color: inherit; }
