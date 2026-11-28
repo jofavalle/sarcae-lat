@@ -59,7 +59,8 @@ async function reservarConsulta(base, fecha) {
 async function leerJson(env, url, ruta) {
   try {
     const destino = new URL(ruta, url);
-    const r = env.ASSETS ? await env.ASSETS.fetch(destino) : await fetch(destino);
+    let r = env.ASSETS ? await env.ASSETS.fetch(destino) : null;
+    if (!r?.ok) r = await fetch(destino);
     if (!r.ok) {
       console.error(`leerJson ${ruta}: HTTP ${r.status}`);
       return null;
