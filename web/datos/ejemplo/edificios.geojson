@@ -1,0 +1,171 @@
+{
+  "type": "FeatureCollection",
+  "metadatos": {
+    "contrato": 1,
+    "ejemplo": true,
+    "aviso": "Capas de ejemplo con cifras ficticias: un relieve sintético, con una ladera y una loma, y el esquema de una escuela tipo colocado en el punto del ejemplo. No son de ninguna escuela ni salen de NASADEM, Landsat, WorldCover ni Open Buildings.",
+    "generado": {
+      "utc": "2026-11-28T21:27:25+00:00",
+      "commit": "2603d7b4ef56bb9d9c48aa087d56179bcbaad60b",
+      "comando": "python -m src.capas_ejemplo"
+    },
+    "fuentes": [
+      {
+        "nombre": "SARCAE-LAT, capas de ejemplo del mapa",
+        "version": "1",
+        "licencia": "CC-BY-4.0",
+        "url": "https://github.com/jofavalle/sarcae-lat/blob/main/src/capas_ejemplo.py",
+        "atribucion": "Capas de ejemplo de SARCAE-LAT, con cifras ficticias"
+      },
+      {
+        "nombre": "Esquema de una escuela tipo, dibujo del equipo Itzpapálotl",
+        "version": "sha256:6b73aefb598c192bfc4864add216360682d3a5ec74c2985dfc0a9d1c42c5830d",
+        "licencia": "CC-BY-4.0",
+        "url": "https://github.com/jofavalle/sarcae-lat/blob/main/web/direcciones/escuela-esquema.json"
+      }
+    ],
+    "limite": "Ejemplo: volúmenes de una escuela tipo, dibujados a mano: solo contornos y alturas. Las alturas de los edificios reales son estimaciones."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "altura": 3.6,
+        "base": 0.0,
+        "altura_supuesta": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.200277,
+              13.700109
+            ],
+            [
+              -89.199908,
+              13.700109
+            ],
+            [
+              -89.199908,
+              13.700181
+            ],
+            [
+              -89.200277,
+              13.700181
+            ],
+            [
+              -89.200277,
+              13.700109
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "altura": 3.6,
+        "base": 0.0,
+        "altura_supuesta": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.200277,
+              13.699819
+            ],
+            [
+              -89.199908,
+              13.699819
+            ],
+            [
+              -89.199908,
+              13.699891
+            ],
+            [
+              -89.200277,
+              13.699891
+            ],
+            [
+              -89.200277,
+              13.699819
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "altura": 3.2,
+        "base": 0.0,
+        "altura_supuesta": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.199852,
+              13.700109
+            ],
+            [
+              -89.199723,
+              13.700109
+            ],
+            [
+              -89.199723,
+              13.700181
+            ],
+            [
+              -89.199852,
+              13.700181
+            ],
+            [
+              -89.199852,
+              13.700109
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "altura": 3.0,
+        "base": 0.0,
+        "altura_supuesta": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.199834,
+              13.69981
+            ],
+            [
+              -89.199741,
+              13.69981
+            ],
+            [
+              -89.199741,
+              13.699873
+            ],
+            [
+              -89.199834,
+              13.699873
+            ],
+            [
+              -89.199834,
+              13.69981
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

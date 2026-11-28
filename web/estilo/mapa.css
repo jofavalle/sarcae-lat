@@ -1,2 +1,86 @@
-/* Estilo de web/js/mapa.js. Lo llena la orden #66; la #64 lo deja vacío y enlazado
-   desde index.html. Todo valor sale de tokens.css. */
+/* Estilo de web/js/mapa.js y mapa-vista.js: el mapa 2D y 3D (orden #66). Todo valor sale de
+   tokens.css. El CSS de MapLibre se carga con el mapa, desde web/vendor/. */
+
+/* Con el mapa a la vista, el lienzo crece con él, y la maqueta genérica se aparta entera: su
+   leyenda, la sombra del patio y las rutas hipotéticas son de una escuela tipo, y no se
+   enseñan junto a una escuela concreta (docs/PLAN.md, sección 7). */
+.lienzo:has(> #mapa:not([hidden])) { aspect-ratio: auto; min-height: 0; }
+.lienzo:has(> #mapa:not([hidden])) > #maqueta { display: none; }
+#mapa { display: grid; gap: var(--e-4); align-content: start; }
+
+.mapa-escena { position: relative; }
+.mapa-lienzo {
+  height: clamp(320px, 62vh, 640px);
+  border: 1px solid var(--borde); border-radius: var(--radio-3); overflow: hidden;
+  background: var(--fondo-escena);
+}
+.mapa-lienzo .maplibregl-canvas:focus-visible { outline: 2px solid var(--foco); outline-offset: -2px; }
+
+/* El rótulo del ejemplo, sobre el lienzo y siempre visible. */
+.mapa-rotulo {
+  position: absolute; top: var(--e-2); left: var(--e-2); z-index: 2; margin: 0;
+  padding: var(--e-1) var(--e-3);
+  border: 1px solid var(--borde-fuerte); border-radius: var(--radio-pildora);
+  background: var(--superficie-fuerte);
+  font-size: var(--t-rotulo); font-weight: 600; color: var(--texto);
+}
+
+/* Lo que se dice mientras carga, encima del lienzo. */
+.mapa-estado {
+  position: absolute; inset: 0; z-index: 1; margin: 0;
+  display: grid; place-content: center; padding: var(--e-8); text-align: center;
+  background: var(--superficie-fuerte); border-radius: var(--radio-3);
+  color: var(--texto-2); font-size: var(--t-pequeno);
+}
+.mapa-estado:empty { display: none; }
+
+/* Sin WebGL2, o sin capas: el aviso, y debajo la alternativa en texto. */
+.mapa-aviso {
+  margin: 0; max-width: 70ch; padding: var(--e-4);
+  border: 1px solid var(--borde-fuerte); border-radius: var(--radio-3);
+  background: var(--superficie-2); color: var(--texto);
+}
+.mapa-aviso::before { content: "Aviso: "; font-weight: 600; }
+/* Sin lienzo, las muestras de color no tienen a qué remitir: quedan la tabla y el texto. */
+.sin-lienzo .mapa-claves { display: none; }
+
+/* Con la vista 2D o 3D en el enlace, el mapa espera a que se pida. */
+.mapa-pedir {
+  display: grid; place-content: center; gap: var(--e-2); min-height: 320px; padding: var(--e-8);
+  border: 1px dashed var(--borde-fuerte); border-radius: var(--radio-3);
+}
+
+/* La leyenda, la tabla del calor y el texto: en HTML, fuera del lienzo (ADR-001). */
+.mapa-leyenda { display: grid; gap: var(--e-3); }
+.mapa-titulo { font-size: var(--t-cuerpo); font-weight: 600; margin: 0; max-width: 60ch; }
+.mapa-claves { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-5); margin: 0; padding: 0; list-style: none; font-size: var(--t-pequeno); }
+.mapa-claves li { display: inline-flex; align-items: center; gap: var(--e-2); }
+.mapa-claves .falta { color: var(--texto-2); }
+.muestra { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+.muestra-relleno { background: var(--muestra); }
+.muestra-linea { height: 4px; width: 20px; border-radius: 2px; background: var(--muestra); }
+.muestra-punto { border-radius: 50%; border: 2px solid var(--muestra); background: color-mix(in oklab, var(--muestra) 30%, transparent); }
+.muestra-sin-dato { border: 1px dashed var(--texto-2); }
+.muestra-escuela { border: 2px dashed var(--texto); border-radius: 0; }
+.muestra-escuela-punto { border-radius: 50%; border: 3px solid var(--texto); }
+.mapa-limite {
+  margin: 0; max-width: 70ch; padding-left: var(--e-3);
+  border-left: 2px solid var(--borde-fuerte);
+  font-size: var(--t-pequeno); color: var(--texto-2);
+}
+.tabla-calor { max-width: 26rem; }
+.tabla-calor th[scope="row"] { font-weight: 400; color: var(--texto); border-bottom: 1px solid var(--borde); padding: var(--e-2) var(--e-4) var(--e-2) 0; font-size: var(--t-pequeno); }
+.tabla-calor td { padding-block: var(--e-2); }
+
+.mapa-texto { max-width: 75ch; font-size: var(--t-pequeno); }
+.mapa-texto summary { cursor: pointer; font-weight: 600; color: var(--texto); padding-block: var(--e-1); }
+.mapa-texto summary:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; border-radius: var(--radio-1); }
+.mapa-texto-lista { display: grid; gap: var(--e-3); margin: var(--e-3) 0 0; }
+.mapa-texto-lista dt { font-size: var(--t-rotulo); font-weight: 600; color: var(--texto); }
+.mapa-texto-lista dd { margin: 0; color: var(--texto-2); }
+.mapa-subtitulo { font-size: var(--t-rotulo); font-weight: 600; margin: var(--e-4) 0 var(--e-1); }
+.mapa-fuentes { margin: 0; padding-left: var(--e-5); color: var(--texto-2); display: grid; gap: var(--e-1); overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .mapa-lienzo { height: clamp(280px, 75vw, 480px); }
+}

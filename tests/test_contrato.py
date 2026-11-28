@@ -67,7 +67,9 @@ def test_el_ejemplo_cumple_el_contrato(tmp_path, capsys):
         assert f"{archivo}" in salida
         linea = next(l for l in salida.splitlines() if l.startswith(archivo))
         assert "en orden" in linea
-    assert "ejemplo, mapa: 0,0 KB" in salida
+    # Desde la orden #66, el ejemplo trae también las capas del mapa, dentro de su presupuesto.
+    assert "ejemplo/relieve/" in salida
+    assert "ejemplo, mapa:" in salida and "de 2000 KB (dentro del límite)" in salida
     assert salida.rstrip().endswith("contrato en orden")
 
 
@@ -406,6 +408,8 @@ def test_la_primera_pantalla_pasa_de_20_kb(tmp_path, capsys):
 def test_el_mapa_pasa_de_2000_kb(tmp_path, capsys):
     carpeta = copia(tmp_path)
     relieve = carpeta / "relieve"
+    # El relieve del ejemplo (#66) se cambia, en la copia temporal, por uno de una sola tesela.
+    shutil.rmtree(relieve)
     escribir(relieve / "relieve.json", cabecera(
         ejemplo=True, aviso="Relieve con cifras ficticias.", escuela="ejemplo",
         granulos=["n13w090"], bounds=[-89.22, 13.68, -89.18, 13.72], minzoom=10,
