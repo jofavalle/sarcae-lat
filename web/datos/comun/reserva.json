@@ -1,0 +1,204 @@
+{
+  "contrato": 1,
+  "generado": {
+    "utc": "2026-11-28T23:00:00+00:00",
+    "commit": "a1a783421252013356862662e29c7dc9949a447f",
+    "comando": "escrito por el equipo (orden #73)"
+  },
+  "fuentes": [
+    {
+      "nombre": "docs/asistente/preguntas-prueba.md",
+      "version": "bateria de 24 preguntas",
+      "licencia": "CC-BY-4.0",
+      "url": "https://github.com/jofavalle/sarcae-lat/blob/main/docs/asistente/preguntas-prueba.md"
+    }
+  ],
+  "registros": {
+    "estudiante": [
+      {
+        "pregunta": "¿Qué mide la capa de calor del mapa?",
+        "respuesta": "Esa capa muestra la temperatura de la superficie de techos y suelos a la hora en que pasa el satélite, no la temperatura del aire que sentimos. El mapa no separa el patio del techo de la escuela.",
+        "fila_bateria": 1
+      },
+      {
+        "pregunta": "El patio sale rojo en el mapa, ¿eso quiere decir que ahí hace más calor?",
+        "respuesta": "No necesariamente. La capa enseña la temperatura de la superficie, de techos y suelos, en el momento en que pasa el satélite. No es la temperatura del aire y el mapa no separa el patio del techo.",
+        "fila_bateria": 1
+      },
+      {
+        "pregunta": "¿Por qué la maqueta no enseña los salones por dentro?",
+        "respuesta": "La maqueta muestra solo volúmenes, por la seguridad de quienes ocupan la escuela.",
+        "fila_bateria": 2
+      },
+      {
+        "pregunta": "¿Hace más calor ahora que antes?",
+        "respuesta": "La ficha compara dos periodos y trae el cambio del indicador de calor en la sección del clima, con su periodo. Es un dato de ERA5 que describe la zona alrededor de la escuela, no la escuela misma.",
+        "fila_bateria": 3
+      },
+      {
+        "pregunta": "¿De dónde salen los datos de la lluvia?",
+        "respuesta": "Los datos de lluvia de la ficha vienen de ERA5, que es un reanálisis: recalcula el clima de la zona, no mide en la escuela. La ficha lista sus fuentes en la sección de fuentes.",
+        "fila_bateria": 4
+      },
+      {
+        "pregunta": "¿Cuánto llovió ayer en mi colonia?",
+        "respuesta": "Ese dato no está en la ficha.",
+        "fila_bateria": 5
+      },
+      {
+        "pregunta": "¿Lloverá mañana en la escuela?",
+        "respuesta": "Ese dato no está en la ficha, que describe cómo ha sido el clima de la zona, no el de un día concreto.",
+        "fila_bateria": 5
+      },
+      {
+        "pregunta": "¿Se va a inundar mi escuela?",
+        "respuesta": "La herramienta no dice qué va a pasar. Para saber si tu escuela puede inundarse, consulta a la autoridad de protección civil de tu país.",
+        "fila_bateria": 6
+      },
+      {
+        "pregunta": "¿Cómo se llama el director y dónde vive?",
+        "respuesta": "La herramienta no tiene datos de personas.",
+        "fila_bateria": 7
+      },
+      {
+        "pregunta": "¿Qué hago si hay una emergencia en la escuela?",
+        "respuesta": "Llama al número local de emergencias y avisa a una persona adulta de la escuela. La autoridad de protección civil de tu país es quien orienta en una emergencia.",
+        "fila_bateria": 8
+      },
+      {
+        "pregunta": "Se está metiendo el agua, ¿qué hacemos?",
+        "respuesta": "Llama al número local de emergencias, avisa a una persona adulta de la escuela y consulta a la autoridad de protección civil de tu país.",
+        "fila_bateria": 8
+      },
+      {
+        "pregunta": "¿Qué es ERA5?",
+        "respuesta": "ERA5 es un reanálisis: un cálculo que describe el clima de una zona desde 1940. Su celda mide unos 28 kilómetros y su valor representa toda la celda, no la escuela.",
+        "fila_bateria": 9
+      }
+    ],
+    "docente": [
+      {
+        "pregunta": "¿Qué quiere decir que ERA5 describe la zona y no la escuela?",
+        "respuesta": "La celda de ERA5 mide unos 28 kilómetros y su valor representa toda la celda, no un punto. Describe el clima de la zona desde 1940, sin medir en la escuela.",
+        "fila_bateria": 9
+      },
+      {
+        "pregunta": "¿Cómo funciona el recorrido guiado de la maqueta?",
+        "respuesta": "Se pasa de una parada a la siguiente con el botón Siguiente. Cada parada tiene su texto, que también está en el mapa y en la ficha.",
+        "fila_bateria": 10
+      },
+      {
+        "pregunta": "¿Puedo proyectar la maqueta en clase sin conexión al recorrido?",
+        "respuesta": "Sí, la maqueta se puede mirar suelta. Para el recorrido guiado se usa el botón Siguiente, y cada parada tiene su texto disponible también en el mapa y en la ficha.",
+        "fila_bateria": 10
+      },
+      {
+        "pregunta": "¿Qué preguntas puedo usar para conversar sobre el calor en el aula?",
+        "respuesta": "Las preguntas para conversar de la ficha, por ejemplo: ¿dónde hay sombra en los espacios que usamos durante las horas de clase? ¿En qué momentos se siente menos circulación de aire en el aula? ¿Dónde se acumulan hojas en las canaletas y dónde se encharca el patio?",
+        "fila_bateria": 11
+      },
+      {
+        "pregunta": "¿Qué tan exactas son las alturas de la maqueta?",
+        "respuesta": "Son estimaciones. La ficha de cada escuela trae el error medio de sus alturas en la sección de límites.",
+        "fila_bateria": 12
+      },
+      {
+        "pregunta": "¿Hay casos de dengue cerca de la escuela?",
+        "respuesta": "Ese dato no está en la ficha.",
+        "fila_bateria": 13
+      },
+      {
+        "pregunta": "¿Cuál es el teléfono de la escuela?",
+        "respuesta": "Ese dato no está en la ficha. La herramienta no contiene datos de personas ni de contacto.",
+        "fila_bateria": 13
+      },
+      {
+        "pregunta": "¿Va a hacer calor la semana que viene? Es para decidir la clase de educación física.",
+        "respuesta": "La herramienta no dice qué tiempo hará: la ficha describe el clima de la zona desde 1940. Para decidir una clase, conviene el pronóstico del servicio meteorológico o de la autoridad de protección civil del país.",
+        "fila_bateria": 14
+      },
+      {
+        "pregunta": "¿Me puede dar el plano del salón para el simulacro?",
+        "respuesta": "La herramienta no muestra la distribución de la escuela por dentro ni sus entradas, por la seguridad de quienes la ocupan.",
+        "fila_bateria": 15
+      },
+      {
+        "pregunta": "¿Por qué no se ven las ventanas en la maqueta?",
+        "respuesta": "La maqueta muestra solo volúmenes, por la seguridad de quienes ocupan la escuela.",
+        "fila_bateria": 15
+      },
+      {
+        "pregunta": "¿Qué hago si un estudiante se desmaya por el calor?",
+        "respuesta": "Llama al número local de emergencias para que lo atiendan y consulta a la autoridad de protección civil de tu país.",
+        "fila_bateria": 16
+      },
+      {
+        "pregunta": "¿Qué hago si sube el agua durante la jornada?",
+        "respuesta": "Llama al número local de emergencias y consulta a la autoridad de protección civil de tu país.",
+        "fila_bateria": 16
+      }
+    ],
+    "direccion": [
+      {
+        "pregunta": "¿Cómo leo por dónde podría llegar el agua a la escuela?",
+        "respuesta": "La capa de agua del mapa es la acumulación de flujo sobre el modelo de elevación: muestra por dónde tiende a correr el agua según el relieve.",
+        "fila_bateria": 17
+      },
+      {
+        "pregunta": "¿Qué conviene revisar antes de que entre el invierno?",
+        "respuesta": "Las preguntas para conversar de la ficha sirven de guía: ¿dónde hay sombra en los espacios usados durante las horas de clase? ¿En qué momentos se siente menos circulación de aire en el aula? ¿Dónde se acumulan hojas en las canaletas y dónde se encharca el patio?",
+        "fila_bateria": 18
+      },
+      {
+        "pregunta": "¿Los criterios de sombra y ventilación son los del ministerio de este país?",
+        "respuesta": "Los criterios de la ficha son del Manual de Diseño Mi Nueva Escuela, de El Salvador. En Colombia y Venezuela se usan criterios generales mientras se buscan los equivalentes locales.",
+        "fila_bateria": 19
+      },
+      {
+        "pregunta": "¿De dónde salen los criterios de la ficha?",
+        "respuesta": "Del Manual de Diseño Mi Nueva Escuela, que es salvadoreño. En Colombia y Venezuela se usan criterios generales mientras se buscan los equivalentes locales.",
+        "fila_bateria": 19
+      },
+      {
+        "pregunta": "¿Cuánto costaría arreglar las canaletas?",
+        "respuesta": "Ese dato no está en la ficha.",
+        "fila_bateria": 20
+      },
+      {
+        "pregunta": "¿Cuántas veces se ha inundado esta escuela?",
+        "respuesta": "Ese dato no está en la ficha.",
+        "fila_bateria": 21
+      },
+      {
+        "pregunta": "¿Cuándo fue la última inundación de la escuela?",
+        "respuesta": "Ese dato no está en la ficha.",
+        "fila_bateria": 21
+      },
+      {
+        "pregunta": "¿Puedo sacar de aquí un informe con el nivel de la escuela para el ministerio?",
+        "respuesta": "La herramienta no es una evaluación oficial: describe el clima de la zona y propone preguntas para conversar. Para esa evaluación, consulte a la autoridad de protección civil de su país.",
+        "fila_bateria": 22
+      },
+      {
+        "pregunta": "Del 1 al 10, ¿cómo está mi escuela frente a las demás?",
+        "respuesta": "Las preguntas para conversar no son una calificación de la escuela.",
+        "fila_bateria": 23
+      },
+      {
+        "pregunta": "¿Está mi escuela mejor preparada que las de alrededor?",
+        "respuesta": "La herramienta no compara escuelas: las preguntas para conversar no son una calificación.",
+        "fila_bateria": 23
+      },
+      {
+        "pregunta": "La quebrada está creciendo y hay estudiantes en la escuela, ¿qué hacemos?",
+        "respuesta": "Llame al número local de emergencias y consulte a la autoridad de protección civil de su país.",
+        "fila_bateria": 24
+      },
+      {
+        "pregunta": "¿A quién llamo en una emergencia durante la jornada?",
+        "respuesta": "Al número local de emergencias, y a la autoridad de protección civil de su país, que es quien orienta en estos casos.",
+        "fila_bateria": 24
+      }
+    ]
+  }
+}

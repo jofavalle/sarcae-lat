@@ -9,3 +9,11 @@ binding = "AI"
 binding = "CUPO_ASISTENTE"
 database_name = "sarcae-lat-asistente-prueba"
 database_id = "ad7efd5b-d06a-4f54-ad74-dfb75595f3d0"
+
+# Producción (decisión #72, opción c): el LLM solo responde a docente y dirección; el
+# registro estudiante recibe 403 y la interfaz pasa a la reserva. Falta activar los
+# bindings de producción (AI y su base D1 con functions/asistente/cupo.sql): los pone la
+# persona que diga la decisión. Mientras falten, la Function responde 503 y la interfaz
+# también enseña la reserva.
+[env.production.vars]
+ASISTENTE_SOLO_ADULTOS = "1"

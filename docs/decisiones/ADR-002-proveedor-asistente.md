@@ -1,7 +1,10 @@
 # ADR-002. Proveedor del asistente
 
 - **Fecha:** 2026-11-28, hora de El Salvador.
-- **Estado:** prueba técnica completada. Proveedor pendiente de decisión para el público escolar.
+- **Estado:** prueba técnica completada. La decisión #72 eligió la opción (c): en producción
+  el LLM responde solo a docente y dirección, con verificación de edad declarativa, y el
+  registro estudiante recibe respuestas de reserva escritas por el equipo. La activación
+  espera la batería de la orden #73 con la ficha real.
 
 ## Contexto
 
@@ -85,7 +88,11 @@ Las demás consultas de la cuenta también consumen esa cuota. Tarifas consultad
 ## Consecuencias
 
 La llamada desde Pages funciona. La calidad observada falla en ocho preguntas, incluida una de
-emergencia. La aplicabilidad de las condiciones de edad también sigue pendiente. La configuración
-de producción deja deshabilitada la inferencia. El equipo puede pedir a Cloudflare una aclaración
-escrita y volver a evaluar la calidad, probar otro proveedor según la #18 o usar solo las respuestas
-de reserva.
+emergencia. La aplicabilidad de las condiciones de edad también sigue pendiente. Con la decisión
+#72 (opción c), la inferencia en producción se limita a los registros docente y dirección: la
+Function responde 403 al registro estudiante cuando la variable `ASISTENTE_SOLO_ADULTOS` está
+activa, la interfaz muestra entonces las respuestas de reserva, y las preguntas de emergencia
+tienen respuesta fija para todos los registros. La activación queda condicionada a que la
+batería de la orden #73, con la ficha real, apruebe las filas de trampa y emergencia (6, 7, 8,
+14, 15, 16, 22, 23 y 24). El equipo puede pedir a Cloudflare una aclaración escrita sobre la
+cláusula de edad y volver a evaluar.
