@@ -1,0 +1,41 @@
+{
+  "contrato": 1,
+  "generado": {
+    "utc": "2026-11-28T22:37:01+00:00",
+    "commit": "34c5eb71b9a9bfd2b20e3a43eb90427fbc161591",
+    "comando": "python -m src.stl --todas"
+  },
+  "fuentes": [
+    {
+      "nombre": "NASADEM_HGT",
+      "version": "001",
+      "url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001",
+      "licencia": "CC0-1.0",
+      "atribucion": "NASA JPL. NASADEM Merged DEM Global 1 arc second V001. 2020, distributed by NASA EOSDIS Land Processes Distributed Active Archive Center, https://doi.org/10.5067/MEaSUREs/NASADEM/NASADEM_HGT.001"
+    },
+    {
+      "nombre": "Google Open Buildings v3 y 2.5D Temporal",
+      "version": "v3 (contornos) y Temporal v1 (alturas de 2023)",
+      "url": "https://sites.research.google/gr/open-buildings/",
+      "licencia": "CC-BY-4.0",
+      "atribucion": "Google Research, CC BY 4.0. W. Sirko, S. Kashubin, M. Ritter, A. Annkah, Y.S.E. Bouchareb, Y. Dauphin, D. Keysers, M. Neumann, M. Cisse, J.A. Quinn. Continental-scale building detection from high resolution satellite imagery. arXiv:2107.12283, 2021. W. Sirko, E.A. Brempong, J.T.C. Marcos, A. Annkah, A. Korme, M.A. Hassen, K. Sapkota, T. Shekel, A. Diack, S. Nevo, J. Hickey, J.A. Quinn. High-Resolution Building and Road Detection from Sentinel-2. arXiv:2310.11622, 2023. Contornos seleccionados por radio y confianza, con la altura media de 2023 por contorno."
+    }
+  ],
+  "escuela": "sv-88118",
+  "escala": "1:5000",
+  "exageracion": 2,
+  "lado_mm": 200,
+  "base_mm": 5,
+  "paso_relieve_m": 10,
+  "medidas_mm": {
+    "x": 200.0,
+    "y": 200.0,
+    "z": 17.5
+  },
+  "edificios": 843,
+  "edificios_fuera": 0,
+  "edificios_descartados": 0,
+  "triangulos": 33564,
+  "bytes": 1678284,
+  "limite": "La maqueta muestra volúmenes estimados: el relieve de NASADEM, con la vertical exagerada ×2, y los contornos exteriores de los edificios de Open Buildings, con alturas estimadas por satélite y un error medio de 1,5 m. No tiene interiores, puertas ni accesos."
+}

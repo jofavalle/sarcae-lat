@@ -38,7 +38,7 @@ Lo que condiciona la decisión:
 | Datos | JSON estático versionado, generado por Python. La interfaz no recalcula lo que ya calculó Python | CC BY 4.0, datos propios; los de terceros, con la suya |
 | Mapa y maqueta | MapLibre GL JS 6.20.0, la única biblioteca. Se sirve como archivo desde el sitio, no desde un CDN, y se carga solo al abrir el mapa o la maqueta | BSD-3-Clause |
 | Mapa base | Opción (a): sin OpenStreetMap. Relieve sombreado, cobertura del suelo y edificios propios, servidos desde el sitio | la de cada fuente |
-| Exportación a STL | La genera Python y se sirve como archivo. La biblioteca se elige en la orden de la maqueta | por decidir |
+| Exportación a STL | Python con numpy, sin biblioteca de mallas; un STL binario por escuela en `web/datos/<slug>/`, decidido en la orden #75 | MIT, código propio |
 | Asistente | Una Function de Cloudflare Pages guarda la clave y limita las peticiones. Su interfaz no depende del proveedor, que sigue abierto (decisión 6 del brief) | MIT, código propio |
 | Alojamiento | Cloudflare Pages y, de reserva, GitHub Pages sin asistente | no aplica |
 | Licencias propias | MIT para el código; CC BY 4.0 para la documentación, el material y los modelos | MIT, CC BY 4.0 |
