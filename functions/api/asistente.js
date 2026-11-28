@@ -58,7 +58,7 @@ async function reservarConsulta(base, fecha) {
 // a la misma URL (Pages sirve los assets en el mismo origen).
 async function leerJson(env, url, ruta) {
   try {
-    const destino = new URL(ruta, url);
+    const destino = new URL(`/${ruta}`, url);
     let r = env.ASSETS ? await env.ASSETS.fetch(destino) : null;
     if (!r?.ok) r = await fetch(destino);
     if (!r.ok) {
