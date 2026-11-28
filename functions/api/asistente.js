@@ -54,10 +54,12 @@ async function reservarConsulta(base, fecha) {
   return resultado.meta.changes === 1;
 }
 
-// Lee un JSON del propio sitio con el binding de assets de Pages Functions.
+// Lee un JSON del propio sitio: con el binding de assets si está, y si no con un fetch
+// a la misma URL (Pages sirve los assets en el mismo origen).
 async function leerJson(env, url, ruta) {
   try {
-    const r = await env.ASSETS.fetch(new URL(ruta, url));
+    const destino = new URL(ruta, url);
+    const r = env.ASSETS ? await env.ASSETS.fetch(destino) : await fetch(destino);
     return r.ok ? await r.json() : null;
   } catch {
     return null;
