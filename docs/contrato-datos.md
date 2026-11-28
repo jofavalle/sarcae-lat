@@ -119,7 +119,11 @@ slug.
   verano. La serie llega hasta el 1 de enero de 2026 a las 06:00 UTC, para completar el último
   día local de 2025.
 - **Corrección por altura:** `T_local = T_ERA5 − Γ·(z_escuela − z_celda)`, con Γ = 6,5 K/km.
-  Si la escuela está más baja que la celda, la corrección es positiva.
+  Si la escuela está más baja que la celda, la corrección es positiva. Se calcula con
+  `z_escuela` y `z_celda` ya redondeados a la décima, como se publican, para que las cifras
+  salgan de las alturas que se ven: en la 88118, con 487,8 m y no con los 487,84 m de
+  `celda.json`, la corrección es de +1,1310 K y no de +1,1313 K, y seis años de la serie
+  cambian en una o dos horas.
 - **Calor:** horas de lunes a viernes, de las 07:00 a las 16:00 locales (las 17:00 fuera: diez
   horas por día), en que `T_local` pasa de 27 °C, estricto. El día de la semana se toma en hora
   local. Un año tiene como mucho 262 días laborables, así que 2620 horas.
