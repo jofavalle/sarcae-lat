@@ -277,12 +277,8 @@ def documento_escuela(ficha: dict, altitud: float, celda: tuple) -> dict:
     return doc
 
 
-def con_cabecera(cuerpo: dict, generado: dict, fuentes: list, ficticio) -> dict:
-    doc = {"contrato": CONTRATO}
-    if ficticio:
-        doc["datos_ficticios"] = ficticio
-    doc["generado"] = generado
-    doc["fuentes"] = fuentes
+def con_cabecera(cuerpo: dict, generado: dict, fuentes: list) -> dict:
+    doc = {"contrato": CONTRATO, "generado": generado, "fuentes": fuentes}
     doc.update(cuerpo)
     return doc
 
@@ -294,30 +290,22 @@ def _leer_json(ruta: Path) -> dict:
         return json.load(f)
 
 
-def leer_entradas(slug: str, recorte: Path, altitud_manual=None) -> dict:
+def leer_entradas(slug: str, recorte: Path) -> dict:
     escuelas = _leer_json(DATOS / "escuelas.json")["escuelas"]
     ficha = next((e for e in escuelas if e["slug"] == slug), None)
     if ficha is None:
         raise SystemExit(f"{slug} no está en web/datos/escuelas.json")
     celda = _leer_json(recorte / "celda.json")
     serie = pd.read_parquet(recorte / "serie.parquet")
-    notas = [celda["nota_ficticio"]] if celda.get("ficticio") else []
     relieve = DATOS / slug / "relieve" / "relieve.json"
-    nasadem = NASADEM
-    if altitud_manual is not None:
-        altitud = float(altitud_manual)
-        notas.append(f"z_escuela ficticia ({altitud:g} m): falta el relieve de la orden #60.")
-    elif relieve.exists():
-        datos_relieve = _leer_json(relieve)
-        altitud = float(datos_relieve["altitud_escuela_m"])
-        nasadem = next((f for f in datos_relieve.get("fuentes", [])
-                        if "nasadem" in f.get("nombre", "").lower()), NASADEM)
-    else:
-        raise SystemExit(f"falta {relieve.relative_to(ROOT).as_posix()} (orden #60); "
-                         "con --altitud se da una provisional, que queda marcada como ficticia")
+    if not relieve.exists():
+        raise SystemExit(f"falta {relieve.relative_to(ROOT).as_posix()} (orden #60)")
+    datos_relieve = _leer_json(relieve)
+    altitud = float(datos_relieve["altitud_escuela_m"])
+    nasadem = next((f for f in datos_relieve.get("fuentes", [])
+                    if "nasadem" in f.get("nombre", "").lower()), NASADEM)
     return {"ficha": ficha, "serie": serie, "celda": celda, "altitud": altitud,
-            "nasadem": nasadem, "fuentes_era5": [dict(ERA5), dict(ERA5_Z)],
-            "ficticio": " ".join(notas) or None}
+            "nasadem": nasadem, "fuentes_era5": [dict(ERA5), dict(ERA5_Z)]}
 
 
 def documentos(slug: str, ent: dict, generado: dict) -> tuple:
@@ -330,9 +318,9 @@ def documentos(slug: str, ent: dict, generado: dict) -> tuple:
     if zona is not None:
         fuentes_escuela.append(zona["fuente"])
     escuela = con_cabecera(documento_escuela(ficha, ent["altitud"], punto), generado,
-                           fuentes_escuela, ent["ficticio"])
+                           fuentes_escuela)
     clima = con_cabecera(documento_clima(slug, ind, ent["altitud"], z_celda), generado,
-                         ent["fuentes_era5"] + [ent["nasadem"]], ent["ficticio"])
+                         ent["fuentes_era5"] + [ent["nasadem"]])
     return escuela, clima, ind
 
 
@@ -340,10 +328,7 @@ def resumen(escuela: dict, clima: dict, ind: dict) -> list:
     c, ca, ll = clima["correccion"], clima["calor"], clima["lluvia"]
     sin = ind["horas_sin_correccion"]
     sobre_ref = int(ind["dias"].loc[REFERENCIA[0]:REFERENCIA[1]].sum())
-    lineas = []
-    if escuela.get("datos_ficticios"):
-        lineas.append(f"AVISO, DATOS FICTICIOS: {escuela['datos_ficticios']}")
-    lineas += [
+    lineas = [
         f"z_escuela: {c['z_escuela']['valor']} m; z_celda: {c['z_celda']['valor']} m; "
         f"corrección: {c['correccion']['valor']:+.1f} K ({ind['correccion']:+.3f} K)",
         f"zona de diseño: {escuela['zona_diseno']}",
@@ -371,9 +356,6 @@ def main(argv=None) -> int:
     parser.add_argument("--escuela", required=True, help="slug de escuelas.json")
     parser.add_argument("--recorte", type=Path,
                         help="carpeta del recorte (por defecto recortes/<escuela>/era5)")
-    parser.add_argument("--altitud", type=float, metavar="M",
-                        help="altitud provisional de la escuela, marcada como ficticia, "
-                             "mientras falte relieve.json")
     parser.add_argument("--comprobar", action="store_true",
                         help="recalcula y compara con lo versionado, sin escribir")
     args = parser.parse_args(argv)
@@ -381,12 +363,10 @@ def main(argv=None) -> int:
     from src.recortes import generado, guardar_json
 
     recorte = (args.recorte or RECORTES / args.escuela / "era5").resolve()
-    ent = leer_entradas(args.escuela, recorte, args.altitud)
+    ent = leer_entradas(args.escuela, recorte)
     argumentos = ["python", "-m", "src.indicadores", "--escuela", args.escuela]
     if args.recorte:
         argumentos += ["--recorte", recorte.relative_to(ROOT).as_posix()]
-    if args.altitud is not None:
-        argumentos += ["--altitud", f"{args.altitud:g}"]
     escuela, clima, ind = documentos(args.escuela, ent, generado(shlex.join(argumentos)))
     for linea in resumen(escuela, clima, ind):
         print(linea)

@@ -13,8 +13,7 @@ Uso, desde la raíz del repositorio:
 
     python -m src.era5_recorte --escuela sv-88118
 
-`--origen` y `--destino` cambian las dos carpetas. Si el `registro.json` de origen dice
-`"ficticio": true`, `celda.json` lo repite con su nota, y el recorte no va a `recortes/`.
+`--origen` y `--destino` cambian las dos carpetas.
 """
 
 import argparse
@@ -73,7 +72,7 @@ def recortar(escuela: str, origen: Path, destino: Path) -> dict:
     destino.mkdir(parents=True, exist_ok=True)
     tabla.to_parquet(destino / "serie.parquet", engine="pyarrow", compression="zstd",
                      index=False)
-    fecha = (registro.get("descargado_utc") or registro.get("creado_utc"))[:10]
+    fecha = registro["descargado_utc"][:10]
     celda = {
         "escuela": escuela,
         "punto_pedido": registro["punto_pedido"],
@@ -85,9 +84,6 @@ def recortar(escuela: str, origen: Path, destino: Path) -> dict:
         "primera_hora_utc": tabla["time"].iloc[0].isoformat(),
         "ultima_hora_utc": tabla["time"].iloc[-1].isoformat(),
     }
-    if registro.get("ficticio"):
-        celda["ficticio"] = True
-        celda["nota_ficticio"] = registro.get("nota_ficticio", "ERA5 ficticio")
     guardar_json(destino / "celda.json", celda)
     escribir(destino, fuente="ERA5",
              version=f"{SERIES_DATASET} y {LEVELS_DATASET} (geopotencial)",
@@ -106,8 +102,6 @@ def main(argv=None) -> int:
     origen = args.origen or RAW / args.escuela
     destino = args.destino or RECORTES / args.escuela / "era5"
     celda = recortar(args.escuela, origen, destino)
-    if celda.get("ficticio"):
-        print(f"AVISO, DATOS FICTICIOS: {celda['nota_ficticio']}")
     print(f"recorte: {celda['filas']} filas, de {celda['primera_hora_utc']} a "
           f"{celda['ultima_hora_utc']}")
     print(f"punto de rejilla: {celda['punto_rejilla']['lat']}, {celda['punto_rejilla']['lon']}; "

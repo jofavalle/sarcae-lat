@@ -95,28 +95,11 @@ equipo: un cambio en ella se propone por PR, como cualquier otro. Lo de cada uno
   entra lo que tenga licencia compatible. `data/raw/` sigue inmutable y sin versionar: el
   recorte es una copia derivada, no el original.
 - **ERA5 se descarga del Climate Data Store** (2026-11-27), que es la fuente que nombra el reto.
-- **ERA5 llega por partes** (2026-11-28, #61, #54 y #102). Las réplicas ya están completas:
-  Bogotá y Maracaibo tienen serie y geopotencial reales (`recortes/<escuela>/era5/`), que la
-  #102 bajó con la cuenta de jofavalle. Falta el geopotencial, que da `z_celda`, solo en la
-  ancla:
-  - el de la 88118 y el de Santa Ana/El Palmar esperan en la cola de la cuenta de cesarp03.
-
-  La cola de `reanalysis-era5-single-levels` va saturada; la de la serie horaria responde en
-  segundos. Ninguna orden se detiene por lo que falta: si hace falta, se trabaja con datos
-  ficticios, que se sustituyen por los reales volviendo a ejecutar los mismos comandos.
-  - Antes de pedir algo al CDS se mira la página de solicitudes de la cuenta: una petición
-    repetida no adelanta el turno de la que ya está en la cola. Las peticiones van una detrás
-    de otra: el CDS rechaza las que llegan a la vez, y cada cuenta parece admitir unas tres en
-    cola.
-  - Con una serie real que espera su geopotencial, `src/era5_ficticio.py --serie-real` la copia
-    tal cual y solo `z_celda` es ficticia, igual a `z_escuela`: la corrección queda en 0 K y lo
-    publicado son las cifras sin corregir.
-  - Lo ficticio sale de `src/era5_ficticio.py`, con su semilla, a `data/processed/era5-ficticio/`.
-    Nunca entra en `data/raw/` ni en `recortes/`.
-  - Lo publicado a partir de ello lleva el campo `datos_ficticios` con su nota, y quien lo
-    consume lo enseña o lo propaga.
-  - El PR va con `Refs #N`, no cierra la orden, y dice qué falta para sustituirlo.
-  - Esta regla se retira, por PR, cuando lleguen los dos geopotenciales que faltan.
+- **ERA5 está completo y es todo real** (2026-11-28, #102, #108, #61 y #54). Las tres escuelas y
+  Santa Ana/El Palmar tienen serie y geopotencial descargados del CDS. Los recortes de las
+  escuelas están en `recortes/<escuela>/era5/`. La serie de Santa Ana se queda en
+  `data/raw/era5/santa-ana-el-palmar/`, porque de ella solo se publica la métrica. No se
+  publican datos inventados en lugar de los reales: si falta un dato, se espera a que llegue.
 
 ## Gotchas
 
@@ -134,6 +117,11 @@ equipo: un cambio en ella se propone por PR, como cualquier otro. Lo de cada uno
   verificación de Cloudflare a `curl` y al lector web de los agentes. Sus documentos se bajan
   desde un navegador. El Manual de Diseño Mi Nueva Escuela, además, no trae sus anexos: sus
   páginas 37 a 47 son portadas con un enlace a una carpeta externa del Ministerio.
+- **La cola del Climate Data Store es por cuenta.** Antes de pedir algo se mira la página de
+  solicitudes de la cuenta. Una petición repetida no adelanta a la que ya está en la cola.
+  Las peticiones van una detrás de otra, porque el CDS rechaza las que llegan a la vez, y cada
+  cuenta parece admitir unas tres en cola. El 28, `reanalysis-era5-single-levels` tuvo horas
+  esperando en una cuenta y respondió en segundos en otra (#108).
 - **La X roja de `main por PR` en el commit inicial no es una alerta.** El primer push creó la
   rama, GitHub no tenía un commit anterior con el que comparar y el job no pudo consultar qué
   commits llegaron. `higiene` salió en verde en el mismo push. Los push siguientes sí tienen un

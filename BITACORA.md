@@ -49,13 +49,14 @@ pregunta de la #39 al retador sobre esa licencia sigue sin respuesta. Del asiste
 decidir si producción responde con el LLM o solo con respuestas de reserva (#72).
 
 Desde la mañana del 28 entraron en `main` los primeros datos versionados:
-- la validación de las réplicas (#56, PR #85, cerrada) y la de la ancla (#54, PR #86, con
-  `Refs #54`: el código y una métrica provisional, porque `z_celda` es ficticia);
+- la validación de las réplicas (#56, PR #85) y la de la ancla (#54, PR #86 y #113, con la
+  `z_celda` real de Santa Ana/El Palmar);
 - los manifiestos de los recortes (#59, PR #87), el contrato de datos (#58, PR #88) y las
   coordenadas de las tres escuelas en `web/datos/escuelas.json` (#57, PR #89);
 - el relieve de las tres escuelas (#60, PR #90) y las capas de Landsat, WorldCover y Open
   Buildings (#62, PR #93);
-- los indicadores de la 88118, con la serie de ERA5 ficticia (#61, PR #91, `Refs #61`).
+- los indicadores de la 88118 (#61, PR #91, #94 y #112) y los de las réplicas (#102, PR #107),
+  desde los recortes reales de ERA5 en `recortes/<escuela>/era5/`.
 
 El plan está entero en órdenes (`gh issue list --label orden`): la #54 y la #56, de la
 validación, y 25 más de la #57 a la #82, con la decisión #72 entre ellas. Cada una de las 25
@@ -71,12 +72,10 @@ qué necesita en `main` antes de empezar y, si las hay, qué órdenes esperan po
    en temperatura o en lluvia se anota en el PR y no detiene la orden (comentario en la #56),
    hasta que la #69 traiga los rangos por sede.
 
-   **La #54 sigue abierta, a cargo de cesarp03.** Solo espera el geopotencial de Santa Ana
-   (petición `9ea2bc4a-4cba-44c6-938e-2901a967af25`, en la cola del CDS). Cuando llegue, el PR
-   que la cierra sale de la misma rama, `cesarp03/orden-54`, con los pasos de su comentario del
-   28: la corrida con la carpeta real, los controles de la orden y `Closes #54`. Hasta entonces,
-   las cifras de la ancla **con corrección por altura** son provisionales y no se citan como
-   definitivas, tampoco en el formulario; las cifras sin corrección ya son definitivas.
+   **La métrica de la ancla ya es definitiva** (PR #113). Con la `z_celda` real de Santa Ana,
+   676,2 m, la corrección es de +0,105 K. En 2024 y 2025 juntos, el sesgo es de −0,179 K sin
+   corrección y de −0,073 K con ella, con un error cuadrático medio de 1,6 K en los dos casos,
+   sobre 5772 horas.
 2. **El contrato de datos y la construcción.** El contrato es la orden #58, y de él salen las
    de construcción, una por pantalla o flujo, ya escritas. La ruta crítica es #57 → #60 → #61 →
    #67 → #68 para la demo de la ancla, y #58 → #64 → #66 para el sitio. Al final van #80 → #81 →
@@ -91,47 +90,21 @@ qué necesita en `main` antes de empezar y, si las hay, qué órdenes esperan po
    presenta sin esa capa y se declara como límite. La #66 tiene anotado en un comentario cómo
    tratar una escuela con todos los cuadros sin dato.
 
-   **La #61 va con datos ficticios provisionales** (PR #91 y #94, `Refs #61`, decisión del
-   equipo en la issue). La serie horaria completa de ERA5 de la 88118 llegó del CDS el 28 a las
-   11:31: 753 912 filas, de 1940-01-01 a 2026-01-01, en la celda (14,0; −89,25). Falta el
-   geopotencial de esa celda, que da `z_celda` y está en la cola del CDS (petición
-   `f2658a4d-f2d9-4c54-afde-3ef8230a26e3`). Hasta que llegue, `src/era5.py` deja la serie en
-   `data/raw/era5/.parcial-sv-88118-17kg6_gi/`, sin `registro.json`, y `--comprobar` espera a
-   la carpeta final. La descarga sigue en marcha en la máquina de cesarp03 y baja el
-   geopotencial sola cuando le toque; si se corta, se baja desde la página de solicitudes del
-   CDS. La #64 (ficha), la #67 (recorrido) y la #73 (asistente) tienen pedido enseñar o
-   propagar el campo `datos_ficticios`. La altura de la escuela ya es la real: con el relieve
-   del #90, el #94 recalculó sin `--altitud`, y `z_escuela` pasó de 400 m ficticios a los
-   313,8 m de NASADEM.
+   **ERA5 está completo** (#102 y #108, con la cuenta de jofavalle). Las tres escuelas tienen
+   un recorte versionado en `recortes/<escuela>/era5/`. Su `escuela.json`, su `clima.json` y su
+   `recorrido.json` se calculan desde él (PR #107, #109 y #112):
 
-   **Desde el PR de `cesarp03/era5-series-reales`, la serie publicada es la real** (`Refs #61`
-   y `Refs #69`). `src/era5_ficticio.py --serie-real` copia la descarga tal cual a
-   `data/processed/era5-ficticio/sv-88118/`, y solo `z_celda` es ficticia: igual a `z_escuela`,
-   313,8 m, para que la corrección quede en 0 K y no se invente ninguna altura. El p99 pasó de
-   28,4 mm (serie ficticia) a 19,6 mm, y las horas sobre 27 °C, sin corregir, son 1685,5 al
-   año en 1961–1990 y 1858,4 en 1996–2025. Para cerrar la #61 falta:
-   - el geopotencial de la celda y, con él, `--comprobar` en verde, el recorte versionado en
-     `recortes/sv-88118/era5/` y volver a calcular, sin `--recorte`;
-   - revisar la lluvia: la serie completa da 0,67 m al año en 1961–1990 y 0,77 m en 1996–2025,
-     por debajo del control de `src/era5_checks.py` (de 1,0 a 3,5 m al año) en toda la serie,
-     no solo en 2025. Se mira contra CHIRPS (#79);
-   - una orden que recoja `datos_ficticios` en `docs/contrato-datos.md`, que la #61 no podía
-     tocar.
+   | Escuela | `z_celda` | Corrección |
+   |---|---|---|
+   | La 88118 | 487,8 m | +1,1 K |
+   | Bogotá | 2753,4 m | +1,3 K |
+   | Maracaibo | 36,0 m | 0,0 K |
 
-   **Bogotá ya tiene ficha provisional** con el mismo método: la serie real llegó a las 11:53
-   (`.parcial-co-nicolas-esguerra-9rv1p1h3/`), con `z_celda` ficticia igual a `z_escuela`,
-   2555,8 m, en la celda (4,75; −74,0). Da 0 horas sobre 27 °C, como esperaba la #69. Su
-   geopotencial se borró de la cola de cesarp03 para dejar sitio, y la #102 lo pidió con la
-   cuenta de jofavalle, junto con la serie y el geopotencial de Maracaibo. La #69 conserva los
-   rangos por sede.
-
-   **Las réplicas ya están completas** (#102). El 28 por la tarde el CDS respondió en
-   segundos: Bogotá bajó su geopotencial (`z_celda` real de 2753,4 m, corrección de +1,3 K) y
-   Maracaibo su serie y su geopotencial (`z_celda` de 36,0 m, corrección de 0,0 K). Las dos
-   tienen recorte versionado en `recortes/<escuela>/era5/` y `escuela.json` y `clima.json`
-   recalculados, sin `datos_ficticios`. En Bogotá las horas sin corregir siguen en 0, como con
-   la serie provisional, que es la misma. Lo que falta de ERA5 es solo de la ancla: los
-   geopotenciales de la 88118 y de Santa Ana, en la cola de la cuenta de cesarp03.
+   En la 88118, las horas de clase sobre 27 °C corregidas son 1912,3 al año en 1961–1990 y
+   2026,4 en 1996–2025, y el p99 de la lluvia diaria es de 19,6 mm. En Bogotá esas horas son 0.
+   Queda revisar la lluvia de la 88118: 0,715 m al año en toda la serie, por debajo del control
+   de `src/era5_checks.py` (de 1,0 a 3,5 m). Se mira contra CHIRPS en la #79, y la #69 conserva
+   los rangos por sede.
 3. **El asistente**: la #72 decide, antes del domingo 29 a las 04:00, si producción responde
    con el LLM o solo con respuestas de reserva, que es la propuesta. La orden #73 deja la
    reserva funcionando en cualquier caso, y su parte de producción espera a la #72.
@@ -197,9 +170,9 @@ congelado el domingo 29 a las 8:00 y entrega a las 11:00.
   como llega (UTC, K y m) en `data/raw/era5/<nombre>/`, con un `registro.json` de rutas
   relativas. La altura de la celda sale del geopotencial de `reanalysis-era5-single-levels`.
 - **2026-11-28. Una orden que espera un dato externo entra por partes** (#54, PR #86). Si el
-  código está listo y solo falta un dato, entra en `main` con `Refs #N` y el valor provisional
-  marcado `datos_ficticios`, para no frenar a las órdenes que dependen de ella. El PR que cierra
-  la orden sale de la misma rama cuando llega el dato.
+  código está listo y solo falta un dato, el código entra en `main` con `Refs #N` y sin valores
+  inventados, para no frenar a las órdenes que dependen de ella. El PR que cierra la orden sale
+  de la misma rama cuando llega el dato.
 - **2026-11-28. Las capas de Earth Engine se aceptan con dos límites** (PR #93, revisión de
   cesarp03). Bogotá queda `sin_dato` en `calor.geojson` hasta la #96. Y el control del 2 % del
   área de un edificio se hace con el contorno del recorte, no con el de `edificios.geojson`:
@@ -209,9 +182,9 @@ congelado el domingo 29 a las 8:00 y entrega a las 11:00.
   `metrics.json` del experimento, con la cita de la estación. En la ancla, Santa Ana/El Palmar
   se contrasta hora a hora de 07:00 a 17:00 hora local, porque solo tiene datos de día; las
   máximas y mínimas diarias se validan solo en las réplicas.
-- **2026-11-28. Datos ficticios mientras falta ERA5** (#61). Lo que falta de ERA5 se sustituye
-  con datos ficticios de `src/era5_ficticio.py`, marcados con `datos_ficticios` y fuera de
-  `recortes/`, hasta que llegue lo real. Ya llegaron las series de la 88118 (11:31) y de
-  Bogotá (11:53), que se publican con `z_celda` ficticia igual a `z_escuela`. Faltan los
-  geopotenciales de la 88118 y de Santa Ana/El Palmar, en la cuenta de cesarp03, y lo de
-  Bogotá y Maracaibo, que pide la #102. La regla operativa está en `CLAUDE.md`.
+- **2026-11-28. ERA5 completo, todo real** (#102, #108, PR #112 y #113). Las cuatro celdas
+  tienen serie y geopotencial reales. Se retiran la regla «ERA5 llega por partes» del
+  `CLAUDE.md`, que deja en «Gotchas» lo aprendido sobre la cola del CDS, y el mecanismo de
+  datos ficticios: el generador `src/era5_ficticio.py`, el campo que lo marcaba en los scripts
+  y el aviso de la ficha. Si vuelve a faltar un dato externo, vale la decisión de entrar por
+  partes.
