@@ -56,7 +56,7 @@ def test_ancla_documento_horario_con_horas(tmp_path):
                                   20.5)
     assert doc["estado"] == "publicada" and doc["motivo"] is None
     assert doc["estacion"] == {
-        "nombre": "SANTA ANA/EL PALMAR",
+        "nombre": "Santa Ana/El Palmar",  # el metrics la trae en mayúsculas
         "fuente": vf.ESTACIONES_FUENTE["validacion-ancla"],
         "distancia": {"valor": 20.5, "unidad": "km"},
         "altitud": {"valor": 660.0, "unidad": "m"},

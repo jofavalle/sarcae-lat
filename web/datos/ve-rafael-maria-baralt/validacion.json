@@ -1,8 +1,8 @@
 {
   "contrato": 1,
   "generado": {
-    "utc": "2026-11-28T21:11:27+00:00",
-    "commit": "2603d7b4ef56bb9d9c48aa087d56179bcbaad60b",
+    "utc": "2026-11-28T21:40:23+00:00",
+    "commit": "600a0697959af02afb8ad01c2ec35664168eb8ec",
     "comando": "python -m src.validacion_ficha --todas"
   },
   "fuentes": [

@@ -60,12 +60,13 @@ FUENTES = {
 }
 
 QUE_SE_VALIDA = {
-    "validacion-ancla": "la temperatura del aire hora a hora en el horario escolar, "
-                        "sin las máximas ni las mínimas diarias",
+    "validacion-ancla": "la temperatura del aire hora a hora, de 07:00 a 17:00 hora "
+                        "local todos los días de la semana, sin las máximas ni las "
+                        "mínimas diarias",
     "validacion-replicas": "la media, la máxima y la mínima diarias de la temperatura "
                            "del aire",
 }
-NOMBRES_VARIABLE = {"horaria": "Temperatura horaria en el horario escolar",
+NOMBRES_VARIABLE = {"horaria": "Temperatura horaria de 07:00 a 17:00",
                     "media": "Media diaria", "maxima": "Máxima diaria",
                     "minima": "Mínima diaria"}
 VARIABLES_REPLICAS = ("media", "maxima", "minima")
@@ -156,7 +157,7 @@ def documento_validacion(slug: str, ficha: dict, tipo: str, metrics: dict,
         "estado": "publicada",
         "motivo": None,
         "estacion": {
-            "nombre": nombre,
+            "nombre": nombre.title() if nombre.isupper() else nombre,
             "fuente": ESTACIONES_FUENTE[tipo],
             "distancia": {"valor": _r1(distancia_km), "unidad": "km"},
             "altitud": {"valor": _r1(altitud), "unidad": "m"},

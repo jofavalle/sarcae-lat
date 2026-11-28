@@ -1,8 +1,8 @@
 {
   "contrato": 1,
   "generado": {
-    "utc": "2026-11-28T21:11:27+00:00",
-    "commit": "2603d7b4ef56bb9d9c48aa087d56179bcbaad60b",
+    "utc": "2026-11-28T21:40:23+00:00",
+    "commit": "600a0697959af02afb8ad01c2ec35664168eb8ec",
     "comando": "python -m src.validacion_ficha --todas"
   },
   "fuentes": [
@@ -23,7 +23,7 @@
   "estado": "publicada",
   "motivo": null,
   "estacion": {
-    "nombre": "SANTA ANA/EL PALMAR",
+    "nombre": "Santa Ana/El Palmar",
     "fuente": "insitu-observations-surface-land, Climate Data Store (C3S)",
     "distancia": {
       "valor": 20.5,
@@ -38,12 +38,12 @@
     "desde": "2024-01-01",
     "hasta": "2025-12-31"
   },
-  "que_se_valida": "la temperatura del aire hora a hora en el horario escolar, sin las máximas ni las mínimas diarias",
+  "que_se_valida": "la temperatura del aire hora a hora, de 07:00 a 17:00 hora local todos los días de la semana, sin las máximas ni las mínimas diarias",
   "unidad": "K",
   "variables": [
     {
       "id": "horaria",
-      "nombre": "Temperatura horaria en el horario escolar",
+      "nombre": "Temperatura horaria de 07:00 a 17:00",
       "emparejados": {
         "valor": 5772,
         "unidad": "horas"
