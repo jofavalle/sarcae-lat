@@ -1,0 +1,103 @@
+{
+  "contrato": 1,
+  "generado": {
+    "utc": "2026-11-28T21:11:27+00:00",
+    "commit": "2603d7b4ef56bb9d9c48aa087d56179bcbaad60b",
+    "comando": "python -m src.validacion_ficha --todas"
+  },
+  "fuentes": [
+    {
+      "nombre": "Global Historical Climatology Network-Hourly (NOAA NCEI)",
+      "version": "GHCNh v1",
+      "licencia": "CC0-1.0",
+      "url": "https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly"
+    },
+    {
+      "nombre": "ERA5, serie horaria por punto (ECMWF, para el C3S)",
+      "version": "reanalysis-era5-single-levels-timeseries",
+      "licencia": "CC-BY-4.0",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries"
+    }
+  ],
+  "escuela": "co-nicolas-esguerra",
+  "estado": "publicada",
+  "motivo": null,
+  "estacion": {
+    "nombre": "Bogotá/El Dorado",
+    "fuente": "GHCNh, NOAA NCEI",
+    "distancia": {
+      "valor": 8.1,
+      "unidad": "km"
+    },
+    "altitud": {
+      "valor": 2548.4,
+      "unidad": "m"
+    }
+  },
+  "periodo": {
+    "desde": "2024-01-01",
+    "hasta": "2025-12-31"
+  },
+  "que_se_valida": "la media, la máxima y la mínima diarias de la temperatura del aire",
+  "unidad": "K",
+  "variables": [
+    {
+      "id": "media",
+      "nombre": "Media diaria",
+      "emparejados": {
+        "valor": 716,
+        "unidad": "días"
+      },
+      "sin_correccion": {
+        "sesgo": 1.5,
+        "error_cuadratico_medio": 1.8
+      },
+      "con_correccion": {
+        "sesgo": 0.7,
+        "error_cuadratico_medio": 1.2
+      }
+    },
+    {
+      "id": "maxima",
+      "nombre": "Máxima diaria",
+      "emparejados": {
+        "valor": 716,
+        "unidad": "días"
+      },
+      "sin_correccion": {
+        "sesgo": 0.0,
+        "error_cuadratico_medio": 1.8
+      },
+      "con_correccion": {
+        "sesgo": -0.7,
+        "error_cuadratico_medio": 1.9
+      }
+    },
+    {
+      "id": "minima",
+      "nombre": "Mínima diaria",
+      "emparejados": {
+        "valor": 716,
+        "unidad": "días"
+      },
+      "sin_correccion": {
+        "sesgo": 3.1,
+        "error_cuadratico_medio": 3.4
+      },
+      "con_correccion": {
+        "sesgo": 2.3,
+        "error_cuadratico_medio": 2.7
+      }
+    }
+  ],
+  "nota_licencia": "La serie de la estación no está en el repositorio: solo se publica la métrica (#46 y #39).",
+  "experimento": {
+    "ruta": "experiments/20261128-validacion-replicas",
+    "commit": "d03b1d7100cc14120fbcf102a3d92e3c8541eb2a"
+  },
+  "texto": {
+    "estudiante": "Comparamos ERA5 con una estación que mide la temperatura en la zona. La diferencia dice cuánto se aparta ERA5 del aire que mide la estación. No es una nota para la escuela.",
+    "docente": "ERA5 se comparó con una estación de la zona. El sesgo y el error cuadrático medio son una limitación que se declara, no una calificación de la escuela.",
+    "direccion": "La comparación con la estación muestra cuánto se aparta ERA5 del aire medido en la zona. Es una limitación que se declara, no una calificación, y la estación no está en la escuela."
+  }
+}
