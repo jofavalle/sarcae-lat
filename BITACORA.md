@@ -105,20 +105,20 @@ qué necesita en `main` antes de empezar y, si las hay, qué órdenes esperan po
    Queda revisar la lluvia de la 88118: 0,715 m al año en toda la serie, por debajo del control
    de `src/era5_checks.py` (de 1,0 a 3,5 m). Se mira contra CHIRPS en la #79, y la #69 conserva
    los rangos por sede.
-3. **El asistente**: la #72 decide, antes del domingo 29 a las 04:00, si producción responde
-   con el LLM o solo con respuestas de reserva, que es la propuesta. La orden #73 deja la
-   reserva funcionando en cualquier caso, y su parte de producción espera a la #72.
+3. **El asistente**: la #72 eligió la opción (c), en la que el LLM responde solo a docente y
+   dirección y estudiante recibe la reserva. La orden #73 (PR #123) enciende producción al
+   fusionarse. La reserva funciona en cualquier caso, y lo que no reconoce el detector de
+   emergencias de la Function lo resuelve el modelo con los dos pasos fijos de su prompt.
 4. **Lo que quedó pendiente de la accesibilidad** (#77, PR #124). El informe está en
-   `docs/pruebas/accesibilidad-20261128.md`. Quedan tres cosas, sin orden abierta:
+   `docs/pruebas/accesibilidad-20261128.md`. Quedan dos cosas, sin orden abierta; la tercera,
+   el borde del campo de «Preguntar» y `reserva.json` en la primera pantalla, la resolvió la
+   #73:
    - el total de la tabla de MapLibre en la ADR-001 sigue en 470,6 KB, pero con el worker en
      158,9 KB la suma da 470,7;
    - la partida «JavaScript propio» de la ADR-001 da 27,6 KB de 25 si cuenta `js/maqueta.js`,
      que la primera pantalla carga por la maqueta genérica de la #65, y 17,9 KB si no. Hay que
-     decidir si cuenta y ajustar la ADR;
-   - el borde del campo de «Preguntar», `--borde`, da 1,39:1 sobre su fondo, y no llegará a 3:1
-     cuando la #73 active el campo; `--texto-2` da 8,04:1. Si el asistente carga
-     `reserva.json` al abrir la página, el archivo entra también en `web/primera-pantalla.txt`,
-     que hoy mide 142,1 KB de 150.
+     decidir si cuenta y ajustar la ADR. La primera pantalla mide 147,4 KB de 150 con
+     `reserva.json`, así que queda poco margen para lo que se le añada.
 5. **Lo que no viaja por git**, en cada máquina que descargue datos:
    - el `.venv`: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`;
    - una cuenta del Climate Data Store con la "CC-BY licence" aceptada en la pestaña

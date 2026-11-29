@@ -5,6 +5,14 @@
 .frecuente { border-block-end: 1px solid var(--borde); }
 .frecuente summary { cursor: pointer; padding: var(--e-2) 0; font-size: var(--t-cuerpo); }
 .frecuente p { margin: 0 0 var(--e-3); color: var(--texto-2); font-size: var(--t-nota); }
-.adulto-fila { display: flex; gap: var(--e-2); align-items: baseline; font-size: var(--t-nota); margin-block-start: var(--e-3); }
+/* El borde de los campos con --texto-2 y no con --borde, que da 1,39:1 sobre su fondo: un
+   campo activo necesita 3:1 para que se vea dónde escribir (WCAG 1.4.11; pendiente de la #77,
+   que src/contraste.py vigila). base.css pone el de .pregunta-fila; aquí solo se cambia el color. */
+.pregunta-fila { border-color: var(--texto-2); }
+.adulto-fila { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: baseline; font-size: var(--t-nota); margin-block-start: var(--e-3); }
+#asistente-nacimiento {
+  background: var(--superficie-2); border: 1px solid var(--texto-2); border-radius: var(--radio-1);
+  padding: 4px var(--e-2); font-size: var(--t-pequeno);
+}
 .respuesta { margin-block-start: var(--e-3); white-space: pre-line; }
 .respuesta:empty { margin: 0; }
