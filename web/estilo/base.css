@@ -404,6 +404,7 @@ fieldset.celda .segmentado { clear: both; justify-self: start; }
 .pie-titulo { font-size: var(--t-rotulo); font-weight: 600; color: var(--texto); }
 .pie ul { display: grid; gap: var(--e-1); }
 .pie .marca-nombre { display: flex; align-items: center; gap: var(--e-2); color: var(--texto); }
+.icono-github { fill: currentColor; vertical-align: -0.2em; margin-inline-end: var(--e-2); }
 .pie-boton { padding: 0; border: 0; background: none; color: var(--accion); font-size: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
 
 /* Pantallas medianas: todo en una columna, con la escena a todo el ancho. */
