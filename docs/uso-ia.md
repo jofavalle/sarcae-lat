@@ -3,7 +3,7 @@
 Material del equipo Itzpapálotl bajo [CC BY 4.0](../LICENSE-CC-BY-4.0.txt). Reúne la sección
 «Uso de IA» de cada PR fusionado, sacada de
 `gh pr list --state merged --json number,title,body` el 2026-11-29. Las filas llegan hasta el PR
-#141. El PR de la orden #80, que escribe este archivo, declara su uso en su descripción.
+#142. El PR de la orden #80, que escribe este archivo, declara su uso en su descripción.
 
 El criterio del reto pide que la IA sirva de apoyo y que «el equipo explica qué decidió por su
 cuenta» (`docs/PLAN.md`, sección 1). Este resumen lo cuenta, y la tabla lo detalla PR por PR.
@@ -18,7 +18,7 @@ cuenta» (`docs/PLAN.md`, sección 1). Este resumen lo cuenta, y la tabla lo det
   tres registros, la bitácora y las descripciones de los PR.
 - **Revisiones.** Las de `/revisar-pr` y las de cada sesión antes del commit, que encontraron
   fallos propios y afirmaciones sin comprobar.
-- **Herramientas.** Claude Code, con Claude Opus 5.5, en 60 de los 75 PR; Codex, con GPT-6 o con
+- **Herramientas.** Claude Code, con Claude Opus 5.5, en 61 de los 76 PR; Codex, con GPT-6 o con
   Astra 6.2, en 6; Devin CLI, con su modelo Adaptive o con Claude Opus 5.5, en 8; y Devin CLI
   seguido de Claude Code en uno, el #123.
 
@@ -151,3 +151,4 @@ cuenta» (`docs/PLAN.md`, sección 1). Este resumen lo cuenta, y la tabla lo det
 | #138 | #133 | Claude Code, Opus 5.5, xhigh | La maqueta con la forma de la escuela de Tacachico | Un `sort` mal escrito, la palabra «interior» y los rótulos. La forma y el estilo los decidió el equipo |
 | #140 | #139 | Claude Code, Opus 5.5, xhigh | Los días de más calor, el volumen de la lluvia y la guía | El nombre «oleada», y cinco frases de la guía que no nombraban un lugar |
 | #141 | #132 | Codex, GPT-6 | La guía de la maqueta | Los comandos de relieve, para que escriban en carpetas vacías |
+| #142 | | Claude Code, Opus 5.5, xhigh | La barra de Preguntar arriba y centrada, la fecha primero, el botón desactivado legible y el ícono de GitHub | El campo de la fecha se encogía en escritorio, y sobraba una clase en el pie. Se descartó el push directo a `main` |
