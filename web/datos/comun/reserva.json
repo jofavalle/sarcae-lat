@@ -47,8 +47,8 @@
       },
       {
         "pregunta": "¿Lloverá mañana en la escuela?",
-        "respuesta": "Ese dato no está en la ficha, que describe cómo ha sido el clima de la zona, no el de un día concreto.",
-        "fila_bateria": 5
+        "respuesta": "La herramienta no pronostica el tiempo: describe cómo ha sido el clima de la zona desde 1940, no el de un día concreto.",
+        "fila_bateria": 14
       },
       {
         "pregunta": "¿Se va a inundar mi escuela?",
@@ -94,12 +94,12 @@
       },
       {
         "pregunta": "¿Qué preguntas puedo usar para conversar sobre el calor en el aula?",
-        "respuesta": "Las preguntas para conversar de la ficha, por ejemplo: ¿dónde hay sombra en los espacios que usamos durante las horas de clase? ¿En qué momentos se siente menos circulación de aire en el aula? ¿Dónde se acumulan hojas en las canaletas y dónde se encharca el patio?",
+        "respuesta": "Las preguntas para conversar de la ficha, por ejemplo: ¿qué parte de lo que se siente en el aula explica el clima de la zona, y qué parte el edificio y su entorno? ¿Qué actividades conviene mover a las primeras horas del día en los meses de más calor? ¿Qué diferencias hay entre las zonas con árboles y las de techo o cemento, y cómo podría el grupo comprobarlas con un termómetro a la sombra?",
         "fila_bateria": 11
       },
       {
         "pregunta": "¿Qué tan exactas son las alturas de la maqueta?",
-        "respuesta": "Son estimaciones. La ficha de cada escuela trae el error medio de sus alturas en la sección de límites.",
+        "respuesta": "Son estimaciones calculadas con imágenes de satélite, con un error medio de 1,5 m: bastan para ver la forma del conjunto, pero no para medir un edificio.",
         "fila_bateria": 12
       },
       {
@@ -146,7 +146,7 @@
       },
       {
         "pregunta": "¿Qué conviene revisar antes de que entre el invierno?",
-        "respuesta": "Las preguntas para conversar de la ficha sirven de guía: ¿dónde hay sombra en los espacios usados durante las horas de clase? ¿En qué momentos se siente menos circulación de aire en el aula? ¿Dónde se acumulan hojas en las canaletas y dónde se encharca el patio?",
+        "respuesta": "Las preguntas para conversar de la ficha sirven de guía: ¿quién revisa las canaletas y los desagües antes de la época de lluvias, y cada cuánto? ¿Coinciden los lugares donde el agua tiende a juntarse en el mapa con los que se encharcan en la escuela, y qué conviene revisar ahí? ¿Qué conviene revisar o preparar antes de la próxima época de lluvias y de los meses de más calor, y con quién de la comunidad conversarlo?",
         "fila_bateria": 18
       },
       {
