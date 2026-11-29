@@ -6,8 +6,8 @@
 //
 // Puntos de montaje: #recorrido-panel, el panel junto a la escena, y #recorrido, la sección
 // con el recorrido en texto. Usa estado.parada, estado.episodio y estado.horaEpisodio: el
-// cambio de parada pone capa, hora y vista; el episodio pone la capa en agua. Su CSS es
-// estilo/recorrido.css.
+// cambio de parada pone capa y hora, y deja la vista en la que se está (PR #140); el episodio
+// pone la capa en agua. Su CSS es estilo/recorrido.css.
 
 const SVG = "http://www.w3.org/2000/svg";
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
@@ -102,13 +102,15 @@ export function iniciar(ctx) {
   panel.replaceChildren(cabeza, lista, anuncio, titulo, texto,
     el("div", { class: "panel-acciones" }, anterior, siguiente), pie);
 
+  // Cambiar de parada no cambia la escena: se queda en la maqueta, el mapa 2D o el 3D en que se
+  // está, hasta que la persona la cambie (PR #140). Sin el mapa disponible, la maqueta.
   function irAParada(i) {
     const p = paradas[i];
     ctx.cambiar({
       parada: p.id,
       capa: p.maqueta.capa,
       hora: p.maqueta.hora,
-      vista: vistaDisponible() ? p.mapa.vista : "maqueta",
+      vista: vistaDisponible() ? ctx.estado.vista : "maqueta",
     });
   }
   anterior.addEventListener("click", () => irAParada(indiceParada(ctx.estado) - 1));

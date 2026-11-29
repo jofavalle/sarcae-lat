@@ -117,6 +117,31 @@ def test_episodios_con_sus_24_horas_locales():
     assert e["temperatura"] == pytest.approx([25.5] * 24)
 
 
+def test_dias_calor_elige_dias_de_clase_completos_y_desempata_por_el_mas_antiguo():
+    # Del lunes 2000-06-05 al domingo 2000-06-11 locales, a 25 °C, salvo:
+    # - el sábado 10, a 40 °C: no es día de clase;
+    # - el martes 6, a 33 °C en las horas de clase, sin la de las 12:00: no tiene sus diez horas;
+    # - el miércoles 7 y el jueves 8, a 30 °C en clase: empatan, y va primero el 7.
+    s = serie("2000-06-04", "2000-06-13", t2m=25.0 + ind.K0)
+    local = (s["time"] + pd.Timedelta(hours=-6)).dt.tz_localize(None)
+    dia, hora = local.dt.normalize(), local.dt.hour
+    clase = (hora >= 7) & (hora < 17)
+    s.loc[dia == pd.Timestamp("2000-06-10"), "t2m"] = 40.0 + ind.K0
+    s.loc[(dia == pd.Timestamp("2000-06-06")) & clase, "t2m"] = 33.0 + ind.K0
+    s = s[~((dia == pd.Timestamp("2000-06-06")) & (hora == 12))]
+    for d in ("2000-06-07", "2000-06-08"):
+        s.loc[(dia == pd.Timestamp(d)) & clase, "t2m"] = 30.0 + ind.K0
+    lista = ind.dias_calor(s, -6, 0.5, periodo=(1996, 2025))
+    assert [d["fecha"] for d in lista] == [pd.Timestamp("2000-06-07"), pd.Timestamp("2000-06-08"),
+                                          pd.Timestamp("2000-06-05")]
+    assert lista[0]["media"] == pytest.approx(30.5)
+    assert lista[0]["horas_sobre"] == 10
+    assert lista[2]["horas_sobre"] == 0
+    # La posición i es el instante de las i+1: de 7:00 a 16:00, las posiciones 6 a 15.
+    t = lista[0]["temperatura"]
+    assert len(t) == 24 and t[5] == pytest.approx(25.5) and t[6:16] == pytest.approx([30.5] * 10)
+
+
 def test_zona_de_diseno():
     assert ind.zona_diseno(120.0, "SV")[0] == "costera"
     assert ind.zona_diseno(300.0, "SV")[0] == "tropical caliente"
