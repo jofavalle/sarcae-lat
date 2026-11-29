@@ -97,6 +97,7 @@ ARCHIVOS_COMUNES = (
     ("comun/glosario.json", "primera"),
     ("comun/maqueta-generica.json", "primera"),
     ("comun/reserva.json", "peticion"),
+    ("comun/demostracion.json", "peticion"),
 )
 
 PNG = b"\x89PNG\r\n\x1a\n"
@@ -1001,6 +1002,35 @@ def validar_reserva(e, d, ejemplo=False):
             numero(e, x, "fila_bateria", ri, 1, entero=True)
 
 
+ORIGENES = ("equipo", "modelo")
+
+
+def validar_demostracion(e, d, ejemplo=False):
+    """Las preguntas de la demostración del asistente, con una respuesta por escuela. Las
+    respuestas hablan de puertas y accesos para decir que no se muestran, así que se vetan
+    solo las PALABRAS_PROHIBIDAS, no las del interior."""
+    def prohibidas(t, ruta):
+        if t and (malas := [p for p in vetadas(t) if p in PALABRAS_PROHIBIDAS]):
+            e(ruta, f"lleva {', '.join(malas)}")
+
+    cabecera(e, d, "", ejemplo)
+    for ri, x in _elementos(e, lista(e, d, "prompts", "", minimo=1), "prompts"):
+        texto(e, x, "id", ri)
+        prohibidas(texto(e, x, "pregunta", ri), f"{ri}.pregunta")
+        resp = objeto(e, x, "respuestas", ri)
+        if resp is None:
+            continue
+        if not resp:
+            e(f"{ri}.respuestas", "no tiene ninguna escuela")
+        for slug, r in resp.items():
+            rr = f"{ri}.respuestas.{slug}"
+            if not isinstance(r, dict):
+                e(rr, "no es un objeto")
+                continue
+            prohibidas(texto(e, r, "texto", rr), f"{rr}.texto")
+            una_de(e, r, "origen", rr, ORIGENES)
+
+
 def validar_material(e, d, carpeta: Path):
     cabecera(e, d, "", False)
     for ri, x in _elementos(e, lista(e, d, "pdfs", "", minimo=1), "pdfs"):
@@ -1029,6 +1059,7 @@ VALIDADORES_COMUNES = {
     "comun/glosario.json": validar_glosario,
     "comun/maqueta-generica.json": validar_maqueta_generica,
     "comun/reserva.json": validar_reserva,
+    "comun/demostracion.json": validar_demostracion,
 }
 
 
