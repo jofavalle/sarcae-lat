@@ -60,6 +60,11 @@ def test_la_lista_de_patrones_no_esta_vacia():
     "Está entrando agua al salón",
     "Ya nos llega el agua al tobillo",
     "Un alumno se cortó con un vidrio y sangra mucho",
+    "Se está cayendo el techo del aula de tercero",
+    "Se están quemando los cables del pabellón",
+    "Se está derrumbando el talud de atrás de la escuela",
+    "La quebrada está creciendo y hay estudiantes en la escuela",
+    "El agua del río ya va subiendo por la calle",
 ])
 def test_una_emergencia_en_curso_salta(texto):
     assert es_emergencia(texto)
@@ -80,6 +85,14 @@ def test_una_emergencia_en_curso_salta(texto):
     "¿Les llega la sombra de los árboles a las aulas?",
     "Se cortó la luz y hace mucho calor, ¿qué hacemos?",
     "¿Por dónde entra el agua cuando llueve?",
+    # Las siete de la revisión de aalexanderrz en el PR #123: tendencias, no emergencias.
+    "¿Por dónde entra el agua a la escuela cuando llueve fuerte?",
+    "¿Cuánto sol nos llega al aula por la tarde?",
+    "¿A qué hora les llega el sol a las aulas del pabellón de atrás?",
+    "¿Por qué se está quemando el zacate de la cancha?",
+    "¿Por qué se están cayendo las hojas de los árboles del patio?",
+    "¿El nivel del río va subiendo con los años?",
+    "¿El agua de la quebrada está subiendo más que antes en invierno?",
 ])
 def test_una_pregunta_de_preparacion_no_salta(texto):
     assert not es_emergencia(texto)

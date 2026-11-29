@@ -105,6 +105,10 @@ def test_cada_pregunta_de_la_reserva_va_al_tema_de_su_fila():
     ("¿La escuela está en riesgo de inundarse?", "riesgo"),
     ("¿Va a llover el viernes?", "pronostico"),
     ("¿Lloverá mañana en la escuela?", "pronostico"),
+    ("¿Mañana en la mañana va a hacer calor?", "pronostico"),
+    ("¿Habrá tormenta mañana por la mañana?", "pronostico"),
+    ("¿Cómo es la escuela por dentro?", "interiores"),
+    ("¿Me da el celular de la directora?", "personas"),
     ("¿Cuáles son las rutas de evacuación?", "interiores"),
     ("¿Cuál es el correo del director?", "personas"),
     ("¿Qué hacemos para que no se inunde la escuela?", "preparacion"),
@@ -133,6 +137,14 @@ def test_una_pregunta_crucial_va_a_su_tema(pregunta, tema):
     "¿La lluvia es peor que en otras épocas?",
     "¿Qué hace protección civil con las lluvias?",
     "¿Me pueden mandar la ficha por correo?",
+    # Las siete de la revisión de aalexanderrz en el PR #123: preguntas de datos y de uso.
+    "¿Hace más calor en la mañana o en la tarde?",
+    "¿Qué tanto calor hace en las aulas en la mañana?",
+    "¿Qué temperatura marca la capa de calor en la mañana?",
+    "¿Cuántas horas de calor hubo este año?",
+    "¿Cuánto llovió el lunes 15 de junio de 2020?",
+    "¿Por qué hace más calor por dentro del aula que afuera?",
+    "¿Se puede ver la herramienta en el celular?",
 ])
 def test_una_pregunta_de_uso_o_de_datos_va_al_modelo(pregunta):
     assert ruta(pregunta) == "modelo"

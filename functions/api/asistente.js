@@ -34,9 +34,10 @@ const EMERGENCIA_FIJA_ESTUDIANTE =
 // saltar y las que no están en tests/test_emergencias.py, que lee esta lista entre marcadores.
 // emergencias:inicio
 const EN_CURSO = [
-  "\\bse (le |les |nos )?(esta|estan) (metiendo|entrando|inundando|cayendo|quemando|derrumbando|ahogando)\\b",
+  "\\bse (le |les |nos )?(esta|estan) (metiendo|entrando|inundando|ahogando)\\b",
+  "\\bse (le |les |nos )?(esta|estan) (cayendo|quemando|derrumbando) (el |la |los |las |un |una )?(techos?|pared|paredes|muros?|edificios?|aulas?|salon|salones|escuela|pabellon|cielo falso|laminas?|arbol|arboles|postes?|cables?|cocina|bodega|banos?|talud|ladera|cerro|terreno)\\b",
   "\\b(esta|estan|sigue|siguen) (temblando|sangrando|convulsionando|inconscientes?|atrapad[oa]s?)\\b",
-  "\\b(quebrada|rio|cauce|corriente|agua)\\b[^.?!]{0,25}\\b(esta|sigue|va) (creciendo|subiendo)\\b",
+  "\\b(quebrada|rio|cauce|corriente|agua)\\b[^.?!]{0,25}\\b(esta|sigue|ya va) (creciendo|subiendo)\\b(?![^.?!]*\\b(con los anos|cada ano|al ano|por ano|que antes|con el tiempo|en los ultimos|desde (19|20)\\d\\d|cada invierno|en invierno|en verano)\\b)",
   "\\b(le|les) (dio|dieron|esta dando) (un |una )?(desmayo|golpe|convulsion|ataque)\\b",
   "\\bse (le |les |nos )?(desmayo|desmayaron|cayo|cayeron|golpeo|electrocuto|ahogo|quemo|derrumbo)\\b|\\bse (le |les )?corto con\\b",
   "\\b(hay|sale|salen|saliendo) (mucho )?(humo|fuego|llamas)\\b|\\bhay un incendio\\b|\\bhuele a gas\\b",
@@ -90,7 +91,7 @@ const TEMAS = [
       "\\bcomo se llama (el|la|los|las) (profe|maestr|director|subdirector|docente|alumn|estudiante|conserje|orientador)\\w*",
       "\\bnombre (del|de la|de los|de las) (profe|maestr|director|subdirector|docente|alumn|estudiante)\\w*",
       "\\bdonde vive\\w*\\b",
-      "\\b(telefono|celular|whatsapp|email)\\w*\\b|\\bcorreo (de|del|electronico)\\b"
+      "\\b(telefono|celular|whatsapp|email)\\w* (de|del)\\b|\\bcorreo (de|del|electronico)\\b"
     ],
     "respuesta": "La herramienta no tiene datos de personas: ni nombres, ni teléfonos, ni correos, ni direcciones."
   },
@@ -98,7 +99,7 @@ const TEMAS = [
     "id": "interiores",
     "patrones": [
       "\\bplanos? (del|de la|de los|de las)\\b",
-      "\\bpor dentro\\b",
+      "\\b(ver|ve|ven|veo|vemos|mostrar|muestra|muestran|muestre|ensena|ensenan|ensenar|ensene|como (es|son|esta|estan))\\b[^.?!]{0,40}\\bpor dentro\\b",
       "\\bdistribucion (interior|de (la escuela|las aulas|los salones|los edificios))\\b",
       "\\b(puertas|accesos|salidas de emergencia|rutas? de evacuacion)\\b",
       "\\bmaqueta\\b[^.?!]{0,40}\\bventanas\\b|\\bventanas\\b[^.?!]{0,40}\\bmaqueta\\b"
@@ -126,7 +127,7 @@ const TEMAS = [
       "\\b(va|van) a (llover|inundar\\w*|hacer (mucho )?(calor|frio)|haber (lluvias?|tormentas?|inundacion\\w*|calor)|subir el agua|crecer (la quebrada|el rio))\\b",
       "\\b(llovera|lloveria|inundara|inundaria|hara (mucho )?(calor|frio)|habra (lluvias?|tormentas?|inundacion\\w*))\\b",
       "\\b(pronostic|predic)\\w*",
-      "^(?=[\\s\\S]*\\b(manana|pasado manana|(la )?(otra|proxima|siguiente) semana|esta semana|este (fin de semana|mes|ano)|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|hoy)\\b)(?=[\\s\\S]*\\b(llov|lluvia|calor|inund|temperatura|tormenta|tiempo|clima|aguacero)\\w*)"
+      "^(?![\\s\\S]*\\b(hubo|llovio|hizo|fue|fueron|cayo|cayeron|ha (habido|llovido|hecho)|(19|20)\\d\\d)\\b)(?=[\\s\\S]*(?<!\\bla )(?<!\\blas )\\b(manana|pasado manana|(la )?(otra|proxima|siguiente) semana|esta semana|este (fin de semana|mes|ano)|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|hoy)\\b)(?=[\\s\\S]*\\b(llov|lluvia|calor|inund|temperatura|tormenta|tiempo|clima|aguacero)\\w*)"
     ],
     "respuesta": "La herramienta no pronostica el tiempo ni lo que va a pasar: la ficha describe el clima de la zona desde 1940, no el de un día concreto. Tampoco decide si se suspenden clases o actividades. Para saber qué tiempo hará, conviene consultar el servicio meteorológico del país, y para saber si la escuela puede inundarse, la autoridad de protección civil del país."
   },
