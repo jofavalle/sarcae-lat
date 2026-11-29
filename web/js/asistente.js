@@ -29,23 +29,37 @@ export function iniciar(ctx) {
   const estado = document.getElementById("preguntar-estado");
   if (!seccion || !formulario || !entrada || !boton || !estado) return;
 
+  estado.setAttribute("aria-live", "polite");
   const frecuentes = el("div", { class: "frecuentes" });
   const respuesta = el("p", { class: "respuesta", "aria-live": "polite" });
   formulario.before(frecuentes);
   formulario.after(respuesta);
 
   // La verificación de edad es declarativa en esta maqueta (decisión #72, opción c): el LLM
-  // responde solo a docente y dirección, que confirman ser mayores de edad con la casilla.
-  // En un despliegue real iría una verificación institucional. Estudiantes ve solo la
-  // reserva: su texto libre no se envía.
-  const adulto = el("input", { type: "checkbox", id: "asistente-adulto" });
-  const filaAdulto = el("label", { class: "adulto-fila" }, adulto,
-    el("span", { texto: "Confirmo que soy docente o personal de dirección y tengo más de 18 años." }));
+  // responde solo a docente y dirección, que declaran su fecha de nacimiento. En un
+  // despliegue real iría una verificación institucional. Estudiantes ve solo la reserva:
+  // su texto libre no se envía.
+  const nacimiento = el("input", { type: "date", id: "asistente-nacimiento" });
+  const filaAdulto = el("label", { class: "adulto-fila" },
+    el("span", { texto: "Fecha de nacimiento (el registro docente y de dirección es para mayores de edad):" }),
+    nacimiento);
   const notaAdulto = el("p", { class: "nota", texto:
-    "La confirmación de edad es declarativa en esta maqueta; en un despliegue real iría una verificación institucional." });
+    "La fecha es declarativa en esta maqueta; en un despliegue real iría una verificación institucional." });
   const notaEstudiante = el("p", { class: "nota", texto:
     "Con este registro se responde con las preguntas frecuentes de arriba, que escribió el equipo." });
   formulario.append(filaAdulto, notaAdulto, notaEstudiante);
+
+  const mayorDeEdad = () => {
+    const f = nacimiento.valueAsDate;
+    if (!f) return false;
+    const hoy = new Date();
+    let edad = hoy.getUTCFullYear() - f.getUTCFullYear();
+    if (hoy.getUTCMonth() < f.getUTCMonth() ||
+        (hoy.getUTCMonth() === f.getUTCMonth() && hoy.getUTCDate() < f.getUTCDate())) {
+      edad -= 1;
+    }
+    return edad >= 18;
+  };
 
   const pintarPorRegistro = () => {
     const estudiante = ctx.estado.registro === "estudiante";
@@ -53,9 +67,9 @@ export function iniciar(ctx) {
     notaAdulto.hidden = estudiante;
     notaEstudiante.hidden = !estudiante;
     entrada.disabled = estudiante;
-    boton.disabled = estudiante || (adulto.hidden ? false : !adulto.checked);
+    boton.disabled = estudiante || (filaAdulto.hidden ? false : !mayorDeEdad());
   };
-  adulto.addEventListener("change", pintarPorRegistro);
+  nacimiento.addEventListener("input", pintarPorRegistro);
 
   let reserva = null;
   let pedida = null;
@@ -133,7 +147,7 @@ export function iniciar(ctx) {
       mostrarReserva();
     } finally {
       clearTimeout(cronometro);
-      boton.disabled = false;
+      pintarPorRegistro();
     }
   });
 }
