@@ -144,3 +144,16 @@ responde con la razón de los interiores. Ninguno de esos errores toca las nueve
 de la #72, que siguen siendo la condición para tener el modelo en producción, y si el modelo no
 responde, la interfaz enseña la reserva. Se pueden mejorar después del reto, en una orden
 nueva.
+
+Para que ese margen no alcance a lo que importa, las preguntas cruciales ya no dependen del
+modelo. La Function reconoce con patrones, después de la emergencia en curso, las de
+pronóstico, riesgo y calificación, decisiones de suspender o evacuar, salud, datos de personas,
+el interior de la escuela y la preparación ante las lluvias y el calor, y responde con un texto
+escrito por el equipo. La preparación se responde con las preguntas para conversar de la ficha
+de cada escuela. Esas respuestas salen siempre iguales, no consumen cupo y funcionan aunque
+Workers AI no responda, como pasó desde la noche del 28. La interfaz las marca con «Esta
+respuesta la escribió el equipo». Las nueve filas críticas de la #72 y las de preparación, la
+11 y la 18, van por ese camino; el modelo queda para el uso de la herramienta, los datos y lo
+que la ficha no trae, donde se acepta el margen. `tests/test_temas.py` fija a dónde va cada
+fila de la batería y cada pregunta de la reserva, y que cada texto dice lo que piden los
+criterios de su fila. La quinta pasada sigue valiendo para las filas que van al modelo.
