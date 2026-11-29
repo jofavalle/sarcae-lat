@@ -49,13 +49,16 @@ export function iniciar(ctx) {
     "Con este registro se responde con las preguntas frecuentes de arriba, que escribió el equipo." });
   formulario.append(filaAdulto, notaAdulto, notaEstudiante);
 
+  // valueAsDate da la medianoche UTC del día elegido, así que esa fecha se lee en UTC; el día
+  // de hoy, en cambio, es el de quien consulta: en UTC, en El Salvador desde las 18:00
+  // contaría como mayor de edad quien cumple 18 al día siguiente.
   const mayorDeEdad = () => {
     const f = nacimiento.valueAsDate;
     if (!f) return false;
     const hoy = new Date();
-    let edad = hoy.getUTCFullYear() - f.getUTCFullYear();
-    if (hoy.getUTCMonth() < f.getUTCMonth() ||
-        (hoy.getUTCMonth() === f.getUTCMonth() && hoy.getUTCDate() < f.getUTCDate())) {
+    let edad = hoy.getFullYear() - f.getUTCFullYear();
+    if (hoy.getMonth() < f.getUTCMonth() ||
+        (hoy.getMonth() === f.getUTCMonth() && hoy.getDate() < f.getUTCDate())) {
       edad -= 1;
     }
     return edad >= 18;
