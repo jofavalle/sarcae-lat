@@ -79,6 +79,9 @@ def test_cada_respuesta_dice_de_donde_salen_sus_datos_y_a_quien_llamar():
     por_id = _por_id()
     for r in por_id["calor-salud"]["respuestas"].values():
         assert "no un umbral de salud" in r["texto"]
+        # La misma condición que el texto fijo de salud: atención ahora, no «sentirse mal».
+        assert "Si alguien necesita atención ahora" in r["texto"]
+        assert "Si alguien necesita atención ahora" in POR_ID["salud_calor"]["respuesta"]
         assert "número local de emergencias" in r["texto"]
     for r in por_id["lluvias-inundacion"]["respuestas"].values():
         assert "no dice si la escuela se inundará" in r["texto"]
