@@ -2,6 +2,11 @@ name = "sarcae-lat"
 pages_build_output_dir = "./web"
 compatibility_date = "2026-11-27"
 
+# La vista previa sirve para correr la batería de 24 preguntas varias veces al día, así que
+# su cupo diario es más alto que el de producción (60 en functions/api/asistente.js).
+[env.preview.vars]
+CUPO_DIARIO_LIMITE = "200"
+
 [env.preview.ai]
 binding = "AI"
 

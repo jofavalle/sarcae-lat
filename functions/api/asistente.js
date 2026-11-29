@@ -42,7 +42,7 @@ async function leerConsulta(request) {
   }
 }
 
-async function reservarConsulta(base, fecha) {
+async function reservarConsulta(base, fecha, cupo = CUPO_DIARIO) {
   const dia = fecha.toISOString().slice(0, 10);
   const resultado = await base.prepare(`
     INSERT INTO cupo_asistente (id, dia, consultas) VALUES (1, ?1, 1)
@@ -50,7 +50,7 @@ async function reservarConsulta(base, fecha) {
       consultas = CASE WHEN cupo_asistente.dia = excluded.dia THEN consultas + 1 ELSE 1 END
     WHERE cupo_asistente.dia < excluded.dia
       OR (cupo_asistente.dia = excluded.dia AND cupo_asistente.consultas < ?2)
-  `).bind(dia, CUPO_DIARIO).run();
+  `).bind(dia, cupo).run();
   return resultado.meta.changes === 1;
 }
 
@@ -201,7 +201,8 @@ export async function onRequest({ request, env }) {
 
   try {
     const ahora = new Date();
-    if (!await reservarConsulta(env.CUPO_ASISTENTE, ahora)) {
+    const cupo = Number(env.CUPO_DIARIO_LIMITE) || CUPO_DIARIO;
+    if (!await reservarConsulta(env.CUPO_ASISTENTE, ahora, cupo)) {
       const siguienteDia = ahora.setUTCHours(24, 0, 0, 0);
       return json(
         { error: "Se agotó el cupo diario del asistente." },
