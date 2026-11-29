@@ -450,7 +450,7 @@ export function iniciar(ctx) {
       if (e === "calor") parcial.capa = "calor";
       // Días de más calor (#139): el primero de la lista, con su sol, desde las 7:00.
       const caluroso = ctx.datos.clima?.dias_calor?.lista?.[0];
-      if (e === "extremo") Object.assign(parcial, { capa: "calor", episodio: 0, hora: 7 }, caluroso ? { dia: diaDelAnio(caluroso.fecha) } : {});
+      if (e === "extremo") Object.assign(parcial, { capa: "calor", diaCalor: 0, hora: 7 }, caluroso ? { dia: diaDelAnio(caluroso.fecha) } : {});
       if (e === "lluvia") Object.assign(parcial, { capa: "agua", episodio: ctx.estado.episodio ?? 0, horaEpisodio: ctx.estado.horaEpisodio ?? 0 });
       ctx.cambiar(parcial);
     });
@@ -607,7 +607,7 @@ export function iniciar(ctx) {
       if (fecha) asegurarDia(fecha, estado.dia);
       pintarTabla(estado);
     }
-    if (cambiadas.some((c) => ["dia", "hora", "capa", "vista", "escenario", "episodio", "horaEpisodio"].includes(c))) pintar(estado);
+    if (cambiadas.some((c) => ["dia", "hora", "capa", "vista", "escenario", "episodio", "horaEpisodio", "diaCalor"].includes(c))) pintar(estado);
   });
   girar.addEventListener("click", () => {
     ponerVista(vista + 2);

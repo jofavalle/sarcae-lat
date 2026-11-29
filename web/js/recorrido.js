@@ -102,13 +102,16 @@ export function iniciar(ctx) {
   panel.replaceChildren(cabeza, lista, anuncio, titulo, texto,
     el("div", { class: "panel-acciones" }, anterior, siguiente), pie);
 
+  // Desde la maqueta, el recorrido sigue en la maqueta; desde el mapa, cada parada pone su vista
+  // (PR #140).
   function irAParada(i) {
     const p = paradas[i];
+    const enMaqueta = ctx.estado.vista === "maqueta" || !vistaDisponible();
     ctx.cambiar({
       parada: p.id,
       capa: p.maqueta.capa,
       hora: p.maqueta.hora,
-      vista: vistaDisponible() ? p.mapa.vista : "maqueta",
+      vista: enMaqueta ? "maqueta" : p.mapa.vista,
     });
   }
   anterior.addEventListener("click", () => irAParada(indiceParada(ctx.estado) - 1));

@@ -225,7 +225,7 @@ export function crear({ ctx, esquema, punto }) {
   // la lista es la posición de la hora menos uno. --
 
   const diasCalor = clima?.dias_calor?.lista ?? [];
-  const indiceCalor = (estado) => Math.min(diasCalor.length - 1, Math.max(0, estado.episodio ?? 0));
+  const indiceCalor = (estado) => Math.min(diasCalor.length - 1, Math.max(0, estado.diaCalor ?? 0));
   const temperaturaA = (d, hora) => d.temperatura[Math.min(23, Math.max(0, Math.floor(hora) - 1))];
   const conJornada = (escenario) => escenario === "calor" || escenario === "extremo";
   const area = areaDeTechos(esquema);
@@ -293,7 +293,7 @@ export function crear({ ctx, esquema, punto }) {
         diasCalor.forEach((d, i) => selector.add(new Option(`${fechaLarga(d.fecha).slice(3)}: ${coma(d.media)} °C de media en clase`, String(i))));
         selector.addEventListener("change", () => {
           const i = Number(selector.value);
-          ctx.cambiar({ episodio: i, dia: diaDelAnio(diasCalor[i].fecha), hora: INICIO, capa: "calor" });
+          ctx.cambiar({ diaCalor: i, dia: diaDelAnio(diasCalor[i].fecha), hora: INICIO, capa: "calor" });
         });
         const boton = html("button", { type: "button", class: "boton", "data-texto": "Recorrer la jornada", texto: "Recorrer la jornada" });
         boton.addEventListener("click", recorrerJornada);
@@ -341,6 +341,8 @@ export function crear({ ctx, esquema, punto }) {
     }
     partes.push(html("p", { class: "maqueta-pregunta" },
       html("span", { class: "rotulo", texto: "Para conversar" }), html("span", { texto: t.pregunta })));
+    // De qué situación es este panel: pintarPanel no pinta uno que ya no es el actual.
+    lecturas.escenario = escenario;
     // La guía de antes, durante y después: la de calor vale para las dos situaciones de calor.
     lecturas.guia = { caja: html("section", { class: "escenario-guia", "aria-label": "Guía para preparar" }), situacion: conJornada(escenario) ? "calor" : escenario };
     partes.push(lecturas.guia.caja);
@@ -360,8 +362,11 @@ export function crear({ ctx, esquema, punto }) {
       html("p", { class: "maqueta-frase", texto: guia.cierre }));
   }
 
-  // Las lecturas del panel, que cambian con el estado.
+  // Las lecturas del panel, que cambian con el estado. Mientras se monta el panel de otra
+  // situación, las lecturas son las del anterior y no se tocan: ponerEscenario() vuelve a llamar
+  // a pintarPanel() cuando el nuevo está montado (PR #140).
   function pintarPanel(estado) {
+    if (lecturas.escenario !== estado.escenario) return;
     if (estado.escenario === "calor" && lecturas.lectura) {
       const { celdas: hs } = horasDeSol(estado);
       const patio = hs.filter((_, i) => celdas[i].sup === "patio");
@@ -386,7 +391,10 @@ export function crear({ ctx, esquema, punto }) {
       const t = temperaturaA(d, estado.hora);
       lecturas.selector.value = String(indiceCalor(estado));
       lecturas.entrada.textContent = TEXTOS.extremo.entrada.replace("%fecha%", mayuscula(fechaLarga(d.fecha)));
-      lecturas.lectura.textContent = `A las ${Math.floor(estado.hora)}:00, la zona estaba a ${coma(t)} °C${t > umbral ? `, por encima de ${umbral} °C` : ""}. Ese día pasó de ${umbral} °C en ${d.horas_sobre} de sus 10 horas de clase.`;
+      const horas = d.horas_sobre === 0
+        ? `no pasó de ${umbral} °C en ninguna de sus horas de clase`
+        : `pasó de ${umbral} °C en ${d.horas_sobre} de sus 10 horas de clase`;
+      lecturas.lectura.textContent = `A las ${Math.floor(estado.hora)}:00, la zona estaba a ${coma(t)} °C${t > umbral ? `, por encima de ${umbral} °C` : ""}. Ese día ${horas}.`;
     }
     if (lecturas.guia && guia) pintarGuia(estado);
     pintarBotones(estado);
