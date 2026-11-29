@@ -1,0 +1,1655 @@
+{
+  "descripcion": "Lluvia de ERA5 frente a CHIRPS v3.0 en el punto de cada escuela, en días UTC. La diferencia entre las fuentes es una limitación que se declara, no una calificación de ninguna de las dos.",
+  "fuentes": {
+    "era5": {
+      "nombre": "ERA5, serie horaria por punto (ECMWF, para el C3S)",
+      "version": "reanalysis-era5-single-levels-timeseries",
+      "licencia": "CC-BY-4.0",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries"
+    },
+    "chirps": {
+      "nombre": "CHIRPS v3.0, Climate Hazards Center (UCSB)",
+      "colecciones": [
+        "UCSB-CHC/CHIRPS/V3/DAILY_RNL",
+        "UCSB-CHC/CHIRPS/V3/DAILY_SAT"
+      ],
+      "licencia": "CC-BY-4.0",
+      "url_licencia": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.chc.ucsb.edu/data/chirps3",
+      "fecha_acceso": "2026-11-28",
+      "cita": "Climate Hazards Center Infrared Precipitation with Stations version 3 (CHIRPS3) Data Repository: https://doi.org/10.15780/G2JQ0P (2025). Data was accessed on 2026-11-28."
+    }
+  },
+  "escuelas": {
+    "sv-88118": {
+      "punto": {
+        "lat": 13.97567,
+        "lon": -89.34056
+      },
+      "era5": {
+        "punto_rejilla": {
+          "lat": 14.0,
+          "lon": -89.25
+        },
+        "resolucion_grados": 0.25
+      },
+      "chirps": {
+        "pixel_centro": {
+          "lat": 13.975,
+          "lon": -89.325
+        },
+        "resolucion_grados": 0.05,
+        "fecha_acceso": "2026-11-28"
+      },
+      "total_anual_mm": {
+        "media_1981_2025": {
+          "era5": 734.1723,
+          "chirps": 2030.1799
+        },
+        "serie": [
+          {
+            "anio": 1981,
+            "era5": 760.6883,
+            "chirps": 2211.0719
+          },
+          {
+            "anio": 1982,
+            "era5": 783.2899,
+            "chirps": 2069.195
+          },
+          {
+            "anio": 1983,
+            "era5": 483.3822,
+            "chirps": 1687.7991
+          },
+          {
+            "anio": 1984,
+            "era5": 859.1189,
+            "chirps": 1868.5055
+          },
+          {
+            "anio": 1985,
+            "era5": 445.5574,
+            "chirps": 2014.8247
+          },
+          {
+            "anio": 1986,
+            "era5": 409.476,
+            "chirps": 1837.1499
+          },
+          {
+            "anio": 1987,
+            "era5": 547.3247,
+            "chirps": 2035.3433
+          },
+          {
+            "anio": 1988,
+            "era5": 840.6646,
+            "chirps": 2018.7601
+          },
+          {
+            "anio": 1989,
+            "era5": 777.1449,
+            "chirps": 2631.1475
+          },
+          {
+            "anio": 1990,
+            "era5": 533.4942,
+            "chirps": 2419.5947
+          },
+          {
+            "anio": 1991,
+            "era5": 503.0568,
+            "chirps": 2171.5074
+          },
+          {
+            "anio": 1992,
+            "era5": 597.7945,
+            "chirps": 2126.348
+          },
+          {
+            "anio": 1993,
+            "era5": 808.0051,
+            "chirps": 2082.3163
+          },
+          {
+            "anio": 1994,
+            "era5": 459.7986,
+            "chirps": 1786.2125
+          },
+          {
+            "anio": 1995,
+            "era5": 1063.8905,
+            "chirps": 1859.4275
+          },
+          {
+            "anio": 1996,
+            "era5": 816.469,
+            "chirps": 2387.3558
+          },
+          {
+            "anio": 1997,
+            "era5": 742.2609,
+            "chirps": 1743.3288
+          },
+          {
+            "anio": 1998,
+            "era5": 990.0744,
+            "chirps": 2106.5937
+          },
+          {
+            "anio": 1999,
+            "era5": 959.5387,
+            "chirps": 1976.4676
+          },
+          {
+            "anio": 2000,
+            "era5": 646.1051,
+            "chirps": 1686.9251
+          },
+          {
+            "anio": 2001,
+            "era5": 476.392,
+            "chirps": 1710.0632
+          },
+          {
+            "anio": 2002,
+            "era5": 711.6251,
+            "chirps": 1907.8633
+          },
+          {
+            "anio": 2003,
+            "era5": 478.893,
+            "chirps": 1956.5962
+          },
+          {
+            "anio": 2004,
+            "era5": 526.5796,
+            "chirps": 1973.7877
+          },
+          {
+            "anio": 2005,
+            "era5": 1141.4564,
+            "chirps": 2273.9017
+          },
+          {
+            "anio": 2006,
+            "era5": 752.7032,
+            "chirps": 2275.2541
+          },
+          {
+            "anio": 2007,
+            "era5": 765.7113,
+            "chirps": 1852.6904
+          },
+          {
+            "anio": 2008,
+            "era5": 1167.3582,
+            "chirps": 2254.3571
+          },
+          {
+            "anio": 2009,
+            "era5": 572.3929,
+            "chirps": 1875.5791
+          },
+          {
+            "anio": 2010,
+            "era5": 1211.4632,
+            "chirps": 2418.3374
+          },
+          {
+            "anio": 2011,
+            "era5": 989.851,
+            "chirps": 2377.6715
+          },
+          {
+            "anio": 2012,
+            "era5": 440.5997,
+            "chirps": 1972.3855
+          },
+          {
+            "anio": 2013,
+            "era5": 671.1388,
+            "chirps": 2075.2291
+          },
+          {
+            "anio": 2014,
+            "era5": 637.3203,
+            "chirps": 2146.5491
+          },
+          {
+            "anio": 2015,
+            "era5": 647.6784,
+            "chirps": 1770.9573
+          },
+          {
+            "anio": 2016,
+            "era5": 444.1957,
+            "chirps": 1628.7003
+          },
+          {
+            "anio": 2017,
+            "era5": 872.2703,
+            "chirps": 2037.2952
+          },
+          {
+            "anio": 2018,
+            "era5": 646.2026,
+            "chirps": 1924.71
+          },
+          {
+            "anio": 2019,
+            "era5": 622.7665,
+            "chirps": 1756.9495
+          },
+          {
+            "anio": 2020,
+            "era5": 1092.586,
+            "chirps": 2369.7764
+          },
+          {
+            "anio": 2021,
+            "era5": 699.8854,
+            "chirps": 1926.1102
+          },
+          {
+            "anio": 2022,
+            "era5": 1187.7365,
+            "chirps": 2099.0324
+          },
+          {
+            "anio": 2023,
+            "era5": 611.897,
+            "chirps": 1779.1921
+          },
+          {
+            "anio": 2024,
+            "era5": 1069.242,
+            "chirps": 2072.1081
+          },
+          {
+            "anio": 2025,
+            "era5": 572.675,
+            "chirps": 2203.1235
+          }
+        ]
+      },
+      "sesgo_anual_mm": -1296.0076,
+      "sesgo_anual_relativo": -0.6384,
+      "correlacion_diaria": {
+        "DAILY_RNL": {
+          "r": 0.6756,
+          "dias": 16436,
+          "periodo": [
+            1981,
+            2025
+          ],
+          "nota": "reparte la péntada con ERA5: el acuerdo diario sale por construcción"
+        },
+        "DAILY_SAT": {
+          "r": 0.4654,
+          "dias": 10227,
+          "periodo": [
+            1998,
+            2025
+          ],
+          "nota": "reparte la péntada con IMERG Late V07, sin ERA5"
+        }
+      },
+      "p99_mm": {
+        "periodo": [
+          1991,
+          2020
+        ],
+        "dias_base": 10958,
+        "era5": 25.6342,
+        "chirps": 43.6909,
+        "empates": {
+          "era5": 0,
+          "chirps": 0
+        }
+      },
+      "dias_sobre_p99": {
+        "media_1991_2020": {
+          "era5": 3.6667,
+          "chirps": 3.6667
+        },
+        "media_1981_2025": {
+          "era5": 3.4667,
+          "chirps": 3.6667
+        },
+        "serie": [
+          {
+            "anio": 1981,
+            "era5": 3,
+            "chirps": 3
+          },
+          {
+            "anio": 1982,
+            "era5": 7,
+            "chirps": 5
+          },
+          {
+            "anio": 1983,
+            "era5": 2,
+            "chirps": 1
+          },
+          {
+            "anio": 1984,
+            "era5": 3,
+            "chirps": 3
+          },
+          {
+            "anio": 1985,
+            "era5": 0,
+            "chirps": 2
+          },
+          {
+            "anio": 1986,
+            "era5": 0,
+            "chirps": 3
+          },
+          {
+            "anio": 1987,
+            "era5": 0,
+            "chirps": 3
+          },
+          {
+            "anio": 1988,
+            "era5": 3,
+            "chirps": 5
+          },
+          {
+            "anio": 1989,
+            "era5": 4,
+            "chirps": 8
+          },
+          {
+            "anio": 1990,
+            "era5": 0,
+            "chirps": 3
+          },
+          {
+            "anio": 1991,
+            "era5": 0,
+            "chirps": 4
+          },
+          {
+            "anio": 1992,
+            "era5": 2,
+            "chirps": 5
+          },
+          {
+            "anio": 1993,
+            "era5": 3,
+            "chirps": 5
+          },
+          {
+            "anio": 1994,
+            "era5": 1,
+            "chirps": 4
+          },
+          {
+            "anio": 1995,
+            "era5": 5,
+            "chirps": 1
+          },
+          {
+            "anio": 1996,
+            "era5": 4,
+            "chirps": 5
+          },
+          {
+            "anio": 1997,
+            "era5": 4,
+            "chirps": 2
+          },
+          {
+            "anio": 1998,
+            "era5": 7,
+            "chirps": 4
+          },
+          {
+            "anio": 1999,
+            "era5": 4,
+            "chirps": 3
+          },
+          {
+            "anio": 2000,
+            "era5": 2,
+            "chirps": 1
+          },
+          {
+            "anio": 2001,
+            "era5": 1,
+            "chirps": 2
+          },
+          {
+            "anio": 2002,
+            "era5": 5,
+            "chirps": 4
+          },
+          {
+            "anio": 2003,
+            "era5": 1,
+            "chirps": 4
+          },
+          {
+            "anio": 2004,
+            "era5": 1,
+            "chirps": 2
+          },
+          {
+            "anio": 2005,
+            "era5": 6,
+            "chirps": 5
+          },
+          {
+            "anio": 2006,
+            "era5": 2,
+            "chirps": 3
+          },
+          {
+            "anio": 2007,
+            "era5": 4,
+            "chirps": 3
+          },
+          {
+            "anio": 2008,
+            "era5": 12,
+            "chirps": 5
+          },
+          {
+            "anio": 2009,
+            "era5": 2,
+            "chirps": 4
+          },
+          {
+            "anio": 2010,
+            "era5": 9,
+            "chirps": 9
+          },
+          {
+            "anio": 2011,
+            "era5": 7,
+            "chirps": 6
+          },
+          {
+            "anio": 2012,
+            "era5": 0,
+            "chirps": 3
+          },
+          {
+            "anio": 2013,
+            "era5": 2,
+            "chirps": 1
+          },
+          {
+            "anio": 2014,
+            "era5": 3,
+            "chirps": 4
+          },
+          {
+            "anio": 2015,
+            "era5": 5,
+            "chirps": 2
+          },
+          {
+            "anio": 2016,
+            "era5": 1,
+            "chirps": 0
+          },
+          {
+            "anio": 2017,
+            "era5": 6,
+            "chirps": 5
+          },
+          {
+            "anio": 2018,
+            "era5": 3,
+            "chirps": 3
+          },
+          {
+            "anio": 2019,
+            "era5": 2,
+            "chirps": 1
+          },
+          {
+            "anio": 2020,
+            "era5": 6,
+            "chirps": 10
+          },
+          {
+            "anio": 2021,
+            "era5": 4,
+            "chirps": 5
+          },
+          {
+            "anio": 2022,
+            "era5": 6,
+            "chirps": 4
+          },
+          {
+            "anio": 2023,
+            "era5": 2,
+            "chirps": 1
+          },
+          {
+            "anio": 2024,
+            "era5": 11,
+            "chirps": 3
+          },
+          {
+            "anio": 2025,
+            "era5": 1,
+            "chirps": 6
+          }
+        ]
+      },
+      "control_sat_rnl": {
+        "periodo": [
+          1998,
+          2025
+        ],
+        "max_diferencia_anual_mm": 0.0001
+      },
+      "insumos_sha256": {
+        "recortes/sv-88118/era5/celda.json": "c68e63a2e2a229db61f39acd86d00dfcc51d0935955c95e15bc26820c3759bdc",
+        "recortes/sv-88118/era5/serie.parquet": "d6b7477bb2afc65de77088c0792da18b9b7a92ce35e69c65dab9d7d3e5f7a76e",
+        "recortes/sv-88118/chirps/diaria-sat.csv": "4a7e4823262cdcd01f7817f74706aa6585f0d368297254743cf04479be11ad41",
+        "recortes/sv-88118/chirps/diaria.csv": "e64aca366836cd96414e544538d0091fd1ebbc87021a00142be7a16d77fe16ba",
+        "recortes/sv-88118/chirps/pixel.json": "222c98dce705fd766181324e898511ef94ddb0c4d3f11527e4ae4808e869cc44"
+      }
+    },
+    "co-nicolas-esguerra": {
+      "punto": {
+        "lat": 4.63279,
+        "lon": -74.122
+      },
+      "era5": {
+        "punto_rejilla": {
+          "lat": 4.75,
+          "lon": -74.0
+        },
+        "resolucion_grados": 0.25
+      },
+      "chirps": {
+        "pixel_centro": {
+          "lat": 4.625,
+          "lon": -74.125
+        },
+        "resolucion_grados": 0.05,
+        "fecha_acceso": "2026-11-28"
+      },
+      "total_anual_mm": {
+        "media_1981_2025": {
+          "era5": 1124.7397,
+          "chirps": 1004.2388
+        },
+        "serie": [
+          {
+            "anio": 1981,
+            "era5": 1318.3029,
+            "chirps": 1153.4458
+          },
+          {
+            "anio": 1982,
+            "era5": 1197.6621,
+            "chirps": 1128.1257
+          },
+          {
+            "anio": 1983,
+            "era5": 868.3763,
+            "chirps": 963.1431
+          },
+          {
+            "anio": 1984,
+            "era5": 1000.1607,
+            "chirps": 1095.1915
+          },
+          {
+            "anio": 1985,
+            "era5": 1107.5826,
+            "chirps": 824.4678
+          },
+          {
+            "anio": 1986,
+            "era5": 1252.4528,
+            "chirps": 1018.9608
+          },
+          {
+            "anio": 1987,
+            "era5": 1033.9351,
+            "chirps": 1035.3949
+          },
+          {
+            "anio": 1988,
+            "era5": 1352.5741,
+            "chirps": 977.2234
+          },
+          {
+            "anio": 1989,
+            "era5": 1266.7811,
+            "chirps": 1073.5965
+          },
+          {
+            "anio": 1990,
+            "era5": 1028.9242,
+            "chirps": 975.8724
+          },
+          {
+            "anio": 1991,
+            "era5": 1156.5497,
+            "chirps": 877.4444
+          },
+          {
+            "anio": 1992,
+            "era5": 809.2086,
+            "chirps": 836.8955
+          },
+          {
+            "anio": 1993,
+            "era5": 1151.973,
+            "chirps": 991.26
+          },
+          {
+            "anio": 1994,
+            "era5": 1220.0432,
+            "chirps": 951.1313
+          },
+          {
+            "anio": 1995,
+            "era5": 1013.9275,
+            "chirps": 828.5332
+          },
+          {
+            "anio": 1996,
+            "era5": 1113.3642,
+            "chirps": 1062.9996
+          },
+          {
+            "anio": 1997,
+            "era5": 857.0366,
+            "chirps": 669.2204
+          },
+          {
+            "anio": 1998,
+            "era5": 898.0994,
+            "chirps": 1013.0847
+          },
+          {
+            "anio": 1999,
+            "era5": 1081.085,
+            "chirps": 1030.3523
+          },
+          {
+            "anio": 2000,
+            "era5": 998.5542,
+            "chirps": 953.0371
+          },
+          {
+            "anio": 2001,
+            "era5": 758.1189,
+            "chirps": 760.5862
+          },
+          {
+            "anio": 2002,
+            "era5": 869.159,
+            "chirps": 934.811
+          },
+          {
+            "anio": 2003,
+            "era5": 891.6016,
+            "chirps": 933.5107
+          },
+          {
+            "anio": 2004,
+            "era5": 742.3098,
+            "chirps": 1062.7333
+          },
+          {
+            "anio": 2005,
+            "era5": 941.5503,
+            "chirps": 995.6428
+          },
+          {
+            "anio": 2006,
+            "era5": 1049.8922,
+            "chirps": 1137.9208
+          },
+          {
+            "anio": 2007,
+            "era5": 824.4023,
+            "chirps": 945.0904
+          },
+          {
+            "anio": 2008,
+            "era5": 1091.7051,
+            "chirps": 1124.4984
+          },
+          {
+            "anio": 2009,
+            "era5": 884.6359,
+            "chirps": 855.8047
+          },
+          {
+            "anio": 2010,
+            "era5": 1364.6328,
+            "chirps": 1440.9727
+          },
+          {
+            "anio": 2011,
+            "era5": 1945.9078,
+            "chirps": 1619.1671
+          },
+          {
+            "anio": 2012,
+            "era5": 1323.0889,
+            "chirps": 1040.5503
+          },
+          {
+            "anio": 2013,
+            "era5": 1199.5969,
+            "chirps": 1002.3675
+          },
+          {
+            "anio": 2014,
+            "era5": 1033.9823,
+            "chirps": 914.5651
+          },
+          {
+            "anio": 2015,
+            "era5": 807.4775,
+            "chirps": 576.8228
+          },
+          {
+            "anio": 2016,
+            "era5": 1267.9777,
+            "chirps": 989.6385
+          },
+          {
+            "anio": 2017,
+            "era5": 1590.157,
+            "chirps": 1077.6803
+          },
+          {
+            "anio": 2018,
+            "era5": 1432.971,
+            "chirps": 941.7328
+          },
+          {
+            "anio": 2019,
+            "era5": 1316.0205,
+            "chirps": 943.9252
+          },
+          {
+            "anio": 2020,
+            "era5": 1089.1745,
+            "chirps": 943.6924
+          },
+          {
+            "anio": 2021,
+            "era5": 1338.9492,
+            "chirps": 934.4195
+          },
+          {
+            "anio": 2022,
+            "era5": 1308.9988,
+            "chirps": 1388.8855
+          },
+          {
+            "anio": 2023,
+            "era5": 1215.6515,
+            "chirps": 1027.7037
+          },
+          {
+            "anio": 2024,
+            "era5": 1140.1649,
+            "chirps": 1016.5858
+          },
+          {
+            "anio": 2025,
+            "era5": 1458.5671,
+            "chirps": 1122.0592
+          }
+        ]
+      },
+      "sesgo_anual_mm": 120.5009,
+      "sesgo_anual_relativo": 0.12,
+      "correlacion_diaria": {
+        "DAILY_RNL": {
+          "r": 0.595,
+          "dias": 16436,
+          "periodo": [
+            1981,
+            2025
+          ],
+          "nota": "reparte la péntada con ERA5: el acuerdo diario sale por construcción"
+        },
+        "DAILY_SAT": {
+          "r": 0.4638,
+          "dias": 10227,
+          "periodo": [
+            1998,
+            2025
+          ],
+          "nota": "reparte la péntada con IMERG Late V07, sin ERA5"
+        }
+      },
+      "p99_mm": {
+        "periodo": [
+          1991,
+          2020
+        ],
+        "dias_base": 10958,
+        "era5": 21.9961,
+        "chirps": 15.36,
+        "empates": {
+          "era5": 0,
+          "chirps": 0
+        }
+      },
+      "dias_sobre_p99": {
+        "media_1991_2020": {
+          "era5": 3.6667,
+          "chirps": 3.6667
+        },
+        "media_1981_2025": {
+          "era5": 3.8444,
+          "chirps": 3.8444
+        },
+        "serie": [
+          {
+            "anio": 1981,
+            "era5": 5,
+            "chirps": 5
+          },
+          {
+            "anio": 1982,
+            "era5": 2,
+            "chirps": 3
+          },
+          {
+            "anio": 1983,
+            "era5": 4,
+            "chirps": 6
+          },
+          {
+            "anio": 1984,
+            "era5": 2,
+            "chirps": 2
+          },
+          {
+            "anio": 1985,
+            "era5": 1,
+            "chirps": 2
+          },
+          {
+            "anio": 1986,
+            "era5": 4,
+            "chirps": 4
+          },
+          {
+            "anio": 1987,
+            "era5": 8,
+            "chirps": 3
+          },
+          {
+            "anio": 1988,
+            "era5": 7,
+            "chirps": 4
+          },
+          {
+            "anio": 1989,
+            "era5": 6,
+            "chirps": 3
+          },
+          {
+            "anio": 1990,
+            "era5": 1,
+            "chirps": 4
+          },
+          {
+            "anio": 1991,
+            "era5": 0,
+            "chirps": 3
+          },
+          {
+            "anio": 1992,
+            "era5": 1,
+            "chirps": 2
+          },
+          {
+            "anio": 1993,
+            "era5": 3,
+            "chirps": 2
+          },
+          {
+            "anio": 1994,
+            "era5": 4,
+            "chirps": 3
+          },
+          {
+            "anio": 1995,
+            "era5": 3,
+            "chirps": 0
+          },
+          {
+            "anio": 1996,
+            "era5": 2,
+            "chirps": 4
+          },
+          {
+            "anio": 1997,
+            "era5": 2,
+            "chirps": 0
+          },
+          {
+            "anio": 1998,
+            "era5": 2,
+            "chirps": 5
+          },
+          {
+            "anio": 1999,
+            "era5": 3,
+            "chirps": 3
+          },
+          {
+            "anio": 2000,
+            "era5": 5,
+            "chirps": 1
+          },
+          {
+            "anio": 2001,
+            "era5": 2,
+            "chirps": 1
+          },
+          {
+            "anio": 2002,
+            "era5": 4,
+            "chirps": 10
+          },
+          {
+            "anio": 2003,
+            "era5": 1,
+            "chirps": 2
+          },
+          {
+            "anio": 2004,
+            "era5": 0,
+            "chirps": 6
+          },
+          {
+            "anio": 2005,
+            "era5": 1,
+            "chirps": 5
+          },
+          {
+            "anio": 2006,
+            "era5": 1,
+            "chirps": 5
+          },
+          {
+            "anio": 2007,
+            "era5": 2,
+            "chirps": 5
+          },
+          {
+            "anio": 2008,
+            "era5": 2,
+            "chirps": 4
+          },
+          {
+            "anio": 2009,
+            "era5": 1,
+            "chirps": 2
+          },
+          {
+            "anio": 2010,
+            "era5": 9,
+            "chirps": 12
+          },
+          {
+            "anio": 2011,
+            "era5": 13,
+            "chirps": 14
+          },
+          {
+            "anio": 2012,
+            "era5": 6,
+            "chirps": 3
+          },
+          {
+            "anio": 2013,
+            "era5": 4,
+            "chirps": 3
+          },
+          {
+            "anio": 2014,
+            "era5": 3,
+            "chirps": 0
+          },
+          {
+            "anio": 2015,
+            "era5": 3,
+            "chirps": 1
+          },
+          {
+            "anio": 2016,
+            "era5": 6,
+            "chirps": 3
+          },
+          {
+            "anio": 2017,
+            "era5": 7,
+            "chirps": 3
+          },
+          {
+            "anio": 2018,
+            "era5": 11,
+            "chirps": 3
+          },
+          {
+            "anio": 2019,
+            "era5": 7,
+            "chirps": 2
+          },
+          {
+            "anio": 2020,
+            "era5": 2,
+            "chirps": 3
+          },
+          {
+            "anio": 2021,
+            "era5": 4,
+            "chirps": 2
+          },
+          {
+            "anio": 2022,
+            "era5": 4,
+            "chirps": 10
+          },
+          {
+            "anio": 2023,
+            "era5": 4,
+            "chirps": 7
+          },
+          {
+            "anio": 2024,
+            "era5": 4,
+            "chirps": 4
+          },
+          {
+            "anio": 2025,
+            "era5": 7,
+            "chirps": 4
+          }
+        ]
+      },
+      "control_sat_rnl": {
+        "periodo": [
+          1998,
+          2025
+        ],
+        "max_diferencia_anual_mm": 0.0
+      },
+      "insumos_sha256": {
+        "recortes/co-nicolas-esguerra/era5/celda.json": "69a2484ce32d74303dc7fac5606e0525b29a66522513c9ca3e12727fb6c5f2b0",
+        "recortes/co-nicolas-esguerra/era5/serie.parquet": "422db7f81a5e639348e76ab22ad4f0455dcd91ce8efd22151e6e1fb9619ef89a",
+        "recortes/co-nicolas-esguerra/chirps/diaria-sat.csv": "a76351b95dc58abf40309918c5debd34b79521b4722e921acb44e4587a616724",
+        "recortes/co-nicolas-esguerra/chirps/diaria.csv": "2e4b737765d219b9dfc9a8c521996384689265fa8ba72e9f3c41527416ce528c",
+        "recortes/co-nicolas-esguerra/chirps/pixel.json": "b24e3218c2f783734240ca6c337dec6abfcc379ead151837e887fda7598e2bfe"
+      }
+    },
+    "ve-rafael-maria-baralt": {
+      "punto": {
+        "lat": 10.67002,
+        "lon": -71.62749
+      },
+      "era5": {
+        "punto_rejilla": {
+          "lat": 10.75,
+          "lon": -71.75
+        },
+        "resolucion_grados": 0.25
+      },
+      "chirps": {
+        "pixel_centro": {
+          "lat": 10.675,
+          "lon": -71.625
+        },
+        "resolucion_grados": 0.05,
+        "fecha_acceso": "2026-11-28"
+      },
+      "total_anual_mm": {
+        "media_1981_2025": {
+          "era5": 1310.8465,
+          "chirps": 597.3615
+        },
+        "serie": [
+          {
+            "anio": 1981,
+            "era5": 1852.9968,
+            "chirps": 1080.7372
+          },
+          {
+            "anio": 1982,
+            "era5": 1171.196,
+            "chirps": 517.6865
+          },
+          {
+            "anio": 1983,
+            "era5": 1249.7849,
+            "chirps": 345.2212
+          },
+          {
+            "anio": 1984,
+            "era5": 1210.4425,
+            "chirps": 501.5485
+          },
+          {
+            "anio": 1985,
+            "era5": 1429.074,
+            "chirps": 619.8976
+          },
+          {
+            "anio": 1986,
+            "era5": 1409.8032,
+            "chirps": 514.706
+          },
+          {
+            "anio": 1987,
+            "era5": 1502.5232,
+            "chirps": 608.618
+          },
+          {
+            "anio": 1988,
+            "era5": 1765.1799,
+            "chirps": 773.8335
+          },
+          {
+            "anio": 1989,
+            "era5": 1268.4128,
+            "chirps": 625.0538
+          },
+          {
+            "anio": 1990,
+            "era5": 1379.3859,
+            "chirps": 647.9365
+          },
+          {
+            "anio": 1991,
+            "era5": 1031.5833,
+            "chirps": 372.6675
+          },
+          {
+            "anio": 1992,
+            "era5": 1324.0814,
+            "chirps": 627.3739
+          },
+          {
+            "anio": 1993,
+            "era5": 1338.68,
+            "chirps": 575.3558
+          },
+          {
+            "anio": 1994,
+            "era5": 1129.8017,
+            "chirps": 406.4164
+          },
+          {
+            "anio": 1995,
+            "era5": 1441.3183,
+            "chirps": 618.8541
+          },
+          {
+            "anio": 1996,
+            "era5": 1267.2186,
+            "chirps": 466.1989
+          },
+          {
+            "anio": 1997,
+            "era5": 836.3676,
+            "chirps": 346.1145
+          },
+          {
+            "anio": 1998,
+            "era5": 1524.8892,
+            "chirps": 760.8016
+          },
+          {
+            "anio": 1999,
+            "era5": 1447.1045,
+            "chirps": 795.6497
+          },
+          {
+            "anio": 2000,
+            "era5": 1076.2601,
+            "chirps": 426.8642
+          },
+          {
+            "anio": 2001,
+            "era5": 974.9141,
+            "chirps": 489.3084
+          },
+          {
+            "anio": 2002,
+            "era5": 922.0021,
+            "chirps": 322.8564
+          },
+          {
+            "anio": 2003,
+            "era5": 1443.9647,
+            "chirps": 699.7529
+          },
+          {
+            "anio": 2004,
+            "era5": 1411.9072,
+            "chirps": 772.7164
+          },
+          {
+            "anio": 2005,
+            "era5": 1559.8879,
+            "chirps": 937.872
+          },
+          {
+            "anio": 2006,
+            "era5": 1392.446,
+            "chirps": 692.8245
+          },
+          {
+            "anio": 2007,
+            "era5": 1706.8973,
+            "chirps": 691.4044
+          },
+          {
+            "anio": 2008,
+            "era5": 1535.4154,
+            "chirps": 726.4432
+          },
+          {
+            "anio": 2009,
+            "era5": 1102.7081,
+            "chirps": 409.7244
+          },
+          {
+            "anio": 2010,
+            "era5": 2283.9549,
+            "chirps": 1132.2134
+          },
+          {
+            "anio": 2011,
+            "era5": 2138.8628,
+            "chirps": 967.0125
+          },
+          {
+            "anio": 2012,
+            "era5": 1405.9219,
+            "chirps": 532.0076
+          },
+          {
+            "anio": 2013,
+            "era5": 1212.3864,
+            "chirps": 366.3383
+          },
+          {
+            "anio": 2014,
+            "era5": 879.3652,
+            "chirps": 450.2068
+          },
+          {
+            "anio": 2015,
+            "era5": 717.4189,
+            "chirps": 302.6264
+          },
+          {
+            "anio": 2016,
+            "era5": 1298.6584,
+            "chirps": 675.6718
+          },
+          {
+            "anio": 2017,
+            "era5": 1397.7661,
+            "chirps": 555.3431
+          },
+          {
+            "anio": 2018,
+            "era5": 983.2215,
+            "chirps": 416.1937
+          },
+          {
+            "anio": 2019,
+            "era5": 819.1991,
+            "chirps": 336.7206
+          },
+          {
+            "anio": 2020,
+            "era5": 1163.9371,
+            "chirps": 594.4399
+          },
+          {
+            "anio": 2021,
+            "era5": 1054.9221,
+            "chirps": 517.3126
+          },
+          {
+            "anio": 2022,
+            "era5": 1450.8271,
+            "chirps": 898.6806
+          },
+          {
+            "anio": 2023,
+            "era5": 965.2243,
+            "chirps": 498.8297
+          },
+          {
+            "anio": 2024,
+            "era5": 1414.0735,
+            "chirps": 672.2713
+          },
+          {
+            "anio": 2025,
+            "era5": 1096.1046,
+            "chirps": 590.9629
+          }
+        ]
+      },
+      "sesgo_anual_mm": 713.4849,
+      "sesgo_anual_relativo": 1.1944,
+      "correlacion_diaria": {
+        "DAILY_RNL": {
+          "r": 0.7028,
+          "dias": 16436,
+          "periodo": [
+            1981,
+            2025
+          ],
+          "nota": "reparte la péntada con ERA5: el acuerdo diario sale por construcción"
+        },
+        "DAILY_SAT": {
+          "r": 0.484,
+          "dias": 10227,
+          "periodo": [
+            1998,
+            2025
+          ],
+          "nota": "reparte la péntada con IMERG Late V07, sin ERA5"
+        }
+      },
+      "p99_mm": {
+        "periodo": [
+          1991,
+          2020
+        ],
+        "dias_base": 10958,
+        "era5": 21.9587,
+        "chirps": 13.4314,
+        "empates": {
+          "era5": 0,
+          "chirps": 0
+        }
+      },
+      "dias_sobre_p99": {
+        "media_1991_2020": {
+          "era5": 3.6667,
+          "chirps": 3.6667
+        },
+        "media_1981_2025": {
+          "era5": 3.6222,
+          "chirps": 3.8
+        },
+        "serie": [
+          {
+            "anio": 1981,
+            "era5": 7,
+            "chirps": 16
+          },
+          {
+            "anio": 1982,
+            "era5": 4,
+            "chirps": 4
+          },
+          {
+            "anio": 1983,
+            "era5": 3,
+            "chirps": 0
+          },
+          {
+            "anio": 1984,
+            "era5": 0,
+            "chirps": 2
+          },
+          {
+            "anio": 1985,
+            "era5": 3,
+            "chirps": 0
+          },
+          {
+            "anio": 1986,
+            "era5": 5,
+            "chirps": 4
+          },
+          {
+            "anio": 1987,
+            "era5": 6,
+            "chirps": 5
+          },
+          {
+            "anio": 1988,
+            "era5": 3,
+            "chirps": 5
+          },
+          {
+            "anio": 1989,
+            "era5": 3,
+            "chirps": 2
+          },
+          {
+            "anio": 1990,
+            "era5": 2,
+            "chirps": 1
+          },
+          {
+            "anio": 1991,
+            "era5": 0,
+            "chirps": 1
+          },
+          {
+            "anio": 1992,
+            "era5": 3,
+            "chirps": 7
+          },
+          {
+            "anio": 1993,
+            "era5": 2,
+            "chirps": 6
+          },
+          {
+            "anio": 1994,
+            "era5": 6,
+            "chirps": 1
+          },
+          {
+            "anio": 1995,
+            "era5": 2,
+            "chirps": 1
+          },
+          {
+            "anio": 1996,
+            "era5": 2,
+            "chirps": 0
+          },
+          {
+            "anio": 1997,
+            "era5": 2,
+            "chirps": 0
+          },
+          {
+            "anio": 1998,
+            "era5": 9,
+            "chirps": 10
+          },
+          {
+            "anio": 1999,
+            "era5": 2,
+            "chirps": 5
+          },
+          {
+            "anio": 2000,
+            "era5": 0,
+            "chirps": 2
+          },
+          {
+            "anio": 2001,
+            "era5": 1,
+            "chirps": 2
+          },
+          {
+            "anio": 2002,
+            "era5": 2,
+            "chirps": 1
+          },
+          {
+            "anio": 2003,
+            "era5": 5,
+            "chirps": 4
+          },
+          {
+            "anio": 2004,
+            "era5": 5,
+            "chirps": 6
+          },
+          {
+            "anio": 2005,
+            "era5": 1,
+            "chirps": 11
+          },
+          {
+            "anio": 2006,
+            "era5": 5,
+            "chirps": 4
+          },
+          {
+            "anio": 2007,
+            "era5": 10,
+            "chirps": 5
+          },
+          {
+            "anio": 2008,
+            "era5": 3,
+            "chirps": 8
+          },
+          {
+            "anio": 2009,
+            "era5": 3,
+            "chirps": 0
+          },
+          {
+            "anio": 2010,
+            "era5": 13,
+            "chirps": 6
+          },
+          {
+            "anio": 2011,
+            "era5": 9,
+            "chirps": 9
+          },
+          {
+            "anio": 2012,
+            "era5": 4,
+            "chirps": 0
+          },
+          {
+            "anio": 2013,
+            "era5": 2,
+            "chirps": 1
+          },
+          {
+            "anio": 2014,
+            "era5": 4,
+            "chirps": 4
+          },
+          {
+            "anio": 2015,
+            "era5": 0,
+            "chirps": 1
+          },
+          {
+            "anio": 2016,
+            "era5": 3,
+            "chirps": 7
+          },
+          {
+            "anio": 2017,
+            "era5": 4,
+            "chirps": 2
+          },
+          {
+            "anio": 2018,
+            "era5": 2,
+            "chirps": 2
+          },
+          {
+            "anio": 2019,
+            "era5": 4,
+            "chirps": 1
+          },
+          {
+            "anio": 2020,
+            "era5": 2,
+            "chirps": 3
+          },
+          {
+            "anio": 2021,
+            "era5": 4,
+            "chirps": 3
+          },
+          {
+            "anio": 2022,
+            "era5": 6,
+            "chirps": 9
+          },
+          {
+            "anio": 2023,
+            "era5": 2,
+            "chirps": 4
+          },
+          {
+            "anio": 2024,
+            "era5": 3,
+            "chirps": 2
+          },
+          {
+            "anio": 2025,
+            "era5": 2,
+            "chirps": 4
+          }
+        ]
+      },
+      "control_sat_rnl": {
+        "periodo": [
+          1998,
+          2025
+        ],
+        "max_diferencia_anual_mm": 0.0
+      },
+      "insumos_sha256": {
+        "recortes/ve-rafael-maria-baralt/era5/celda.json": "5cfe9971dac22c7bb2b3965e574bd42d85a5e828adccf293227dbb640cb7c65c",
+        "recortes/ve-rafael-maria-baralt/era5/serie.parquet": "ff04aaa32110b01457d4c8da74c25d03e45515932457167432319787b1025fbd",
+        "recortes/ve-rafael-maria-baralt/chirps/diaria-sat.csv": "113c196da4af42510cc366600545651d89d81cc33aa68d20db764286014ca8b7",
+        "recortes/ve-rafael-maria-baralt/chirps/diaria.csv": "4096dd4806dceaebcdf6fb4f100a2649b60db198e09ef05b9d21dfddc8f794dc",
+        "recortes/ve-rafael-maria-baralt/chirps/pixel.json": "27ba194dbece90258e223a1a7a6c47cf1fdd534f346081d16312d4d6a1fb763b"
+      }
+    }
+  },
+  "limites": [
+    "la diferencia entre ERA5 y CHIRPS es una limitación que se declara, no una calificación de ninguna de las dos fuentes",
+    "ERA5 es el punto de rejilla de 0,25° más cercano a la escuela y CHIRPS el píxel de 0,05° que la contiene: no describen la misma superficie",
+    "CHIRPS diario es una péntada repartida entre sus días: sus extremos diarios no son extremos independientes medidos en estaciones (readme diario de CHIRPS v3.0)",
+    "DAILY_RNL reparte la péntada con ERA5: su acuerdo diario con ERA5 sale por construcción y no es una validación independiente (readme diario de CHIRPS v3.0)",
+    "el día de CHIRPS es una etiqueta UTC del reparto; las estaciones que entran en la péntada tienen ventanas de observación distintas, y no siempre conocidas",
+    "no es un pronóstico ni una evaluación oficial de riesgo"
+  ],
+  "commit": "ecfdfb38f8b389bfbd361c558641d27ea2a02a10",
+  "corrida_utc": "2026-11-29T02:08:55+00:00"
+}
