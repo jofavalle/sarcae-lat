@@ -31,25 +31,36 @@ export function iniciar(ctx) {
   const estado = document.getElementById("preguntar-estado");
   if (!seccion || !formulario || !entrada || !boton || !estado) return;
 
+  // La consulta va arriba, centrada; la respuesta, justo debajo de la barra, y las preguntas
+  // frecuentes, al final de la sección, después de la demostración.
   estado.setAttribute("aria-live", "polite");
   const frecuentes = el("div", { class: "frecuentes" });
   const respuesta = el("p", { class: "respuesta", "aria-live": "polite" });
-  formulario.before(frecuentes);
+  const demo = document.getElementById("preguntar-demostracion");
+  (demo ?? estado).after(frecuentes);
   formulario.after(respuesta);
 
   // La verificación de edad es declarativa en esta maqueta (decisión #72, opción c): el LLM
   // responde solo a docente y dirección, que declaran su fecha de nacimiento. En un
   // despliegue real iría una verificación institucional. Estudiantes ve solo la reserva:
   // su texto libre no se envía.
+  // La fecha va encima de la barra, porque «Preguntar» no se habilita sin ella, y mientras
+  // falte, avisoFecha lo dice junto al botón.
   const nacimiento = el("input", { type: "date", id: "asistente-nacimiento" });
   const filaAdulto = el("label", { class: "adulto-fila" },
-    el("span", { texto: "Fecha de nacimiento (el registro docente y de dirección es para mayores de edad):" }),
+    el("span", {},
+      el("strong", { texto: "Antes de preguntar," }),
+      " indica tu fecha de nacimiento (el registro docente y de dirección es para mayores de edad):"),
     nacimiento);
-  const notaAdulto = el("p", { class: "nota", texto:
+  const notaAdulto = el("p", { class: "nota nota-adulto", texto:
     "La fecha es declarativa en esta maqueta; en un despliegue real iría una verificación institucional." });
+  const avisoFecha = el("p", { class: "nota aviso-fecha", id: "asistente-aviso-fecha", "aria-live": "polite" });
   const notaEstudiante = el("p", { class: "nota", texto:
-    "Con este registro se responde con las preguntas frecuentes de arriba, que escribió el equipo." });
-  formulario.append(filaAdulto, notaAdulto, notaEstudiante);
+    "Con este registro se responde con las preguntas frecuentes de más abajo, que escribió el equipo." });
+  formulario.prepend(filaAdulto, notaAdulto);
+  formulario.querySelector(".pregunta-fila")?.after(avisoFecha);
+  formulario.append(notaEstudiante);
+  boton.setAttribute("aria-describedby", avisoFecha.id);
 
   // valueAsDate da la medianoche UTC del día elegido, así que esa fecha se lee en UTC; el día
   // de hoy, en cambio, es el de quien consulta: en UTC, en El Salvador desde las 18:00
@@ -70,7 +81,6 @@ export function iniciar(ctx) {
   // docente y dirección (#72). No llaman al modelo. Las preguntas están en el HTML, y
   // datos/comun/demostracion.json se pide al pulsar la primera, para no cargar la primera
   // pantalla. Al cambiar de escuela se recarga la página, así que la escuela no cambia aquí.
-  const demo = document.getElementById("preguntar-demostracion");
   const ORIGEN_DEMO = {
     equipo: "Respuesta de demostración, escrita por el equipo a partir de la ficha de la escuela.",
     modelo: "Respuesta de demostración, grabada del modelo.",
@@ -94,6 +104,8 @@ export function iniciar(ctx) {
     estado.textContent = ORIGEN_DEMO[r.origen] ?? ORIGEN_DEMO.equipo;
     estado.classList.remove("hueco");
     respuesta.textContent = r.texto;
+    // La respuesta sale arriba, bajo la barra con la pregunta: se sube hasta ella.
+    formulario.scrollIntoView({ block: "start" });
   });
 
   const pintarPorRegistro = () => {
@@ -104,6 +116,12 @@ export function iniciar(ctx) {
     notaEstudiante.hidden = !estudiante;
     entrada.disabled = estudiante;
     boton.disabled = estudiante || (filaAdulto.hidden ? false : !mayorDeEdad());
+    const pideFecha = !estudiante && !mayorDeEdad();
+    filaAdulto.classList.toggle("pendiente", pideFecha);
+    avisoFecha.hidden = !pideFecha;
+    avisoFecha.textContent = !pideFecha ? ""
+      : nacimiento.value ? "«Preguntar» se habilita solo con una fecha de nacimiento de una persona mayor de edad."
+      : "Para habilitar «Preguntar», indica primero tu fecha de nacimiento, arriba.";
   };
   nacimiento.addEventListener("input", pintarPorRegistro);
 
@@ -138,7 +156,7 @@ export function iniciar(ctx) {
   };
 
   cargarReserva().then(pintarFrecuentes);
-  estado.textContent = "El asistente responde desde la ficha de la escuela; si la IA no está disponible, se usan las preguntas frecuentes de arriba.";
+  estado.textContent = "El asistente responde desde la ficha de la escuela; si la IA no está disponible, se usan las preguntas frecuentes de más abajo.";
   pintarPorRegistro();
 
   ctx.alCambiar((_, cambiadas) => {

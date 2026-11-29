@@ -16,8 +16,19 @@
    campo activo necesita 3:1 para que se vea dónde escribir (WCAG 1.4.11; pendiente de la #77,
    que src/contraste.py vigila). base.css pone el de .pregunta-fila; aquí solo se cambia el color. */
 .pregunta-fila { border-color: var(--texto-2); }
-.adulto-fila { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: baseline; font-size: var(--t-nota); margin-block-start: var(--e-3); }
+/* La consulta va arriba y centrada: la fecha, la barra, la respuesta y su estado comparten una
+   columna de 760 px en medio de la sección. */
+#preguntar .pregunta, #preguntar .respuesta, #preguntar-estado { width: 100%; max-width: 760px; justify-self: center; }
+/* La fecha, primer paso para docente y dirección: con el borde de acción mientras falte. */
+.adulto-fila {
+  display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: baseline; font-size: var(--t-pequeno);
+  padding-inline-start: var(--e-3); border-inline-start: 2px solid transparent;
+}
+.adulto-fila.pendiente { border-inline-start-color: var(--accion); }
+.nota-adulto { margin-block-end: var(--e-3); }
+.aviso-fecha { color: var(--accion); }
 #asistente-nacimiento {
+  flex: none;
   background: var(--superficie-2); border: 1px solid var(--texto-2); border-radius: var(--radio-1);
   padding: 4px var(--e-2); font-size: var(--t-pequeno);
 }

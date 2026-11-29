@@ -337,6 +337,10 @@ script que las baja y la métrica (#46). [Aviso histórico de NCEI](https://www.
   **glfx.js** (MIT, «Copyright (C) 2011 by Evan Wallace») y **d3-color** (BSD-3-Clause,
   «Copyright 2010-2016 Mike Bostock»). El paquete incluye dependencias con licencias ISC, MIT,
   BSD-2-Clause, BSD-3-Clause y Apache-2.0. [Dependencias del paquete](https://registry.npmjs.org/maplibre-gl/6.20.0).
+- **Octicons 19.43.0** (MIT). «Copyright (c) 2026 GitHub Inc.». El ícono `mark-github-16`, junto al
+  enlace al repositorio en el pie del sitio. El logo de GitHub es una marca de GitHub, Inc.
+  [Versión en npm](https://www.npmjs.com/package/@primer/octicons/v/19.43.0) ·
+  [Archivos y procedencia](web/vendor/octicons-19.43.0/ORIGEN.md).
 - **Las dependencias de Python** de `requirements.txt` se instalan con pip y no se versionan:
   numpy y pandas (BSD-3-Clause), pyarrow y cdsapi (Apache-2.0), y netCDF4 y pytest (MIT).
 
@@ -363,8 +367,9 @@ por PR.
   [texto legal](LICENSE-CC-BY-4.0.txt) ·
   [traducción oficial al español](https://creativecommons.org/licenses/by/4.0/legalcode.es).
 - **Los datos y el código de terceros conservan su licencia**: la de cada fuente, en
-  [Fuentes y licencias](#fuentes-y-licencias), y la de MapLibre, en
-  [web/vendor/maplibre-gl-6.20.0/LICENSE.txt](web/vendor/maplibre-gl-6.20.0/LICENSE.txt).
+  [Fuentes y licencias](#fuentes-y-licencias), la de MapLibre, en
+  [web/vendor/maplibre-gl-6.20.0/LICENSE.txt](web/vendor/maplibre-gl-6.20.0/LICENSE.txt), y la de
+  Octicons, en [web/vendor/octicons-19.43.0/LICENSE](web/vendor/octicons-19.43.0/LICENSE).
 
 Para citar el material:
 
