@@ -1,14 +1,11 @@
 /* Estilo de web/js/maqueta.js: la maqueta genérica (orden #65). Todo valor sale de
    tokens.css; los de la escena son los del prototipo de web/direcciones/estilo.css. */
 
-/* Con la maqueta montada, el lienzo crece con ella: la escena lleva su proporción, y debajo
-   van la leyenda y las tablas. */
-.lienzo:has(> #maqueta.con-escena) { aspect-ratio: auto; min-height: 0; }
-#maqueta.con-escena { display: grid; gap: var(--e-3); align-content: start; }
-
-.maqueta-escena { position: relative; }
+/* La escena llena el lienzo, con su proporción (xMidYMid meet). La leyenda y las tablas van
+   en #maqueta-notas, en la columna lateral (orden #127). */
+.maqueta-escena { position: relative; height: 100%; }
 .maqueta-escena[hidden] { display: none; }
-.maqueta-svg { width: 100%; height: auto; display: block; filter: var(--sombra-maqueta); }
+.maqueta-svg { width: 100%; height: 100%; display: block; filter: var(--sombra-maqueta); }
 .maqueta-svg.sin-sol { filter: brightness(0.6) saturate(0.7) var(--sombra-maqueta); }
 
 /* El rótulo de que no es la escuela: sobre la escena, arriba a la derecha, siempre visible. */
@@ -41,8 +38,20 @@
 .maqueta-svg text { font-family: var(--fuente-texto); font-size: 1.6px; fill: var(--texto); }
 .maqueta-svg .sombras polygon, .maqueta-svg .sombras ellipse { fill: var(--sombra-escena); }
 .maqueta-svg .cancha-linea { fill: none; stroke: var(--cancha-linea); stroke-width: 0.15; }
-.maqueta-svg .tronco { stroke: var(--tronco); stroke-width: 0.5; }
-.maqueta-svg .copa { fill: var(--copa); stroke: var(--copa-luz); stroke-width: 0.25; }
+.maqueta-svg .tronco { stroke: var(--tronco); stroke-width: 0.7; stroke-linecap: round; }
+.maqueta-svg .copa { fill: var(--copa); stroke: color-mix(in oklab, var(--copa) 70%, var(--fondo)); stroke-width: 0.15; }
+.maqueta-svg .copa-luz { fill: var(--copa-luz); }
+/* Los materiales (orden #127): mezclas de los tokens, sin colores nuevos. */
+.maqueta-svg .pasto { fill: color-mix(in oklab, var(--copa) 38%, var(--suelo)); }
+.maqueta-svg .pasto-trazo { fill: none; stroke: color-mix(in oklab, var(--copa-luz) 45%, var(--suelo)); stroke-width: 0.12; stroke-linecap: round; }
+.maqueta-svg .acera { fill: color-mix(in oklab, var(--patio) 70%, var(--muro-oscuro)); }
+.maqueta-svg .zocalo { fill: var(--muro-oscuro); fill-opacity: 0.55; }
+.maqueta-svg .bajo-alero { fill: var(--sombra-escena); }
+.maqueta-svg .pretil { fill: none; stroke: var(--techo-lado); stroke-width: 0.18; }
+.maqueta-svg .ondas { fill: none; stroke: var(--techo-lado); stroke-opacity: 0.35; stroke-width: 0.08; }
+.maqueta-svg .cielo-luz { stop-color: var(--sol); }
+.maqueta-svg .malla .poste { stroke: var(--muro-oscuro); stroke-width: 0.15; }
+.maqueta-svg .malla .barra { fill: none; stroke: var(--muro-oscuro); stroke-width: 0.1; stroke-opacity: 0.8; }
 .maqueta-svg .rotulo-svg rect { fill: var(--superficie-solida); stroke: var(--borde-fuerte); stroke-width: 0.1; }
 .maqueta-svg .suelo-al-sol { fill: var(--calor); fill-opacity: 0.38; }
 .maqueta-svg .agua .flujo { fill: none; stroke: var(--agua); stroke-width: 0.45; stroke-dasharray: 1.2 0.8; stroke-linecap: round; animation: mq-correr 1.6s linear infinite; }
@@ -56,9 +65,39 @@
 .maqueta-svg .ruta-b { stroke-dasharray: 1.6 1; }
 .maqueta-svg .ruta-letra text { font-weight: 600; }
 @keyframes mq-correr { to { stroke-dashoffset: -2; } }
+/* Con la situación de lluvia, el agua corre más rápido cuanto más llueve (--vel-agua). */
+.maqueta-svg .agua .flujo { animation-duration: var(--vel-agua, 1.6s); }
+
+/* Las situaciones para conversar (js/escenarios.js, orden #127). */
+.maqueta-svg .celda-sol { fill: var(--calor); }
+.maqueta-svg .mojado { fill: var(--sombra-mapa); }
+.maqueta-svg .charco { fill: var(--agua); stroke: var(--agua); stroke-width: 0.2; }
+.maqueta-svg .gota { stroke: var(--agua); stroke-opacity: 0.75; stroke-width: 0.18; stroke-linecap: round; animation: mq-gota 0.9s linear infinite; }
+@keyframes mq-gota { from { transform: translateY(-6px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(6px); opacity: 0; } }
+.maqueta-svg .tramo-sol { fill: none; stroke: var(--sol); stroke-width: 0.9; stroke-linecap: round; }
+.maqueta-svg .tramo-mojado { fill: none; stroke: var(--agua); stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 0.6 0.4; }
+.maqueta-svg .caminante { fill: var(--texto); stroke: var(--superficie-solida); stroke-width: 0.3; }
+.maqueta-svg .caminante-b { fill: var(--superficie-solida); stroke: var(--texto); stroke-width: 0.35; }
+
 @media (prefers-reduced-motion: reduce) {
-  .maqueta-svg .agua .flujo { animation: none; }
+  .maqueta-svg .agua .flujo, .maqueta-svg .gota { animation: none; }
 }
+
+.escenarios .segmentado { margin-top: var(--e-1); }
+.escenario-panel { display: grid; gap: var(--e-2); font-size: var(--t-pequeno); }
+.escenario-panel .campo { width: 100%; }
+.escenario-panel select { width: 100%; background: var(--superficie-2); border: 1px solid var(--borde); border-radius: var(--radio-1); padding: 4px var(--e-2); font-size: var(--t-pequeno); }
+.escenario-panel select option { background: var(--superficie-solida); color: var(--texto); }
+.escenario-acciones { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.escenario-opcion { display: flex; align-items: center; gap: var(--e-2); cursor: pointer; }
+.escenario-opcion input { width: 18px; height: 18px; accent-color: var(--accion); margin: 0; }
+.escenario-claves { display: grid; gap: var(--e-1); font-size: var(--t-rotulo); color: var(--texto-2); }
+.escenario-claves li { display: flex; align-items: center; gap: var(--e-2); }
+.muestra-tramo { flex: none; width: 20px; height: 4px; border-radius: 2px; }
+.muestra-tramo.tramo-sol { background: var(--sol); }
+.muestra-tramo.tramo-mojado { background: repeating-linear-gradient(90deg, var(--agua) 0 5px, transparent 5px 8px); }
+.escala-sol { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--e-2); font-size: var(--t-nota); color: var(--texto-2); }
+.escala-barra { height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in oklab, var(--calor) 12%, transparent), var(--calor)); }
 
 .maqueta-leyenda { margin: 0; }
 

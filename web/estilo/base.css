@@ -46,6 +46,13 @@ strong { font-weight: 600; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* .solo-papel: oculto en pantalla como .visualmente-oculto, y visible en papel. */
+@media screen {
+  .solo-papel {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+}
 .saltar {
   position: absolute; left: var(--e-4); top: -100px; z-index: 10;
   padding: var(--e-2) var(--e-4);
@@ -90,7 +97,8 @@ strong { font-weight: 600; }
 }
 .marca-nombre { font-weight: 600; font-size: var(--t-medio); letter-spacing: 0.01em; }
 .marca-lema { font-size: var(--t-pequeno); color: var(--texto-2); }
-.cabecera ul { display: flex; flex-wrap: wrap; gap: var(--e-6); }
+.cabecera nav { margin-left: auto; }
+.cabecera ul { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-6); }
 .cabecera nav a { font-size: var(--t-pequeno); color: var(--texto-2); text-decoration: none; padding: var(--e-1) 0; }
 .cabecera nav a:hover { color: var(--texto); }
 .cabecera nav a[aria-current="page"] { color: var(--texto); box-shadow: inset 0 -2px 0 var(--accion); }
@@ -139,21 +147,48 @@ select:disabled { opacity: 0.6; cursor: default; }
 .boton-accion:hover:not(:disabled) { background: var(--accion); border-color: var(--texto); }
 .boton-cristal { -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); font-size: var(--t-rotulo); padding: 5px var(--e-3); }
 
-/* El escenario: halo de fondo, la escena al centro, la lectura a la izquierda, la
-   conversación a la derecha y los mandos debajo. */
+/* Las pestañas (js/pestanas.js, orden #127): solo en pantalla. En papel se ven todas, y lo
+   que entra lo decide imprimir.css. La franja de la escuela no va en la portada. */
+@media screen {
+  [data-pestanas] [data-pestana]:not(.activa) { display: none; }
+  [data-pestana-activa="inicio"] .franja-escuela { display: none; }
+}
+
+/* La franja de la escuela: su nombre, la escuela que se ve y para quién es el texto. */
+.franja-escuela {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+  gap: var(--e-3) var(--e-8);
+  padding: var(--e-3) var(--e-8);
+  border-bottom: 1px solid var(--borde);
+}
+.franja-escuela .contexto { align-self: center; font-size: var(--t-medio); font-weight: 600; color: var(--texto); }
+.franja-escuela .eleccion { display: flex; flex-wrap: wrap; align-items: end; gap: var(--e-3) var(--e-6); }
+.franja-escuela .campo { width: min(100%, 26rem); }
+
+/* Explorar: la escena a la izquierda, el recorrido y la leyenda a la derecha, con su propio
+   desplazamiento, y los mandos debajo. Cabe entera bajo la cabecera y la franja: --arriba
+   es su alto, que mide pestanas.js. */
 .escenario {
   display: grid;
-  grid-template-columns: 20rem minmax(0, 1fr) var(--ancho-panel);
+  grid-template-columns: minmax(0, 1fr) var(--ancho-panel);
   grid-template-rows: minmax(0, 1fr) auto;
-  grid-template-areas: "info lienzo panel" "mando mando mando";
-  gap: var(--e-5) var(--e-6);
-  min-height: calc(100dvh - 100px);
-  padding: var(--e-6) var(--e-8) var(--e-5);
+  grid-template-areas: "lienzo lado" "mando mando";
+  gap: var(--e-4) var(--e-5);
+  height: max(36rem, calc(100dvh - var(--arriba, 8rem)));
+  padding: var(--e-4) var(--e-8);
   background: var(--halo), var(--fondo-escena);
   border-bottom: 1px solid var(--borde);
 }
-.lienzo { grid-area: lienzo; position: relative; min-height: 380px; }
-.lienzo > svg { width: 100%; height: 100%; display: block; filter: var(--sombra-maqueta); }
+.lienzo { grid-area: lienzo; position: relative; min-height: 0; }
+.lienzo > div { height: 100%; }
+.lado { grid-area: lado; min-height: 0; overflow-y: auto; display: grid; gap: var(--e-4); align-content: start; }
+.vista-notas { display: grid; gap: var(--e-3); padding: var(--e-4); border: 1px solid var(--borde); border-radius: var(--radio-3); background: var(--superficie-2); }
+.vista-notas:empty { display: none; }
+
+/* A pantalla completa (js/pantalla.js), la pestaña entera; sin la API, una capa fija. */
+.escenario:fullscreen { height: 100dvh; padding: var(--e-4); }
+.escenario.pantalla-completa { position: fixed; inset: 0; z-index: 20; height: 100dvh; padding: var(--e-4); }
+.sin-desplazar { overflow: hidden; }
 /* Mientras no hay escena, el lienzo dice qué llega ahí. */
 .lienzo-vacio {
   position: absolute; inset: 0;
@@ -175,7 +210,7 @@ select:disabled { opacity: 0.6; cursor: default; }
 }
 .avisos p::before { content: "Aviso: "; font-weight: 600; }
 
-/* La escuela y el registro, en la columna de lectura. */
+/* La escuela y el registro, en la franja. */
 .eleccion { display: grid; gap: var(--e-3); }
 .campo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-1); justify-items: start; min-width: 0; }
 .campo select {
@@ -188,15 +223,12 @@ select:disabled { opacity: 0.6; cursor: default; }
 .campo-fila { display: flex; flex-wrap: wrap; gap: var(--e-2); width: 100%; }
 .campo-fila select { flex: 1 1 12rem; width: auto; min-width: 0; }
 
-/* minmax(0, 1fr): lo que lleva dentro no ensancha la columna ni la monta sobre la escena. */
-.capa-info { grid-area: info; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); align-content: start; }
 .contexto { display: flex; align-items: center; gap: var(--e-2); font-size: var(--t-pequeno); color: var(--texto-2); }
-.punto { width: 8px; height: 8px; border-radius: 50%; background: var(--accion); box-shadow: 0 0 0 4px var(--accion-suave); }
-.capa-info h1 { font-size: var(--t-portada); font-weight: 600; line-height: var(--interlineado-corto); margin-top: calc(-1 * var(--e-1)); }
+.punto { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accion); box-shadow: 0 0 0 4px var(--accion-suave); }
 .entrada { color: var(--texto-2); }
 .lectura-hora { display: grid; gap: 2px; }
 .hora { font-family: var(--fuente-datos); font-weight: 500; font-size: var(--t-hora); line-height: 1.05; letter-spacing: -0.02em; }
-.estado { font-size: var(--t-pequeno); color: var(--texto-2); min-height: 3em; }
+.estado { font-size: var(--t-pequeno); color: var(--texto-2); }
 .lecturas { display: grid; }
 .lecturas div { display: grid; grid-template-columns: 1fr auto; gap: var(--e-4); align-items: baseline; padding: var(--e-2) 0; border-bottom: 1px solid var(--borde); }
 .lecturas div:first-child { border-top: 1px solid var(--borde); }
@@ -206,7 +238,6 @@ select:disabled { opacity: 0.6; cursor: default; }
 .lecturas div:has(dd.hueco) { gap: var(--e-1); }
 
 .panel {
-  grid-area: panel; align-self: start;
   display: grid; gap: var(--e-3);
   padding: var(--e-5);
   border-radius: var(--radio-3);
@@ -259,8 +290,7 @@ select:disabled { opacity: 0.6; cursor: default; }
 /* Mandos */
 .mando { grid-area: mando; display: grid; gap: var(--e-3); min-width: 0; }
 
-.linea-tiempo { display: grid; grid-template-columns: 7rem 1fr; align-items: start; gap: var(--e-4); }
-.linea-tiempo > .rotulo { padding-top: 22px; }
+.linea-tiempo { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: var(--e-4); }
 .pista { position: relative; padding: 18px 0 20px; }
 .franjas, .escala { position: absolute; left: 9px; right: 9px; }
 .franjas { top: 0; height: 40px; }
@@ -295,7 +325,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .barra {
-  display: grid; grid-template-columns: auto 1fr auto auto auto; align-items: stretch;
+  display: grid; grid-template-columns: auto 1fr auto auto auto auto; align-items: stretch;
   border-radius: var(--radio-3);
 }
 .celda { display: grid; align-content: center; gap: var(--e-1); padding: var(--e-3) var(--e-4); border: 0; border-right: 1px solid var(--borde); margin: 0; min-width: 0; }
@@ -316,7 +346,7 @@ fieldset.celda .segmentado { clear: both; justify-self: start; }
 /* Secciones bajo el escenario */
 /* minmax(0, 1fr): una palabra o un campo largo no ensanchan la columna más que la pantalla, y
    a 320 px no aparece el desplazamiento horizontal (WCAG 1.4.10, orden #77). */
-.seccion { max-width: 1080px; margin: 0 auto; padding: var(--e-12) var(--e-8) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); }
+.seccion { max-width: 1080px; margin: 0 auto; padding: var(--e-8) var(--e-8) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); }
 .seccion h2 { font-size: var(--t-titulo); font-weight: 600; line-height: var(--interlineado-corto); }
 .entradilla { color: var(--texto-2); max-width: 68ch; }
 
@@ -349,22 +379,39 @@ fieldset.celda .segmentado { clear: both; justify-self: start; }
 .lista-limites { display: grid; gap: var(--e-2); max-width: 76ch; list-style: disc; padding-left: var(--e-5); }
 .lista-limites li::marker { color: var(--accion); }
 
-.pie { margin-top: var(--e-16); padding: var(--e-6) var(--e-8); border-top: 1px solid var(--borde); color: var(--texto-2); font-size: var(--t-rotulo); }
-.pie p { max-width: 1080px; margin: 0 auto; }
+/* Anterior y Siguiente, al final de cada pestaña de texto. */
+.pestana-pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-3); max-width: 1080px; margin: 0 auto; padding: var(--e-8) var(--e-8) 0; }
+.pestana-pie a:last-child { margin-left: auto; }
+.seccion > .pestana-pie { padding-inline: 0; }
+
+/* El pie: el proyecto, el repositorio, las licencias y los datos. */
+.pie { margin-top: var(--e-12); padding: var(--e-8); border-top: 1px solid var(--borde); color: var(--texto-2); font-size: var(--t-rotulo); }
+.pie-rejilla { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--e-6) var(--e-8); }
+.pie-rejilla > div { display: grid; gap: var(--e-2); align-content: start; }
+.pie-titulo { font-size: var(--t-rotulo); font-weight: 600; color: var(--texto); }
+.pie ul { display: grid; gap: var(--e-1); }
+.pie .marca-nombre { color: var(--texto); }
+.pie-boton { padding: 0; border: 0; background: none; color: var(--accion); font-size: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
 
 /* Pantallas medianas: todo en una columna, con la escena a todo el ancho. */
 @media (max-width: 1180px) {
-  .escenario { grid-template-columns: minmax(0, 1fr); grid-template-areas: "info" "lienzo" "panel" "mando"; grid-template-rows: auto; min-height: 0; padding: var(--e-6) var(--e-5); }
-  .lienzo { min-height: 0; aspect-ratio: 16 / 10; }
+  .escenario { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lienzo" "mando" "lado"; grid-template-rows: auto; height: auto; padding: var(--e-4) var(--e-5); }
+  .lienzo { aspect-ratio: 4 / 3; max-height: 75vh; }
+  .lado { overflow: visible; }
+  /* A pantalla completa en una columna, la escena y los mandos: el recorrido no cabe. */
+  .escenario:fullscreen, .escenario.pantalla-completa { grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "lienzo" "mando"; height: 100dvh; overflow-y: auto; }
+  .escenario:fullscreen .lado, .escenario.pantalla-completa .lado { display: none; }
+  .escenario:fullscreen .lienzo, .escenario.pantalla-completa .lienzo { aspect-ratio: auto; max-height: none; }
   .barra { grid-template-columns: 1fr 1fr; }
   .celda { border-bottom: 1px solid var(--borde); }
   .celda:nth-child(2n) { border-right: 0; }
   .celda:last-child { grid-column: 1 / -1; border-bottom: 0; }
-  .cabecera { padding-inline: var(--e-5); }
+  .cabecera, .franja-escuela { padding-inline: var(--e-5); }
   .avisos { margin-inline: var(--e-5); }
 }
 @media (max-width: 640px) {
-  .cabecera { flex-direction: column; align-items: flex-start; gap: var(--e-2); }
+  .cabecera { flex-wrap: wrap; gap: var(--e-2) var(--e-4); }
+  .cabecera nav { order: 3; margin-left: 0; width: 100%; }
   .cabecera ul { gap: var(--e-4); }
   .marca-lema { display: none; }
   .lienzo { aspect-ratio: 4 / 3; }
@@ -376,7 +423,7 @@ fieldset.celda .segmentado { clear: both; justify-self: start; }
   .linea-tiempo { grid-template-columns: 1fr; gap: 0; }
   .linea-tiempo > .rotulo { padding-top: 0; }
   .franja { font-size: 0; }
-  .seccion { padding-inline: var(--e-5); }
+  .seccion, .pestana-pie, .pie { padding-inline: var(--e-5); }
   .tabla thead { display: none; }
   .tabla tr { display: grid; padding: var(--e-2) 0; border-bottom: 1px solid var(--borde); }
   .tabla td { border: 0; padding: 2px 0; }

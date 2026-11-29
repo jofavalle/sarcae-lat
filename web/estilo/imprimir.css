@@ -58,20 +58,16 @@
   html, body { background: Canvas; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-  /* Lo que no se imprime. */
+  /* Lo que no se imprime. Desde la #127, la portada, Explorar entera (la escena, el panel del
+     recorrido y los mandos), con las tres lecturas del clima, la guía y el paso entre pestañas. */
   .saltar,
   .cabecera nav,
+  .cabecera [data-abrir-guia],
+  .portada,
+  .guia,
+  .pestana-pie,
   .eleccion .campo,
-  .entrada,
-  .lectura-hora,
-  .capa-info > .rotulo,
-  #ficha-lecturas,
-  .capa-info > .nota,
-  .lienzo,
-  #mapa,
-  #maqueta,
-  #recorrido-panel,
-  .mando,
+  #explorar,
   .serie-tabla,
   #recorrido .lluvia,
   #preguntar,
@@ -80,12 +76,9 @@
   /* La cabecera y la primera parte: la marca, la escuela, el título y el registro. */
   .cabecera { padding: 0 0 6pt; border-bottom: 1px solid var(--borde-fuerte); }
   .avisos { margin: 8pt 0 0; }
-  .escenario {
-    display: block; min-height: 0; padding: 0; margin-top: 10pt;
-    background: none; border: 0;
-  }
-  .capa-info { gap: 4pt; }
-  .capa-info h1 { margin: 0; font-size: 1.5rem; }
+  .franja-escuela { display: grid; gap: 4pt; justify-content: start; padding: 0; margin-top: 10pt; border: 0; }
+  .franja-escuela .contexto { font-size: var(--t-pequeno); font-weight: 400; color: var(--texto-2); }
+  .franja-escuela h1 { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: var(--interlineado-corto); }
   /* El registro que se imprime, dicho en una línea: «Para quién es el texto: Docente». */
   .eleccion fieldset.con-leyenda { display: flex; gap: 0.4em; align-items: baseline; }
   .eleccion legend { float: left; margin: 0; }
@@ -149,6 +142,8 @@
     overflow-wrap: anywhere;
   }
   #fuentes td .secundario { font-size: var(--t-nota); }
+  /* Las fuentes de la portada (el globo y su imagen del mapa 3D, #127) no son de la ficha. */
+  #fuentes tr[data-portada] { display: none; }
 
   /* El glosario, en dos columnas de texto y en letra pequeña: cada término en negrita y su
      definición en la misma línea, que no se pueden separar entre columnas ni páginas. */
@@ -157,7 +152,10 @@
   .glosario dt::after { content: ": "; }
   .glosario dd::after { content: ""; display: block; height: 3pt; }
 
+  /* Del pie, solo la frase del proyecto, como antes de la #127. */
   .pie { margin-top: 10pt; padding: 4pt 0 0; }
+  .pie-rejilla { display: block; max-width: none; }
+  .pie-rejilla > :not(.pie-proyecto), .pie .marca-nombre { display: none; }
   .pie p { max-width: none; }
 
   /* Saltos de página limpios: un título no queda solo al pie, y una parada, un límite, una

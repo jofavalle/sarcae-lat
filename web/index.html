@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-direccion="noche">
+<html lang="es" data-direccion="noche" data-pestanas>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,122 +9,147 @@
   <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="estilo/tokens.css">
   <link rel="stylesheet" href="estilo/base.css">
+  <link rel="stylesheet" href="estilo/portada.css">
   <link rel="stylesheet" href="estilo/ficha.css">
   <link rel="stylesheet" href="estilo/maqueta.css">
   <link rel="stylesheet" href="estilo/mapa.css">
   <link rel="stylesheet" href="estilo/recorrido.css">
   <link rel="stylesheet" href="estilo/asistente.css">
   <link rel="stylesheet" href="estilo/imprimir.css" media="print">
+  <!-- Sin JavaScript no hay pestañas: se ve todo seguido. -->
+  <noscript><style>[data-pestanas] [data-pestana]:not(.activa) { display: revert !important; }</style></noscript>
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <a class="saltar" href="#principal">Saltar al contenido</a>
 
   <header class="cabecera">
-    <a class="marca" href="#principal">
+    <a class="marca" href="#inicio">
       <span class="marca-nombre">SARCAE-LAT</span>
       <span class="marca-lema">Calor y agua en la escuela</span>
     </a>
-    <nav aria-label="Secciones">
+    <!-- Cada enlace abre una pestaña (js/pestanas.js): la que contiene su destino. -->
+    <nav aria-label="Pestañas">
       <ul>
-        <li><a href="#principal">Maqueta</a></li>
+        <li><a href="#explorar">Explorar</a></li>
         <li><a href="#clima">Clima</a></li>
         <li><a href="#recorrido">Recorrido</a></li>
         <li><a href="#preguntar">Preguntar</a></li>
-        <li><a href="#limites">Límites</a></li>
-        <li><a href="#fuentes">Fuentes</a></li>
+        <li><a href="#material">Material</a></li>
         <li><a href="#glosario">Glosario</a></li>
+        <li><a href="#limites">Límites y fuentes</a></li>
       </ul>
     </nav>
+    <button type="button" class="boton boton-cristal" data-abrir-guia>Cómo se usa</button>
   </header>
 
   <main id="principal">
     <!-- Lo llena app.js: el aviso del ejemplo y el de una escuela que no existe. -->
     <div class="avisos" id="avisos" role="status" hidden></div>
 
-    <section class="escenario" aria-labelledby="titulo">
-      <!-- La lectura va primero en el documento: el lector de pantalla y el teclado empiezan
-           por el título. La rejilla la coloca a la izquierda. -->
-      <div class="capa-info">
-        <!-- Punto de montaje de la ficha (js/ficha.js): el nombre, el municipio y el país. -->
-        <p class="contexto" id="ficha-escuela"><span class="punto" aria-hidden="true"></span><span>Escuela ancla, El Salvador</span></p>
-        <h1 id="titulo">Calor y agua en la escuela: qué revisar y de qué conversar</h1>
-        <p class="entrada">Para estudiantes, docentes y dirección. Mueve la hora, recorre las paradas de la maqueta y lleva sus preguntas a la clase o a la reunión.</p>
-        <!-- La escuela y el registro son estado: los enlaza app.js y van en la URL. -->
-        <div class="eleccion">
-          <!-- Elegir otra escuela no la abre: la abre el botón, porque abrirla vuelve a cargar la
-               página, y con el teclado cada flecha cambiaría de escuela (WCAG 3.2.2, orden #77). -->
-          <div class="campo">
-            <label class="rotulo" for="escuela">Escuela</label>
-            <div class="campo-fila">
-              <select id="escuela" disabled></select>
-              <button type="button" class="boton" id="ver-escuela" disabled>Ver esta escuela</button>
-            </div>
-          </div>
-          <fieldset class="con-leyenda">
-            <legend class="rotulo">Para quién es el texto</legend>
-            <div class="segmentado">
-              <label><input type="radio" name="registro" value="estudiante"><span>Estudiante</span></label>
-              <label><input type="radio" name="registro" value="docente" checked><span>Docente</span></label>
-              <label><input type="radio" name="registro" value="direccion"><span>Dirección</span></label>
-            </div>
-          </fieldset>
+    <!-- La portada (js/portada.js, orden #127). Va activa desde el HTML para no parpadear. -->
+    <section class="portada activa" id="inicio" data-pestana aria-labelledby="portada-titulo">
+      <div class="portada-texto">
+        <p class="rotulo-acento">Calor y agua en la escuela</p>
+        <h1 id="portada-titulo">Selecciona una escuela para cuidar</h1>
+        <p class="entrada">Tres escuelas de El Salvador, Colombia y Venezuela, con el clima de su zona desde 1940, su relieve y sus edificios en volumen, para que estudiantes, docentes y dirección conversen sobre qué revisar o preparar ante el calor y el agua.</p>
+        <figure class="portada-vista">
+          <img src="img/portada-3d.webp" width="720" height="450" decoding="async" alt="El entorno de la escuela ancla en 3D: el relieve, la cobertura del suelo y los edificios en volumen, con la luz de la mañana.">
+          <figcaption>Así se ve el mapa 3D de la escuela ancla, en San Pablo Tacachico, con la escuela marcada en naranja. Relieve de NASADEM, cobertura del suelo de ESA WorldCover (CC BY 4.0) y edificios de Google Open Buildings (CC BY 4.0).</figcaption>
+        </figure>
+        <div class="portada-acciones">
+          <a class="boton boton-accion" href="#explorar" id="portada-explorar">Ver el mapa 3D</a>
+          <p class="nota">La primera vez, el mapa 3D descarga unos 470 KB.</p>
         </div>
-        <div class="lectura-hora">
-          <p class="rotulo">Hora en la maqueta</p>
-          <p class="hora" id="hora-grande">10:00</p>
-          <p class="estado">La posición del sol a esta hora llega con la maqueta, desde el contrato de datos.</p>
-        </div>
-        <p class="rotulo">Calor y lluvia en la zona, y cómo han cambiado</p>
-        <!-- Punto de montaje de la ficha: los tres indicadores con sus periodos. -->
-        <dl class="lecturas" id="ficha-lecturas">
-          <div>
-            <dt><svg class="icono icono-calor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 13.2V4a2 2 0 1 0-4 0v9.2a3.4 3.4 0 1 0 4 0Z"/><path d="M8 9v5"/></svg>Horas al año por encima de 27 °C en horario de clase</dt>
-            <dd class="hueco">Llega con el contrato de datos.</dd>
-          </div>
-          <div>
-            <dt><svg class="icono icono-calor" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 13.2V4a2 2 0 1 0-4 0v9.2a3.4 3.4 0 1 0 4 0Z"/><path d="M8 9v5"/></svg>Cambio de la temperatura media entre 1961–1990 y 1996–2025</dt>
-            <dd class="hueco">Llega con el contrato de datos.</dd>
-          </div>
-          <div>
-            <dt><svg class="icono icono-lluvia" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2s-4.5 5-4.5 8.5a4.5 4.5 0 0 0 9 0C12.5 7 8 2 8 2Z"/></svg>Días al año con lluvia por encima del percentil 99 de 1961–1990</dt>
-            <dd class="hueco">Llega con el contrato de datos.</dd>
-          </div>
-        </dl>
-        <p class="nota">ERA5 describe la zona, no la escuela: su celda mide unos 28 km.</p>
       </div>
+      <!-- portada.js pone aquí el globo (img/globo.svg) y sitúa cada escuela en su marca. -->
+      <div class="portada-globo" id="portada-globo">
+        <ol class="globo-escuelas" id="globo-escuelas" aria-label="Las escuelas de la demo"></ol>
+        <p class="nota globo-nota">Son las tres escuelas de la demo. La herramienta está pensada para cualquier escuela de América Latina.</p>
+      </div>
+    </section>
 
+    <!-- La escuela que se ve y para quién es el texto: en todas las pestañas menos la portada. -->
+    <div class="franja-escuela" id="franja-escuela">
+      <!-- Punto de montaje de la ficha (js/ficha.js): el nombre, el municipio y el país. -->
+      <p class="contexto" id="ficha-escuela"><span class="punto" aria-hidden="true"></span><span>Escuela ancla, El Salvador</span></p>
+      <!-- El título de la ficha: en pantalla lo dice la franja; en papel se imprime. -->
+      <h1 class="solo-papel">Calor y agua en la escuela: qué revisar y de qué conversar</h1>
+      <!-- La escuela y el registro son estado: los enlaza app.js y van en la URL. -->
+      <div class="eleccion">
+        <!-- Elegir otra escuela no la abre: la abre el botón, porque abrirla vuelve a cargar la
+             página, y con el teclado cada flecha cambiaría de escuela (WCAG 3.2.2, orden #77). -->
+        <div class="campo">
+          <label class="rotulo" for="escuela">Escuela</label>
+          <div class="campo-fila">
+            <select id="escuela" disabled></select>
+            <button type="button" class="boton" id="ver-escuela" disabled>Ver esta escuela</button>
+          </div>
+        </div>
+        <fieldset class="con-leyenda">
+          <legend class="rotulo">Para quién es el texto</legend>
+          <div class="segmentado">
+            <label><input type="radio" name="registro" value="estudiante"><span>Estudiante</span></label>
+            <label><input type="radio" name="registro" value="docente" checked><span>Docente</span></label>
+            <label><input type="radio" name="registro" value="direccion"><span>Dirección</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <!-- Explorar: la escena, el recorrido y los mandos, sin desplazamiento en escritorio. -->
+    <section class="escenario" id="explorar" data-pestana aria-labelledby="explorar-titulo">
+      <h2 class="visualmente-oculto" id="explorar-titulo">Explorar la escuela: la maqueta, el mapa 2D y el 3D</h2>
       <div class="lienzo">
         <!-- Punto de montaje de la maqueta (js/maqueta.js, orden #65). -->
         <div id="maqueta">
           <div class="lienzo-vacio">
             <p class="rotulo-acento">La escena</p>
             <p>Aquí va la maqueta de la escuela: dónde se acumula más el calor y por dónde podría llegar el agua.</p>
-            <p class="hueco">Llega con el contrato de datos: el relieve de NASADEM y los volúmenes de los edificios.</p>
           </div>
         </div>
         <!-- Punto de montaje del mapa (js/mapa.js, orden #66), oculto en la vista de maqueta. -->
         <div id="mapa" hidden></div>
       </div>
 
-      <!-- Punto de montaje del recorrido (js/recorrido.js, orden #68): el panel. -->
-      <aside class="panel" id="recorrido-panel" aria-labelledby="panel-titulo">
-        <div class="panel-cabeza">
-          <p class="rotulo-acento">Recorrido</p>
-          <span class="insignia">Para conversar</span>
+      <div class="lado">
+        <!-- Las situaciones para conversar de la maqueta (js/maqueta.js y js/escenarios.js,
+             orden #127): arriba de la columna, y solo con la maqueta a la vista. -->
+        <div id="escenarios" class="vista-notas"></div>
+        <!-- Punto de montaje del recorrido (js/recorrido.js, orden #68): el panel. -->
+        <aside class="panel" id="recorrido-panel" aria-labelledby="panel-titulo">
+          <div class="panel-cabeza">
+            <p class="rotulo-acento">Recorrido</p>
+            <span class="insignia">Para conversar</span>
+          </div>
+          <h2 id="panel-titulo">Qué revisar o preparar, y de qué conversar</h2>
+          <p class="panel-texto hueco">Las paradas del recorrido, con una pregunta cada una, llegan con el contrato de datos.</p>
+          <p class="panel-pie">No es un pronóstico ni una evaluación oficial de riesgo. <a href="#limites">Ver límites</a></p>
+        </aside>
+        <!-- Punto de montaje de la ficha: los tres indicadores con sus periodos, junto a la
+             escena; la tabla entera, con los dos periodos, está en la pestaña Clima. -->
+        <div class="clima-lecturas vista-notas">
+          <p class="rotulo">Calor y lluvia en la zona, y cómo han cambiado</p>
+          <dl class="lecturas" id="ficha-lecturas">
+            <div>
+              <dt>Clima de la zona</dt>
+              <dd class="hueco">Llega con el contrato de datos.</dd>
+            </div>
+          </dl>
+          <p class="nota">ERA5 describe la zona, no la escuela: su celda mide unos 28 km. <a href="#clima">Ver el clima</a></p>
         </div>
-        <h2 id="panel-titulo">Qué revisar o preparar, y de qué conversar</h2>
-        <p class="panel-texto hueco">Las paradas del recorrido, con una pregunta cada una, llegan con el contrato de datos.</p>
-        <div class="panel-acciones">
-          <button type="button" class="boton" disabled>Anterior</button>
-          <button type="button" class="boton" disabled>Siguiente</button>
-        </div>
-        <p class="panel-pie">No es un pronóstico ni una evaluación oficial de riesgo. <a href="#limites">Ver límites</a></p>
-      </aside>
+        <!-- Lo que acompaña a la escena: la leyenda y las tablas de la maqueta (#maqueta-notas)
+             o la leyenda y el texto del mapa (#mapa-notas), según la vista. -->
+        <div id="maqueta-notas" class="vista-notas"></div>
+        <div id="mapa-notas" class="vista-notas" hidden></div>
+      </div>
 
       <div class="mando">
         <div class="linea-tiempo">
-          <label class="rotulo" for="hora">Hora del día</label>
+          <div class="lectura-hora">
+            <label class="rotulo" for="hora">Hora del día</label>
+            <p class="hora" id="hora-grande">10:00</p>
+          </div>
           <div class="pista">
             <div class="franjas" aria-hidden="true">
               <span class="franja" style="--desde: 7; --hasta: 12">Turno de la mañana</span>
@@ -148,7 +173,7 @@
             </div>
           </div>
         </div>
-        <div class="barra" role="group" aria-label="Controles de la maqueta" aria-describedby="mandos-nota">
+        <div class="barra" role="group" aria-label="Controles de la maqueta y del mapa" aria-describedby="mandos-nota">
           <div class="celda">
             <label class="rotulo" for="fecha">Día del año</label>
             <select id="fecha" disabled>
@@ -168,52 +193,48 @@
           </fieldset>
           <div class="celda">
             <p class="rotulo">Sol</p>
-            <p class="valor hueco">Con el contrato de datos</p>
+            <p class="valor hueco" id="sol-valor">Con la maqueta</p>
           </div>
           <div class="celda">
             <p class="rotulo">Patio a la sombra</p>
-            <p class="valor hueco">Con el contrato de datos</p>
+            <p class="valor hueco" id="patio-valor">Con la maqueta</p>
           </div>
           <fieldset class="celda" disabled>
             <legend class="rotulo">Vista</legend>
             <div class="segmentado">
-              <label><input type="radio" name="vista" value="maqueta" checked><span>Maqueta</span></label>
+              <label><input type="radio" name="vista" value="maqueta"><span>Maqueta</span></label>
               <label><input type="radio" name="vista" value="2d"><span>Mapa 2D</span></label>
-              <label><input type="radio" name="vista" value="3d"><span>3D</span></label>
+              <label><input type="radio" name="vista" value="3d" checked><span>3D</span></label>
             </div>
           </fieldset>
+          <!-- js/pantalla.js: la pestaña entera, con la escena y los mandos, a pantalla completa. -->
+          <div class="celda celda-pantalla">
+            <button type="button" class="boton" id="pantalla-completa">Pantalla completa</button>
+          </div>
         </div>
         <div class="pie-mando">
-          <p class="leyenda" id="mandos-nota">La hora ya se puede mover. El día, la capa y la vista se activan con la maqueta, que llega con el contrato de datos, igual que la altura del sol y la sombra del patio.</p>
+          <p class="estado" id="sol-frase"></p>
+          <p class="leyenda" id="mandos-nota">La hora ya se puede mover. El día, la capa y la vista se activan con la maqueta y el mapa.</p>
         </div>
       </div>
     </section>
 
     <!-- Puntos de montaje de la ficha (js/ficha.js): clima, límites, fuentes, glosario y
-         material. Del recorrido en texto (#68) y del asistente (#73), sus secciones. -->
-    <section class="seccion" id="clima" aria-labelledby="clima-titulo">
+         material. Del recorrido en texto (#68) y del asistente (#73), sus secciones. Cada
+         sección es una pestaña; «Límites y fuentes» junta dos. -->
+    <section class="seccion" id="clima" data-pestana aria-labelledby="clima-titulo">
       <h2 id="clima-titulo">Clima de la zona</h2>
       <p class="entradilla">Cuánto calor y cuánta lluvia extrema hay en el lugar de la escuela, y cómo han cambiado desde 1940. ERA5 describe la zona, no la escuela: su celda mide unos 28 km.</p>
-      <table class="tabla">
-        <caption class="visualmente-oculto">Indicadores de clima de la zona. Sus valores llegan con el contrato de datos.</caption>
-        <thead>
-          <tr><th scope="col">Indicador</th><th scope="col">Valor</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Horas al año por encima de 27 °C en horario de clase</td><td class="hueco">Llega con el contrato de datos.</td></tr>
-          <tr><td>Cambio de la temperatura media entre 1961–1990 y 1996–2025</td><td class="hueco">Llega con el contrato de datos.</td></tr>
-          <tr><td>Días al año con lluvia por encima del percentil 99 de 1961–1990</td><td class="hueco">Llega con el contrato de datos.</td></tr>
-        </tbody>
-      </table>
+      <p class="hueco">Los indicadores y sus series llegan con el contrato de datos.</p>
     </section>
 
-    <section class="seccion" id="recorrido" aria-labelledby="recorrido-titulo">
+    <section class="seccion" id="recorrido" data-pestana aria-labelledby="recorrido-titulo">
       <h2 id="recorrido-titulo">El recorrido, en texto</h2>
       <p class="entradilla">Lo mismo que enseña la maqueta, para leerlo, imprimirlo o escucharlo con un lector de pantalla.</p>
       <p class="hueco">Las paradas y sus preguntas para conversar llegan con el contrato de datos.</p>
     </section>
 
-    <section class="seccion" id="preguntar" aria-labelledby="preguntar-titulo">
+    <section class="seccion" id="preguntar" data-pestana aria-labelledby="preguntar-titulo">
       <h2 id="preguntar-titulo">Preguntar sobre esta escuela</h2>
       <p class="entradilla">Las respuestas saldrán solo de la ficha de la escuela: sus cifras, sus fuentes y sus límites.</p>
       <form class="pregunta" aria-describedby="preguntar-estado">
@@ -227,48 +248,118 @@
       <p class="hueco" id="preguntar-estado">El asistente todavía no está conectado.</p>
     </section>
 
-    <section class="seccion" id="limites" aria-labelledby="limites-titulo">
-      <h2 id="limites-titulo">Límites</h2>
-      <p class="entradilla">Lo que la herramienta no hace y lo que sus datos no pueden decir.</p>
-      <p class="nota" id="limites-registro"></p>
-      <ul class="lista-limites">
-        <li>No es un pronóstico ni una evaluación oficial de riesgo. Las preguntas para conversar no son una calificación de la escuela.</li>
-        <li>ERA5 describe la zona, no la escuela: su celda mide unos 28 km.</li>
-        <li>La temperatura de superficie de Landsat es la de techos y suelos a la hora en que pasa el satélite, no la del aire.</li>
-        <li>Las alturas de los edificios son estimaciones, con un error medio de 1,5 m.</li>
-        <li>Los criterios del Manual de Diseño Mi Nueva Escuela son salvadoreños. En Colombia y Venezuela se usan los mismos indicadores como referencia de comparación, y su ficha lo declara.</li>
-        <li>Las estaciones validan ERA5 donde están, no en la escuela.</li>
-        <li>La maqueta muestra volúmenes: contornos, alturas, techos, patio y drenaje. Nunca la distribución interior, las puertas ni los accesos de una escuela concreta, por la seguridad de quienes la ocupan. Las rutas de evacuación que se comparan son hipotéticas y van sobre una maqueta genérica.</li>
-      </ul>
-    </section>
+    <div id="limites-y-fuentes" data-pestana>
+      <section class="seccion" id="limites" aria-labelledby="limites-titulo">
+        <h2 id="limites-titulo">Límites</h2>
+        <p class="entradilla">Lo que la herramienta no hace y lo que sus datos no pueden decir.</p>
+        <p class="nota" id="limites-registro"></p>
+        <ul class="lista-limites">
+          <li>No es un pronóstico ni una evaluación oficial de riesgo. Las preguntas para conversar no son una calificación de la escuela.</li>
+          <li>ERA5 describe la zona, no la escuela: su celda mide unos 28 km.</li>
+          <li>La temperatura de superficie de Landsat es la de techos y suelos a la hora en que pasa el satélite, no la del aire.</li>
+          <li>Las alturas de los edificios son estimaciones, con un error medio de 1,5 m.</li>
+          <li>Los criterios del Manual de Diseño Mi Nueva Escuela son salvadoreños. En Colombia y Venezuela se usan los mismos indicadores como referencia de comparación, y su ficha lo declara.</li>
+          <li>Las estaciones validan ERA5 donde están, no en la escuela.</li>
+          <li>La maqueta muestra volúmenes: contornos, alturas, techos, patio y drenaje. Nunca la distribución interior, las puertas ni los accesos de una escuela concreta, por la seguridad de quienes la ocupan. Las rutas de evacuación que se comparan son hipotéticas y van sobre una maqueta genérica.</li>
+        </ul>
+      </section>
 
-    <section class="seccion" id="fuentes" aria-labelledby="fuentes-titulo">
-      <h2 id="fuentes-titulo">Fuentes</h2>
-      <table class="tabla">
-        <caption class="visualmente-oculto">Fuentes de terceros que usa la página, con su licencia</caption>
-        <thead>
-          <tr><th scope="col">Fuente</th><th scope="col">Licencia</th><th scope="col">Para qué</th></tr>
-        </thead>
-        <tbody>
-          <tr data-fija><td>IBM Plex Sans e IBM Plex Mono, de IBM Corp.</td><td>SIL OFL 1.1</td><td>tipografía</td></tr>
-        </tbody>
-      </table>
-      <p class="hueco" id="fuentes-hueco">Las fuentes de los datos, con su fecha y su licencia, llegan con el contrato de datos.</p>
-    </section>
+      <section class="seccion" id="fuentes" aria-labelledby="fuentes-titulo">
+        <h2 id="fuentes-titulo">Fuentes</h2>
+        <table class="tabla">
+          <caption class="visualmente-oculto">Fuentes de terceros que usa la página, con su licencia</caption>
+          <thead>
+            <tr><th scope="col">Fuente</th><th scope="col">Licencia</th><th scope="col">Para qué</th></tr>
+          </thead>
+          <tbody>
+            <tr data-fija data-portada><td><a href="https://www.naturalearthdata.com/">Natural Earth</a><span class="secundario"> (1:110m, Admin 0 – Countries, versión 5.1.2)</span></td><td>dominio público</td><td>el globo de la portada</td></tr>
+            <tr data-fija data-portada><td>La imagen del mapa 3D de la portada, hecha con <code>src/captura.py</code> sobre el mapa de la escuela ancla<span class="secundario"> (NASADEM, ESA WorldCover y Google Open Buildings)</span></td><td>CC BY 4.0</td><td>la imagen de la portada</td></tr>
+            <tr data-fija><td>IBM Plex Sans e IBM Plex Mono, de IBM Corp.</td><td>SIL OFL 1.1</td><td>tipografía</td></tr>
+          </tbody>
+        </table>
+        <p class="hueco" id="fuentes-hueco">Las fuentes de los datos, con su fecha y su licencia, llegan con el contrato de datos.</p>
+      </section>
+    </div>
 
-    <section class="seccion" id="glosario" aria-labelledby="glosario-titulo">
+    <section class="seccion" id="glosario" data-pestana aria-labelledby="glosario-titulo">
       <h2 id="glosario-titulo">Glosario</h2>
       <p class="hueco">Las palabras de la ficha, con su definición, llegan con el contrato de datos.</p>
     </section>
 
     <!-- Se enseña solo si existe material/material.json o la maqueta en STL. -->
-    <section class="seccion" id="material" aria-labelledby="material-titulo" hidden>
+    <section class="seccion" id="material" data-pestana aria-labelledby="material-titulo" hidden>
       <h2 id="material-titulo">Para imprimir y construir</h2>
     </section>
   </main>
 
   <footer class="pie">
-    <p>SARCAE-LAT, del equipo Itzpapálotl, para el reto 10 de CoAfina 2026. Sirve para conversar sobre la preparación ante el calor y el agua; no es un pronóstico ni una evaluación oficial de riesgo.</p>
+    <div class="pie-rejilla">
+      <div class="pie-proyecto">
+        <p class="marca-nombre">SARCAE-LAT</p>
+        <p>Del equipo Itzpapálotl, para el reto 10 de CoAfina 2026. Sirve para conversar sobre la preparación ante el calor y el agua; no es un pronóstico ni una evaluación oficial de riesgo.</p>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Proyecto</h2>
+        <ul>
+          <li><a href="https://github.com/jofavalle/sarcae-lat">El repositorio, en GitHub</a></li>
+          <li><a href="https://github.com/jofavalle/sarcae-lat#readme">Cómo reproducir los datos</a></li>
+          <li><a href="#limites">Límites de la herramienta</a></li>
+          <li><button type="button" class="pie-boton" data-abrir-guia>Cómo se usa</button></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Licencias</h2>
+        <ul>
+          <li>El código: <a href="https://github.com/jofavalle/sarcae-lat/blob/main/LICENSE">MIT</a></li>
+          <li>La documentación, el material y las maquetas: <a href="https://github.com/jofavalle/sarcae-lat/blob/main/LICENSE-CC-BY-4.0.txt">CC BY 4.0</a></li>
+          <li>MapLibre GL JS 6.20.0: <a href="https://github.com/jofavalle/sarcae-lat/blob/main/web/vendor/maplibre-gl-6.20.0/LICENSE.txt">BSD-3-Clause</a></li>
+          <li>IBM Plex Sans y Mono: <a href="https://github.com/jofavalle/sarcae-lat/blob/main/web/fonts/OFL-ibm-plex-sans.txt">SIL OFL 1.1</a></li>
+          <li>El globo, con Natural Earth: dominio público</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Datos</h2>
+        <p>ERA5 y ERA5-Land, NASADEM, Landsat, ESA WorldCover, Google Open Buildings y CHIRPS. <a href="#fuentes">Todas las fuentes, con su versión y su licencia</a>.</p>
+        <p class="nota" lang="en">Contains modified Copernicus Climate Change Service information (2026). Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.</p>
+      </div>
+    </div>
   </footer>
+
+  <!-- La guía de la primera visita (js/guia.js): se abre sola una vez y con «Cómo se usa». -->
+  <dialog class="guia" id="guia" aria-labelledby="guia-titulo">
+    <form method="dialog" class="guia-caja">
+      <div class="guia-cabeza">
+        <p class="rotulo-acento" id="guia-titulo">Cómo se usa SARCAE-LAT</p>
+        <p class="rotulo" id="guia-cuenta" aria-live="polite">Paso 1 de 4</p>
+      </div>
+      <section class="guia-paso" data-paso>
+        <h2>Te damos la bienvenida</h2>
+        <p>SARCAE-LAT ayuda a estudiantes, docentes y dirección a conversar sobre qué revisar o preparar en la escuela ante el calor y el agua, con datos del clima de la zona, del relieve y de los edificios.</p>
+        <p class="nota">No es un pronóstico ni una evaluación oficial de riesgo: trae preguntas para conversar.</p>
+      </section>
+      <section class="guia-paso" data-paso hidden>
+        <h2>Elige una escuela</h2>
+        <p>En la portada, pulsa una de las tres escuelas del globo, o «Ver el mapa 3D». Se abre su pestaña Explorar, con el mapa en 3D.</p>
+        <p class="nota">La primera vez, el mapa descarga unos 470 KB.</p>
+      </section>
+      <section class="guia-paso" data-paso hidden>
+        <h2>Explora la maqueta y el mapa</h2>
+        <p>Cambia entre la maqueta genérica, el mapa 2D y el 3D. Mueve la hora y el día para ver el sol y la sombra, y elige la capa: sombra, calor de superficie o agua de lluvia.</p>
+        <p class="nota">«Pantalla completa» agranda la escena sin perder los mandos. Con Esc se vuelve.</p>
+      </section>
+      <section class="guia-paso" data-paso hidden>
+        <h2>Conversa con el recorrido</h2>
+        <p>Las paradas del recorrido llevan una pregunta cada una para la clase o la reunión. Elige para quién es el texto: estudiante, docente o dirección.</p>
+        <p class="nota">El clima, el recorrido en texto, el asistente, el material para imprimir, el glosario y los límites están en las pestañas de arriba.</p>
+      </section>
+      <div class="guia-acciones">
+        <button class="boton" value="saltar">Saltar</button>
+        <span class="guia-pasar">
+          <button type="button" class="boton" data-guia="anterior">Anterior</button>
+          <button type="button" class="boton boton-accion" data-guia="siguiente" autofocus>Siguiente</button>
+        </span>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

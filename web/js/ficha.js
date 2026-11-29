@@ -1,8 +1,9 @@
 // La ficha de la escuela (orden #64, etapa 2): su nombre y su lugar, el clima de la zona con
 // la serie anual, los límites en el registro elegido, las fuentes, el glosario y el material.
 //
-// Puntos de montaje: #ficha-escuela y #ficha-lecturas, en la primera pantalla, y las
-// secciones #clima, #limites, #fuentes, #glosario y #material. Su CSS es estilo/ficha.css.
+// Puntos de montaje: #ficha-escuela, en la franja de la escuela, #ficha-lecturas, en la
+// columna lateral de Explorar (orden #127), y las secciones #clima, #limites, #fuentes,
+// #glosario y #material. Su CSS es estilo/ficha.css.
 //
 // Las cifras llegan redondeadas desde web/datos/ (docs/contrato-datos.md): aquí solo se les
 // pone la coma decimal. Nada se recalcula: los promedios de cada periodo vienen en clima.json.
@@ -136,8 +137,13 @@ function escala(maximo) {
 
 // La serie anual en barras, hecha a mano en SVG y dibujada al ancho real de su caja, para que
 // el texto no encoja en un móvil. Los promedios de cada periodo son los de clima.json.
+// Con su pestaña oculta, la lámina mide 0: se dibuja al ancho que tendría la sección (la de
+// base.css, de 1080 px como mucho, menos su margen), y así la ficha impresa lleva sus gráficos
+// aunque se imprima desde otra pestaña (orden #127).
+const anchoProvisional = () => Math.min(1016, document.documentElement.clientWidth - 64);
+
 function dibujarSerie(figura, { serie, clave, unidad, clase, promedios, titulo }) {
-  const ancho = Math.max(280, figura.querySelector(".lamina").clientWidth || 640);
+  const ancho = Math.max(280, figura.querySelector(".lamina").clientWidth || anchoProvisional());
   const alto = 200;
   const m = { izq: 40, der: 8, arr: 22, aba: 24 };
   const anios = serie.map((p) => p.anio);
@@ -190,13 +196,14 @@ function figuraSerie(id, opciones) {
   const lamina = el("div", { class: "lamina" });
   const figura = el("figure", { class: "grafico", id },
     el("figcaption", { class: "rotulo", texto: opciones.titulo }), lamina);
-  // pintar() dibuja si el ancho de la lámina cambió. pintarClima la llama en cuanto la figura
-  // está en la página, y el observador en cada cambio de ancho. Dibujar dentro de la lámina no
-  // cambia su tamaño (alto fijo y overflow oculto), así que el observador no entra en bucle.
+  // pintar() dibuja si el ancho de la lámina cambió, o si aún no hay dibujo, aunque la pestaña
+  // esté oculta. pintarClima la llama en cuanto la figura está en la página, y el observador en
+  // cada cambio de ancho. Dibujar dentro de la lámina no cambia su tamaño (alto fijo y overflow
+  // oculto), así que el observador no entra en bucle.
   let ultimo = 0;
   const pintar = () => {
     const w = Math.round(lamina.clientWidth);
-    if (w > 0 && w !== ultimo) {
+    if (w !== ultimo || !lamina.firstChild) {
       ultimo = w;
       dibujarSerie(figura, opciones);
     }
@@ -320,7 +327,8 @@ function pintarFuentes(ctx) {
   }
 
   const cuerpo = document.querySelector("#fuentes tbody");
-  const tipografia = cuerpo.querySelector("tr[data-fija]");
+  // Las filas fijas de index.html, al final: el globo, la imagen de la portada y la tipografía.
+  const fijas = [...cuerpo.querySelectorAll("tr[data-fija]")];
   const filas = [...vistas.values()].map((f) => {
     let version = String(f.version ?? "").replace(/^(sha256:[0-9a-f]{12})[0-9a-f]+$/, "$1…");
     if (/^[0-9.]+$/.test(version)) version = `versión ${version}`;
@@ -330,7 +338,7 @@ function pintarFuentes(ctx) {
       el("td", { texto: f.licencia ? LICENCIAS[f.licencia] ?? f.licencia : "sin licencia declarada" }),
       el("td", { texto: f.para.join(", ") }));
   });
-  cuerpo.replaceChildren(...filas, tipografia);
+  cuerpo.replaceChildren(...filas, ...fijas);
   document.getElementById("fuentes-hueco")?.remove();
 }
 
