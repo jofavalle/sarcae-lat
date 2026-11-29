@@ -238,7 +238,7 @@ export function crear({ ctx, esquema, punto }) {
         lecturas = { boton, selector, hora, entrada: partes[0], lectura: html("p", { class: "rotulo", "aria-live": "polite" }) };
         partes.push(
           html("div", { class: "campo" }, html("label", { class: "rotulo", for: "escenario-episodio", texto: "Episodio" }), selector),
-          html("div", { class: "campo" }, html("label", { class: "rotulo", for: "escenario-hora", texto: "Hora del episodio" }), hora),
+          html("div", { class: "campo" }, html("label", { class: "rotulo", for: "escenario-hora", texto: "Hora de la lluvia" }), hora),
           html("div", { class: "escenario-acciones" }, boton), lecturas.lectura);
       }
     } else {
