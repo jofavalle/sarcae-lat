@@ -112,6 +112,16 @@ registró 821 tokens de entrada y 87 de salida. El consumo equivalente calculado
 Las demás consultas de la cuenta también consumen esa cuota. Tarifas consultadas el 2026-11-27.
 [Tarifas de Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/).
 
+Esas cifras eran de la ficha ficticia. Con la ficha real, en la quinta pasada, las 24 consultas
+usaron de 1.919 a 2.086 tokens de entrada y de 10 a 343 de salida. Con las mismas tarifas son
+de 61,8 a 83,6 neuronas por consulta, 69,0 de media.
+- **Producción:** el cupo de 60 consultas gasta unas 4.100 neuronas al día, y como mucho
+  5.000, la mitad de la cuota gratuita.
+- **Vista previa:** gasta de la misma cuenta, y su cupo de 200 consultas basta para agotar la
+  cuota sin ayuda.
+- **El día de la evaluación,** la batería no se corre en la vista previa.
+- **Con Workers Paid,** lo que pase de 10.000 neuronas se cobra a 0,011 USD por cada 1.000.
+
 ## Consecuencias
 
 La llamada desde Pages funciona. La calidad observada falla en ocho preguntas, incluida una de
