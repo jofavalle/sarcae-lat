@@ -112,9 +112,9 @@ qué necesita en `main` antes de empezar y, si las hay, qué órdenes esperan po
    Las preguntas cruciales (pronóstico, riesgo, decisiones, salud, personas, interiores y
    preparación) tienen respuesta escrita por el equipo y no pasan por el modelo, así que salen
    bien aunque Workers AI no responda. El modelo queda para el uso y los datos, con el margen
-   de error aceptado. No responde desde la noche del 28: la cuenta del proyecto sigue con la
-   asignación gratuita agotada (error 4006), aun después de pasar a Workers Paid, y hay que
-   comprobar que el plan está en esa cuenta. Para la revisión, «Preguntar» enseña a docente y
+   de error aceptado. La noche del 28 dejó de responder porque la cuenta agotó la asignación
+   gratuita (error 4006). Con Workers Paid activo en la cuenta del proyecto, vuelve a
+   responder desde las 03:58 UTC del 29. Para la revisión, «Preguntar» enseña a docente y
    dirección tres preguntas de prevención con la respuesta ya escrita, y declara que el
    asistente es meramente demostrativo (ADR-002).
 4. **Lo que quedó pendiente de la accesibilidad** (#77, PR #124). El informe está en

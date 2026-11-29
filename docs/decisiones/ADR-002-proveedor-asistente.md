@@ -186,6 +186,7 @@ cifras son las de cada `clima.json` y que ningún texto habla de alertas, riesgo
 El 503 de esa noche ya tiene causa. Desde `fe272b6`, la vista previa devuelve el código y el
 mensaje del error, y en producción solo el código. A las 03:24 UTC del 29, después de que el
 equipo pasara a Workers Paid, Workers AI respondió `4006: you have used up your daily free
-allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan`. La cuenta del
-proyecto, la que enlaza el check de Cloudflare del PR, sigue en la asignación gratuita, así que
-hay que comprobar que el plan de pago está en esa cuenta.
+allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan`: el plan
+todavía no se aplicaba a la cuenta del proyecto. A las 03:58 UTC, ya con Workers Paid activo
+en esa cuenta, la fila 9 volvió a responder desde el modelo: HTTP 200, 2.076 tokens de entrada y
+94 de salida, con la misma respuesta que en la quinta pasada.
