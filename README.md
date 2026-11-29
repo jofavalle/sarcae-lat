@@ -83,6 +83,8 @@ py -m venv .venv && .venv\Scripts\python.exe -m pip install -r requirements.txt
 py .github/higiene.py
 ```
 
+Si `py` no existe, como con el Python de la Microsoft Store, se usa `python` en su lugar.
+
 Lo que sale:
 
 - **Las pruebas**, todas en verde. Cuatro se omiten si no está Node, porque importan el módulo
