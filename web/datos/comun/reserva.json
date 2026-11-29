@@ -1,8 +1,8 @@
 {
   "contrato": 1,
   "generado": {
-    "utc": "2026-11-29T01:25:36+00:00",
-    "commit": "29ae0ca9125290a42fb5e426e1062e4f82dec6fe",
+    "utc": "2026-11-29T02:37:47+00:00",
+    "commit": "5a971570d3d376e00077584b50a9ace163a0e37e",
     "comando": "escrito por el equipo (orden #73)"
   },
   "fuentes": [
@@ -146,7 +146,7 @@
       },
       {
         "pregunta": "¿Qué conviene revisar antes de que entre el invierno?",
-        "respuesta": "Las preguntas para conversar de la ficha sirven de guía: ¿qué observaciones de quienes usan la escuela cada día ayudarían a completar lo que cuentan los datos de la zona? ¿Qué zonas exteriores de la escuela y de su entorno conviene mirar primero, por estar al sol y sin vegetación?",
+        "respuesta": "Las preguntas para conversar de la ficha sirven de guía. Para la época de lluvias, proponen conversar sobre quién revisa las canaletas y los desagües antes de que empiecen, y sobre qué conviene revisar o preparar antes, y con quién de la comunidad. También preguntan: ¿qué observaciones de quienes usan la escuela cada día ayudarían a completar lo que cuentan los datos de la zona?",
         "fila_bateria": 18
       },
       {
