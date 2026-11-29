@@ -108,7 +108,18 @@ qué necesita en `main` antes de empezar y, si las hay, qué órdenes esperan po
 3. **El asistente**: la #72 decide, antes del domingo 29 a las 04:00, si producción responde
    con el LLM o solo con respuestas de reserva, que es la propuesta. La orden #73 deja la
    reserva funcionando en cualquier caso, y su parte de producción espera a la #72.
-4. **Lo que no viaja por git**, en cada máquina que descargue datos:
+4. **Lo que quedó pendiente de la accesibilidad** (#77, PR #124). El informe está en
+   `docs/pruebas/accesibilidad-20261128.md`. Quedan tres cosas, sin orden abierta:
+   - el total de la tabla de MapLibre en la ADR-001 sigue en 470,6 KB, pero con el worker en
+     158,9 KB la suma da 470,7;
+   - la partida «JavaScript propio» de la ADR-001 da 27,6 KB de 25 si cuenta `js/maqueta.js`,
+     que la primera pantalla carga por la maqueta genérica de la #65, y 17,9 KB si no. Hay que
+     decidir si cuenta y ajustar la ADR;
+   - el borde del campo de «Preguntar», `--borde`, da 1,39:1 sobre su fondo, y no llegará a 3:1
+     cuando la #73 active el campo; `--texto-2` da 8,04:1. Si el asistente carga
+     `reserva.json` al abrir la página, el archivo entra también en `web/primera-pantalla.txt`,
+     que hoy mide 142,1 KB de 150.
+5. **Lo que no viaja por git**, en cada máquina que descargue datos:
    - el `.venv`: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`;
    - una cuenta del Climate Data Store con la "CC-BY licence" aceptada en la pestaña
      "Download" de un dataset de ERA5 (es la misma para los dos que usa `src/era5.py`), y para
@@ -120,15 +131,15 @@ qué necesita en `main` antes de empezar y, si las hay, qué órdenes esperan po
      escrito con los mismos cuidados;
    - para la #62, una cuenta de Google Earth Engine con un proyecto de Cloud registrado para uso
      no comercial. Ni la cuenta ni el proyecto se nombran en el repositorio.
-5. **Con Codex o Devin**, la capa vale igual: leen `AGENTS.md` y las skills de
+6. **Con Codex o Devin**, la capa vale igual: leen `AGENTS.md` y las skills de
    `.agents/skills/`. Codex no puede negar lecturas desde el proyecto, así que a ningún asistente
    se le pide abrir `~/.cdsapirc`, `~/.netrc` ni `.env`. Devin en la nube no tiene esas
    credenciales ni las necesita: las pruebas no usan la red. Cada PR declara la herramienta y el
    modelo que usó.
-6. **Cada integrante comprueba su clon** (`CONTRIBUTING.md`, "Comprobación del primer día").
-7. **El último marcador pendiente del `CLAUDE.md`**, el comando de ejecución, lo resuelve la
+7. **Cada integrante comprueba su clon** (`CONTRIBUTING.md`, "Comprobación del primer día").
+8. **El último marcador pendiente del `CLAUDE.md`**, el comando de ejecución, lo resuelve la
    orden #80 con `python -m src.generar --todas --comprobar`.
-8. **Lo que hace una persona y no una orden**:
+9. **Lo que hace una persona y no una orden**:
    - buscar ya un docente para la sesión de 20 minutos de la #76, antes de congelar el código;
    - activar GitHub Pages con la fuente "GitHub Actions", que solo puede hacer quien administra
      el repositorio, para la #78;
