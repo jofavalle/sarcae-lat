@@ -1,8 +1,8 @@
 {
   "contrato": 1,
   "generado": {
-    "utc": "2026-11-29T06:39:19+00:00",
-    "commit": "4585dd7ca27453ab3f90de1c56cf87b3403f1cf2",
+    "utc": "2026-11-29T07:22:43+00:00",
+    "commit": "0b6317dd0a029fea80b81ac5b7ed5c2a858f2f5f",
     "comando": "python -m src.imprimir --todas"
   },
   "fuentes": [
@@ -54,7 +54,7 @@
       "registro": "direccion",
       "archivo": "co-nicolas-esguerra-direccion.pdf",
       "paginas": 4,
-      "kb": 120.4
+      "kb": 120.3
     },
     {
       "escuela": "ve-rafael-maria-baralt",

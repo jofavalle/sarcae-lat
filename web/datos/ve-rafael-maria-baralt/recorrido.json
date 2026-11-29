@@ -1,14 +1,14 @@
 {
   "contrato": 1,
   "generado": {
-    "utc": "2026-11-29T06:38:54+00:00",
-    "commit": "4585dd7ca27453ab3f90de1c56cf87b3403f1cf2",
+    "utc": "2026-11-29T07:21:27+00:00",
+    "commit": "0b6317dd0a029fea80b81ac5b7ed5c2a858f2f5f",
     "comando": "python -m src.recorrido --escuela ve-rafael-maria-baralt"
   },
   "fuentes": [
     {
       "nombre": "docs/material/recorrido/ve-rafael-maria-baralt.json",
-      "version": "sha256:d328f31ae3fbc1b4d715a2686b8aa9bbf35f1223db2a0cd0952f1c755e1fecf3",
+      "version": "sha256:a3f50c86d32bc9f6e367c7914d7ff7329894547d3b9d272fdf62530dc807b9d3",
       "licencia": "CC-BY-4.0",
       "url": "https://github.com/jofavalle/sarcae-lat/blob/main/docs/material/recorrido/ve-rafael-maria-baralt.json"
     },
@@ -203,7 +203,7 @@
       "texto": {
         "estudiante": "Dos cosas que puedes hacer con tu grupo. De mayo a agosto, los meses con más horas de calor, lleva agua para beber y cuéntale a tu docente en qué aula se siente más calor, como viste en la parada del calor mes a mes. Después de un aguacero, mira dónde se junta el agua en el patio y compáralo con la capa de agua del mapa. Lo que encuentren sirve para conversar qué revisar o preparar.",
         "docente": "Un plan para empezar, que la escuela completa con quién y cuándo. De mayo a agosto, los meses con más horas sobre 27 °C, pasar la actividad física a primera hora y tener agua para beber (parada del calor mes a mes). Antes de mayo, revisar la ventilación cruzada, porque el aire que se mueve ayuda con el calor húmedo (la misma parada). Una tarde, ver qué ventanas toman sol, que calienta el aula, y si tienen alero o parteluz (parada de la sombra).",
-        "direccion": "Un plan para empezar, que la escuela completa con quién y cuándo. Antes de mayo, revisar la ventilación cruzada y la sombra de las ventanas con sol de tarde, porque de mayo a agosto hay más horas sobre 27 °C (paradas del calor mes a mes y de la sombra). Antes de la época de lluvias, revisar canaletas, bajantes y desagües, y ver dónde se junta el agua (capa de agua). Y repasar con protección civil el protocolo del plantel."
+        "direccion": "Un plan para empezar, que la escuela completa con quién y cuándo. Antes de mayo, revisar la ventilación cruzada y qué ventanas toman sol de tarde: de mayo a agosto hay más horas sobre 27 °C (paradas del calor mes a mes y de la sombra). Antes de las lluvias, porque la lluvia muy fuerte llega 3,2 días al año: revisar canaletas, bajantes y desagües, ver dónde se junta el agua (capa de agua) y repasar con protección civil el protocolo del plantel."
       },
       "pregunta": {
         "estudiante": "¿Qué otra cosa añadirías al plan para estar mejor en los días de calor o de lluvia fuerte, y por qué?",

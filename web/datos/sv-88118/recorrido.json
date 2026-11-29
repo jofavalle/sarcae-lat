@@ -1,14 +1,14 @@
 {
   "contrato": 1,
   "generado": {
-    "utc": "2026-11-29T06:38:54+00:00",
-    "commit": "4585dd7ca27453ab3f90de1c56cf87b3403f1cf2",
+    "utc": "2026-11-29T07:22:13+00:00",
+    "commit": "0b6317dd0a029fea80b81ac5b7ed5c2a858f2f5f",
     "comando": "python -m src.recorrido --escuela sv-88118"
   },
   "fuentes": [
     {
       "nombre": "docs/material/recorrido/sv-88118.json",
-      "version": "sha256:b66d01c9972d7d23fc5a68d4ec48808d6c595d3446d1052945d132e8281ffd4a",
+      "version": "sha256:786de158f1deca414f03e0ea54f9717ded1d3bcf1431b30f6fec42cb38de5f29",
       "licencia": "CC-BY-4.0",
       "url": "https://github.com/jofavalle/sarcae-lat/blob/main/docs/material/recorrido/sv-88118.json"
     },
@@ -70,7 +70,7 @@
       },
       "texto": {
         "estudiante": "Tu escuela está en San Pablo Tacachico, La Libertad, a unos 313,8 m sobre el nivel del mar. Lo que más pesa aquí son dos cosas: el calor, en la mayoría de las horas de clase, con unas 2026,4 horas al año sobre 27 °C, y la lluvia muy fuerte, que es lo que más ha cambiado: pasó de unos 3,7 días al año entre 1961 y 1990 a unos 5,9 entre 1996 y 2025. Los datos de ERA5 cuentan el clima de la zona, no el de tu patio.",
-        "docente": "La escuela está en San Pablo Tacachico (La Libertad), a 313,8 m. Lo que más pesa aquí son dos cosas: el calor, en la mayoría de las horas de clase, 2026,4 horas al año sobre 27 °C en 1996–2025, y la lluvia muy fuerte, lo que más ha cambiado: de 3,7 a 5,9 días al año desde 1961–1990. Son cifras de la celda de ERA5: describen la zona.",
+        "docente": "La escuela está en San Pablo Tacachico (La Libertad), a 313,8 m. Lo que más pesa aquí son dos cosas: el calor, en la mayoría de las horas de clase, 2026,4 horas al año sobre 27 °C, y la lluvia muy fuerte, lo que más ha cambiado: de 3,7 días al año en 1961–1990 a 5,9 en 1996–2025. Son cifras de la celda de ERA5: describen la zona.",
         "direccion": "La escuela está en San Pablo Tacachico (La Libertad), a 313,8 m. Lo que más pesa aquí son dos cosas: el calor, en la mayoría de las horas de clase, 2026,4 horas al año sobre 27 °C, y la lluvia muy fuerte, lo que más ha cambiado: de 3,7 a 5,9 días al año entre 1961–1990 y 1996–2025. Son cifras de la zona, de una celda de ERA5: conviene sumarlas a lo que observan quienes usan la escuela."
       },
       "pregunta": {
@@ -209,7 +209,7 @@
       "texto": {
         "estudiante": "Dos cosas que puedes hacer con tu grupo. En abril y mayo, los meses con más horas de calor, lleva agua para beber y cuéntale a tu docente en qué aula se siente más calor, como viste en la parada del calor. Después de un aguacero, mira dónde se junta el agua en el patio y compáralo con la capa de agua del mapa. Lo que encuentren sirve para conversar qué revisar o preparar.",
         "docente": "Un plan para empezar, que la escuela completa con quién y cuándo. Antes de las lluvias, revisar canaletas, bajantes y desagües: los días de lluvia muy fuerte subieron a 5,9 al año (parada de la lluvia). En abril y mayo, con más horas sobre 27 °C, pasar la actividad física a primera hora y tener agua para beber (parada del calor). Una tarde, ver qué ventanas toman sol, que calienta el aula, y si tienen alero o parteluz (parada de los aleros).",
-        "direccion": "Un plan para empezar, que la escuela completa con quién y cuándo. Antes de las lluvias, revisar canaletas, bajantes y desagües, porque los días de lluvia muy fuerte subieron a 5,9 al año, y ver dónde se junta el agua (capa de agua). Antes de abril y mayo, los meses con más horas sobre 27 °C, revisar la ventilación cruzada y la sombra de las ventanas con sol de tarde (parada de los aleros). Y repasar con protección civil el protocolo del centro."
+        "direccion": "Un plan para empezar, que la escuela completa con quién y cuándo. Antes de las lluvias, porque los días de lluvia muy fuerte subieron a 5,9 al año: revisar canaletas, bajantes y desagües, ver dónde se junta el agua (capa de agua) y repasar con protección civil el protocolo del centro. Antes de abril y mayo, los de más horas sobre 27 °C, revisar la ventilación cruzada y la sombra de las ventanas con sol de tarde (parada de los aleros)."
       },
       "pregunta": {
         "estudiante": "¿Qué otra cosa añadirías al plan para estar mejor en los días de calor o de lluvia fuerte, y por qué?",
