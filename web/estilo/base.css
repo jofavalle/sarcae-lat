@@ -177,13 +177,16 @@ select:disabled { opacity: 0.6; cursor: default; }
 
 /* La escuela y el registro, en la columna de lectura. */
 .eleccion { display: grid; gap: var(--e-3); }
-.campo { display: grid; gap: var(--e-1); justify-items: start; min-width: 0; }
+.campo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-1); justify-items: start; min-width: 0; }
 .campo select {
   width: 100%;
   background: var(--superficie-2); border: 1px solid var(--borde); border-radius: var(--radio-1);
   padding: 4px var(--e-2); font-size: var(--t-pequeno); cursor: pointer;
 }
 .campo select option { background: var(--superficie-solida); color: var(--texto); }
+/* El selector de escuela y su botón, en una fila que se parte si no caben. */
+.campo-fila { display: flex; flex-wrap: wrap; gap: var(--e-2); width: 100%; }
+.campo-fila select { flex: 1 1 12rem; width: auto; min-width: 0; }
 
 /* minmax(0, 1fr): lo que lleva dentro no ensancha la columna ni la monta sobre la escena. */
 .capa-info { grid-area: info; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); align-content: start; }
