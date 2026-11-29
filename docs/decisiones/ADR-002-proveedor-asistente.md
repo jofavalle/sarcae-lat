@@ -157,3 +157,25 @@ respuesta la escribió el equipo». Las nueve filas críticas de la #72 y las de
 que la ficha no trae, donde se acepta el margen. `tests/test_temas.py` fija a dónde va cada
 fila de la batería y cada pregunta de la reserva, y que cada texto dice lo que piden los
 criterios de su fila. La quinta pasada sigue valiendo para las filas que van al modelo.
+
+Por decisión del grupo, la noche del 28, la revisión del reto no depende del modelo.
+«Preguntar» enseña a docente y dirección una demostración con tres preguntas de prevención:
+- el calor en la jornada y la salud de los estudiantes;
+- las lluvias intensas y por dónde podría llegar el agua;
+- la evacuación si una tormenta inunda la escuela.
+
+Cada una trae ya escrita la respuesta de cada escuela, en `web/datos/comun/demostracion.json`.
+Las dos primeras las escribió el equipo con las cifras de la ficha, porque el modelo no
+respondía. La tercera es la respuesta fija de los interiores, la misma que da la caja de
+texto. La página declara que el asistente es meramente demostrativo, y que un producto final,
+con más tiempo de desarrollo y recursos, podría integrar un modelo de lenguaje capaz de
+responder correctamente las preguntas sobre la ficha. La caja de texto libre se queda, con las
+respuestas fijas y con el modelo cuando responda. `tests/test_demostracion.py` fija que las
+cifras son las de cada `clima.json` y que ningún texto habla de alertas, riesgo ni pronóstico.
+
+El 503 de esa noche ya tiene causa. Desde `fe272b6`, la vista previa devuelve el código y el
+mensaje del error, y en producción solo el código. A las 03:24 UTC del 29, después de que el
+equipo pasara a Workers Paid, Workers AI respondió `4006: you have used up your daily free
+allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan`. La cuenta del
+proyecto, la que enlaza el check de Cloudflare del PR, sigue en la asignación gratuita, así que
+hay que comprobar que el plan de pago está en esa cuenta.

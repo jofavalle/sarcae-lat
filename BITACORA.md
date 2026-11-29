@@ -111,9 +111,12 @@ qué necesita en `main` antes de empezar y, si las hay, qué órdenes esperan po
    emergencias de la Function lo resuelve el modelo con los dos pasos fijos de su prompt.
    Las preguntas cruciales (pronóstico, riesgo, decisiones, salud, personas, interiores y
    preparación) tienen respuesta escrita por el equipo y no pasan por el modelo, así que salen
-   bien aunque Workers AI no responda; el modelo, que no responde desde la noche del 28,
-   probablemente por la cuota de la cuenta, queda para el uso y los datos, con el margen de error aceptado para la
-   demo (ADR-002).
+   bien aunque Workers AI no responda. El modelo queda para el uso y los datos, con el margen
+   de error aceptado. No responde desde la noche del 28: la cuenta del proyecto sigue con la
+   asignación gratuita agotada (error 4006), aun después de pasar a Workers Paid, y hay que
+   comprobar que el plan está en esa cuenta. Para la revisión, «Preguntar» enseña a docente y
+   dirección tres preguntas de prevención con la respuesta ya escrita, y declara que el
+   asistente es meramente demostrativo (ADR-002).
 4. **Lo que quedó pendiente de la accesibilidad** (#77, PR #124). El informe está en
    `docs/pruebas/accesibilidad-20261128.md`. Quedan dos cosas, sin orden abierta; la tercera,
    el borde del campo de «Preguntar» y `reserva.json` en la primera pantalla, la resolvió la
