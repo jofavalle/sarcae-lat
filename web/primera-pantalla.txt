@@ -58,3 +58,7 @@ material/material.json
 # del mapa 3D de la escuela ancla. Cuentan en la fila de imágenes de la ADR-001.
 img/globo.svg
 img/portada-3d.webp
+
+# Las respuestas de reserva del asistente (#73): js/asistente.js las pide al abrir la página,
+# porque las preguntas frecuentes se ven siempre.
+datos/comun/reserva.json

@@ -12,6 +12,7 @@ Lo que la herramienta no hace y lo que sus datos no pueden decir:
 - **Las alturas de los edificios son estimaciones**: se calculan a partir de imágenes de satélite, con un error medio de 1,5 m, mayor en algunos edificios; bastan para ver la forma del conjunto, no para medir un edificio.
 - **Los criterios de diseño son salvadoreños**: los de ventilación, sombra y agua de lluvia vienen del Manual de Diseño Mi Nueva Escuela; en Colombia y Venezuela se usan criterios generales mientras no se encuentren sus equivalentes.
 - **La maqueta muestra volúmenes, no el interior**: relieve y edificios con su contorno, altura y techo, más el patio y el drenaje; nunca la distribución interior, las puertas ni los accesos de una escuela, por la seguridad de quienes la ocupan.
+- **El asistente es una prueba de concepto y puede equivocarse**: las tres preguntas de demostración, las emergencias y las preguntas delicadas reciben un texto escrito por el equipo; el resto lo responde un modelo de lenguaje, solo para docente y dirección, y si no responde, la sección enseña las preguntas frecuentes. Los errores conocidos están en la [ADR-002](docs/decisiones/ADR-002-proveedor-asistente.md).
 
 El detalle de cada límite, en los tres registros, está en [docs/material/limites.md](docs/material/limites.md), y los términos técnicos, en [docs/material/glosario.md](docs/material/glosario.md).
 
@@ -54,8 +55,8 @@ capa. En los recortes con CC BY 4.0 se indica también la licencia y qué se mod
   datos de NASADEM, ESA WorldCover (CC BY 4.0) y Google Open Buildings (CC BY 4.0), recortados
   y dibujados en volumen. Su pie, en la portada, cita las tres fuentes.
 
-- **Mistral Small 3.1 24B Instruct 2503**. Modelo de Mistral AI bajo Apache 2.0, usado en la
-  prueba del asistente en Workers AI, con una ficha ficticia. [Ficha del modelo](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503)
+- **Mistral Small 3.1 24B Instruct 2503**. Modelo de Mistral AI bajo Apache 2.0, usado por el
+  asistente en Workers AI, con la ficha de cada escuela. [Ficha del modelo](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503)
   · [ADR-002](docs/decisiones/ADR-002-proveedor-asistente.md).
 
 - **ERA5 y ERA5-Land (C3S)**. Para datos publicados tal cual, «Generated using Copernicus Climate

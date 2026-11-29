@@ -69,6 +69,7 @@ PARES = [
     ("foco", PANEL, "componente", "el anillo de foco en el panel y en la barra de mandos"),
     ("foco", ("superficie-solida",), "componente", "el anillo de foco del enlace para saltar"),
     ("sol", ESCENA, "componente", "el tirador de la línea de la hora"),
+    ("texto-2", ("fondo", "superficie-2"), "componente", "el borde de los campos de «Preguntar»: la pregunta y la fecha de nacimiento"),
     ("calor", ("fondo",), "componente", "las barras del gráfico de calor"),
     ("agua", ("fondo",), "componente", "las barras del gráfico de lluvia"),
     ("accion", ("fondo",), "componente", "la barra de la hora elegida en el escenario de lluvia"),

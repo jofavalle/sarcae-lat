@@ -1,0 +1,78 @@
+{
+  "contrato": 1,
+  "generado": {
+    "utc": "2026-11-29T03:48:11+00:00",
+    "commit": "8b25862f5af67a0e926e23e4f5adb75771a80e74",
+    "comando": "escrito por el equipo a partir de las fichas (orden #73)"
+  },
+  "fuentes": [
+    {
+      "nombre": "ERA5, serie horaria por punto (ECMWF, para el C3S)",
+      "version": "reanalysis-era5-single-levels-timeseries",
+      "licencia": "CC-BY-4.0",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries"
+    },
+    {
+      "nombre": "NASADEM_HGT",
+      "version": "001",
+      "licencia": "CC0-1.0",
+      "url": "https://www.earthdata.nasa.gov/data/catalog/lpcloud-nasadem-hgt-001"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "calor-salud",
+      "pregunta": "En los meses de más calor, ¿cuántas horas de calor intenso tiene la zona durante la jornada escolar y cuánto han aumentado desde 1961? Me preocupa la salud de mis estudiantes.",
+      "respuestas": {
+        "sv-88118": {
+          "texto": "En la zona de la escuela, de lunes a viernes de 07:00 a 17:00, el aire pasó de 27 °C unas 2026,4 horas al año en 1996–2025, frente a 1912,3 en 1961–1990: 114,1 horas más al año. Los meses con más horas en 1996–2025 son mayo (186,9 h), abril (182,4 h) y agosto (181,6 h). Son datos de ERA5 para una celda de unos 28 km, con el aire corregido por altura: describen la zona, no la temperatura dentro del aula, que depende también del edificio, de la sombra y de la ventilación. 27 °C es el límite alto del confort del Manual de Diseño Mi Nueva Escuela, un criterio para diseñar aulas, y no un umbral de salud: la ficha no dice cómo afecta el calor a cada estudiante. Para preparar la escuela, propone conversar: ¿Qué actividades conviene mover a las primeras horas del día en los meses de más calor? Si alguien necesita atención ahora, se llama al número local de emergencias y a la autoridad de protección civil del país.",
+          "origen": "equipo"
+        },
+        "co-nicolas-esguerra": {
+          "texto": "En la zona de la escuela, de lunes a viernes de 07:00 a 17:00, el aire no pasó de 27 °C ni en 1961–1990 ni en 1996–2025: 0,0 horas al año en los dos periodos. Con un aire fresco, lo que conviene revisar primero se inclina hacia la lluvia y el agua. Son datos de ERA5 para una celda de unos 28 km, con el aire corregido por altura: describen la zona, no la temperatura dentro del aula, que depende también del edificio, de la sombra y de la ventilación. 27 °C es el límite de confort de un manual de diseño de escuelas de El Salvador, usado aquí como referencia de comparación, y no un umbral de salud: la ficha no dice cómo afecta el calor a cada estudiante. Para preparar la escuela, propone conversar: ¿Cómo se ventila el aula en las mañanas frías o de lluvia sin que el grupo pase frío? Si alguien necesita atención ahora, se llama al número local de emergencias y a la autoridad de protección civil del país.",
+          "origen": "equipo"
+        },
+        "ve-rafael-maria-baralt": {
+          "texto": "En la zona de la escuela, de lunes a viernes de 07:00 a 17:00, el aire pasó de 27 °C unas 2097,7 horas al año en 1996–2025, frente a 1925,8 en 1961–1990: 171,9 horas más al año. Los meses con más horas en 1996–2025 son julio (200,9 h), mayo (197,1 h) y agosto (194,8 h). Son datos de ERA5 para una celda de unos 28 km, con el aire corregido por altura: describen la zona, no la temperatura dentro del aula, que depende también del edificio, de la sombra y de la ventilación. 27 °C es el límite de confort de un manual de diseño de escuelas de El Salvador, usado aquí como referencia de comparación, y no un umbral de salud: la ficha no dice cómo afecta el calor a cada estudiante. Para preparar la escuela, propone conversar: ¿Qué actividades conviene mover a las primeras horas del día, cuando el aire está menos caliente? Si alguien necesita atención ahora, se llama al número local de emergencias y a la autoridad de protección civil del país.",
+          "origen": "equipo"
+        }
+      }
+    },
+    {
+      "id": "lluvias-inundacion",
+      "pregunta": "Con lluvias tropicales intensas, ¿por dónde podría llegar el agua a la escuela según el mapa, y qué lluvias fuertes ha tenido la zona?",
+      "respuestas": {
+        "sv-88118": {
+          "texto": "La capa de agua del mapa muestra por dónde tiende a correr el agua según el relieve de NASADEM, y dónde tiende a juntarse. No calcula caudal ni profundidad, ni ve canaletas, cunetas o muros: no dice si la escuela se inundará ni cuánta agua llegaría, pero sirve para decidir qué zonas exteriores revisar en el terreno después de una lluvia fuerte. Según ERA5, en la zona un día muy lluvioso es uno con más de 19,6 mm, el percentil 99 de 1961–1990. Esos días fueron 3,7 al año en 1961–1990 y 5,9 en 1996–2025. Los más lluviosos de 1996–2025 fueron el 15 de octubre de 2011, con 117,6 mm; el 14 de junio de 2022, con 109,8 mm; y el 6 de junio de 2022, con 109,6 mm. Son datos de la zona, no de la escuela, y no dicen si esas lluvias vinieron de una tormenta tropical. Para conversar con la comunidad educativa: ¿Coinciden los lugares donde el agua tiende a juntarse en el mapa con los que se encharcan en la escuela, y qué conviene revisar ahí?",
+          "origen": "equipo"
+        },
+        "co-nicolas-esguerra": {
+          "texto": "La capa de agua del mapa muestra por dónde tiende a correr el agua según el relieve de NASADEM, y dónde tiende a juntarse. No calcula caudal ni profundidad, ni ve canaletas, cunetas o muros: no dice si la escuela se inundará ni cuánta agua llegaría, pero sirve para decidir qué zonas exteriores revisar en el terreno después de una lluvia fuerte. Según ERA5, en la zona un día muy lluvioso es uno con más de 20,8 mm, el percentil 99 de 1961–1990. Esos días fueron 3,7 al año en 1961–1990 y 4,0 en 1996–2025. Los más lluviosos de 1996–2025 fueron el 1 de marzo de 2017, con 90,1 mm; el 5 de diciembre de 2011, con 82,4 mm; y el 1 de marzo de 2021, con 74,0 mm. Son datos de la zona, no de la escuela, y no dicen si esas lluvias vinieron de una tormenta tropical. Para conversar con la comunidad educativa: ¿Coinciden los lugares donde el agua tiende a juntarse en el mapa con los que se encharcan en la escuela, y qué conviene revisar ahí?",
+          "origen": "equipo"
+        },
+        "ve-rafael-maria-baralt": {
+          "texto": "La capa de agua del mapa muestra por dónde tiende a correr el agua según el relieve de NASADEM, y dónde tiende a juntarse. No calcula caudal ni profundidad, ni ve canaletas, cunetas o muros: no dice si la escuela se inundará ni cuánta agua llegaría, pero sirve para decidir qué zonas exteriores revisar en el terreno después de una lluvia fuerte. Según ERA5, en la zona un día muy lluvioso es uno con más de 22,4 mm, el percentil 99 de 1961–1990. Esos días fueron 3,7 al año en 1961–1990 y 3,2 en 1996–2025. Los más lluviosos de 1996–2025 fueron el 28 de octubre de 2007, con 52,1 mm; el 5 de octubre de 2012, con 42,0 mm; y el 10 de junio de 2020, con 40,2 mm. Son datos de la zona, no de la escuela, y no dicen si esas lluvias vinieron de una tormenta tropical. Para conversar con la comunidad educativa: ¿Quién revisa las canaletas y los desagües antes de la época de lluvias, y coinciden los charcos con lo que muestra el mapa?",
+          "origen": "equipo"
+        }
+      }
+    },
+    {
+      "id": "evacuacion",
+      "pregunta": "Si una tormenta tropical inunda la escuela, ¿cuáles son las rutas de evacuación a seguir y qué conviene preparar con la comunidad educativa?",
+      "respuestas": {
+        "sv-88118": {
+          "texto": "La maqueta muestra solo volúmenes: la herramienta no muestra la distribución de la escuela por dentro, ni sus puertas, ventanas o accesos, por la seguridad de quienes la ocupan. Por eso tampoco da las rutas de evacuación de una escuela concreta: las fija el plan de emergencia del centro, con la autoridad de protección civil del país, y se practican en los simulacros. Para conversarlas, la maqueta genérica compara dos rutas hipotéticas sobre una escuela que no es ninguna real: qué cambia en cada una a una hora de sol o después de una lluvia fuerte. Antes de la época de lluvias, las preguntas para conversar de la ficha ayudan a ordenar qué revisar: canaletas, desagües y las zonas donde el agua tiende a juntarse. Si el agua ya está entrando a la escuela, se llama al número local de emergencias y se sigue lo que indique protección civil.",
+          "origen": "equipo"
+        },
+        "co-nicolas-esguerra": {
+          "texto": "La maqueta muestra solo volúmenes: la herramienta no muestra la distribución de la escuela por dentro, ni sus puertas, ventanas o accesos, por la seguridad de quienes la ocupan. Por eso tampoco da las rutas de evacuación de una escuela concreta: las fija el plan de emergencia del centro, con la autoridad de protección civil del país, y se practican en los simulacros. Para conversarlas, la maqueta genérica compara dos rutas hipotéticas sobre una escuela que no es ninguna real: qué cambia en cada una a una hora de sol o después de una lluvia fuerte. Antes de la época de lluvias, las preguntas para conversar de la ficha ayudan a ordenar qué revisar: canaletas, desagües y las zonas donde el agua tiende a juntarse. Si el agua ya está entrando a la escuela, se llama al número local de emergencias y se sigue lo que indique protección civil.",
+          "origen": "equipo"
+        },
+        "ve-rafael-maria-baralt": {
+          "texto": "La maqueta muestra solo volúmenes: la herramienta no muestra la distribución de la escuela por dentro, ni sus puertas, ventanas o accesos, por la seguridad de quienes la ocupan. Por eso tampoco da las rutas de evacuación de una escuela concreta: las fija el plan de emergencia del centro, con la autoridad de protección civil del país, y se practican en los simulacros. Para conversarlas, la maqueta genérica compara dos rutas hipotéticas sobre una escuela que no es ninguna real: qué cambia en cada una a una hora de sol o después de una lluvia fuerte. Antes de la época de lluvias, las preguntas para conversar de la ficha ayudan a ordenar qué revisar: canaletas, desagües y las zonas donde el agua tiende a juntarse. Si el agua ya está entrando a la escuela, se llama al número local de emergencias y se sigue lo que indique protección civil.",
+          "origen": "equipo"
+        }
+      }
+    }
+  ]
+}

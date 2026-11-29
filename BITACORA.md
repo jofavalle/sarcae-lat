@@ -45,8 +45,7 @@ La validación quedó decidida (#46 y #39): en las tres sedes la serie de la est
 versiona y solo se publica la métrica, porque el inventario de C3S y NCEI marca las estaciones
 como `non_commercial`. En la ancla, Nueva Concepción, del MARN, no se usa por no declarar
 licencia, y ERA5 se contrasta con Santa Ana/El Palmar hora a hora en el horario escolar. La
-pregunta de la #39 al retador sobre esa licencia sigue sin respuesta. Del asistente queda por
-decidir si producción responde con el LLM o solo con respuestas de reserva (#72).
+pregunta de la #39 al retador sobre esa licencia sigue sin respuesta.
 
 Desde la mañana del 28 entraron en `main` los primeros datos versionados:
 - la validación de las réplicas (#56, PR #85) y la de la ancla (#54, PR #86 y #113, con la
@@ -56,7 +55,9 @@ Desde la mañana del 28 entraron en `main` los primeros datos versionados:
 - el relieve de las tres escuelas (#60, PR #90) y las capas de Landsat, WorldCover y Open
   Buildings (#62, PR #93);
 - los indicadores de la 88118 (#61, PR #91, #94 y #112) y los de las réplicas (#102, PR #107),
-  desde los recortes reales de ERA5 en `recortes/<escuela>/era5/`.
+  desde los recortes reales de ERA5 en `recortes/<escuela>/era5/`;
+- el asistente conectado a la ficha real (#73, PR #123), fusionado a las 22:26 y activo en
+  producción para docente y dirección.
 
 El plan está entero en órdenes (`gh issue list --label orden`): la #54 y la #56, de la
 validación, y 25 más de la #57 a la #82, con la decisión #72 entre ellas. Cada una de las 25
@@ -105,20 +106,27 @@ qué necesita en `main` antes de empezar y, si las hay, qué órdenes esperan po
    Queda revisar la lluvia de la 88118: 0,715 m al año en toda la serie, por debajo del control
    de `src/era5_checks.py` (de 1,0 a 3,5 m). Se mira contra CHIRPS en la #79, y la #69 conserva
    los rangos por sede.
-3. **El asistente**: la #72 decide, antes del domingo 29 a las 04:00, si producción responde
-   con el LLM o solo con respuestas de reserva, que es la propuesta. La orden #73 deja la
-   reserva funcionando en cualquier caso, y su parte de producción espera a la #72.
+3. **El asistente está en producción** (#73, PR #123, fusionado el 28 a las 22:26). Después de
+   fusionar, `sarcae-lat.pages.dev` enseña la declaración de uso demostrativo, una pregunta de
+   pronóstico de docente recibe el texto fijo con `origen: "equipo"`, y estudiante recibe 403 y
+   se queda con la reserva. **No se sigue refinando**: los errores que quedan del modelo están
+   aceptados y declarados (decisión del 28 en «Decisiones vigentes»), y lo que se mejore irá en
+   una orden nueva después del reto.
+   - Producción y la vista previa gastan de la misma cuenta de Workers AI, ya con Workers Paid:
+     60 consultas al día en producción y 200 en la vista previa. El día de la evaluación no se
+     corre la batería contra la vista previa (revisión de aalexanderrz en el PR #123).
+   - Si el modelo deja de responder, «Preguntar» pasa a la reserva con la frase de aviso, y las
+     emergencias y las preguntas cruciales siguen saliendo de su texto fijo.
 4. **Lo que quedó pendiente de la accesibilidad** (#77, PR #124). El informe está en
-   `docs/pruebas/accesibilidad-20261128.md`. Quedan tres cosas, sin orden abierta:
+   `docs/pruebas/accesibilidad-20261128.md`. Quedan dos cosas, sin orden abierta; la tercera,
+   el borde del campo de «Preguntar» y `reserva.json` en la primera pantalla, la resolvió la
+   #73:
    - el total de la tabla de MapLibre en la ADR-001 sigue en 470,6 KB, pero con el worker en
      158,9 KB la suma da 470,7;
    - la partida «JavaScript propio» de la ADR-001 da 27,6 KB de 25 si cuenta `js/maqueta.js`,
      que la primera pantalla carga por la maqueta genérica de la #65, y 17,9 KB si no. Hay que
-     decidir si cuenta y ajustar la ADR;
-   - el borde del campo de «Preguntar», `--borde`, da 1,39:1 sobre su fondo, y no llegará a 3:1
-     cuando la #73 active el campo; `--texto-2` da 8,04:1. Si el asistente carga
-     `reserva.json` al abrir la página, el archivo entra también en `web/primera-pantalla.txt`,
-     que hoy mide 142,1 KB de 150.
+     decidir si cuenta y ajustar la ADR. La primera pantalla mide 148,5 KB de 150 desde la
+     #73, así que le queda 1,5 KB para lo que se le añada.
 5. **Lo que no viaja por git**, en cada máquina que descargue datos:
    - el `.venv`: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`;
    - una cuenta del Climate Data Store con la "CC-BY licence" aceptada en la pestaña
@@ -199,3 +207,11 @@ congelado el domingo 29 a las 8:00 y entrega a las 11:00.
   datos ficticios: el generador `src/era5_ficticio.py`, el campo que lo marcaba en los scripts
   y el aviso de la ficha. Si vuelve a faltar un dato externo, vale la decisión de entrar por
   partes.
+- **2026-11-28. El asistente es una demo, y se declara** (#72, #73, PR #123). El LLM responde
+  solo a docente y dirección, y estudiante recibe la reserva. Las emergencias en curso y las
+  preguntas cruciales (pronóstico, riesgo, decisiones, salud, personas, interiores y
+  preparación) tienen un texto escrito por el equipo que no pasa por el modelo. Los errores
+  que quedan del modelo, entre ellos las filas 5, 10 y 17 de la batería, se aceptan por ser una
+  demo: la página y el README declaran que el asistente es una prueba de concepto y puede
+  equivocarse, y la ADR-002 lista los errores conocidos. «Preguntar» enseña además a docente y
+  dirección tres preguntas de prevención con la respuesta ya escrita.

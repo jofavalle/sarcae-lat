@@ -22,6 +22,7 @@ final, y el ejemplo de `web/datos/ejemplo/` la cumple.
 | `web/datos/comun/limites.json` y `glosario.json` | la de los manifiestos y el material (#59) | en la primera pantalla |
 | `web/datos/comun/maqueta-generica.json` | la de la maqueta genérica (#65) | en la primera pantalla |
 | `web/datos/comun/reserva.json` | la del asistente (#73) | a petición |
+| `web/datos/comun/demostracion.json` | la del asistente (#73) | a petición |
 | `web/material/material.json` y los PDF | la del material para imprimir (#74) | a petición |
 | `web/datos/ejemplo/{escuela,clima,validacion,recorrido}.json` | esta orden (#58) | con `?escuela=ejemplo` |
 | las capas del mapa en `web/datos/ejemplo/` | la del mapa (#66) | con el mapa |
@@ -281,6 +282,11 @@ polígonos.
   `[x, y]` en metros, del bloque de aulas a un punto de encuentro. Ninguna es la recomendada.
 - **`comun/reserva.json`**, con la cabecera y `registros.<registro>`: lista de `{pregunta,
   respuesta, fila_bateria}`, con `fila_bateria` entero. Sin cifras de ninguna escuela (#73).
+- **`comun/demostracion.json`**, con la cabecera y `prompts`: lista de `{id, pregunta,
+  respuestas}`, con `respuestas` como objeto `{<slug>: {texto, origen}}` y `origen` igual a
+  `equipo` o a `modelo`. Son las tres preguntas de prevención de la demostración del asistente,
+  con una respuesta por escuela. Ningún texto lleva las palabras prohibidas. Las del interior sí
+  se admiten, porque la respuesta de evacuación las nombra para decir que no se muestran (#73).
 - **`web/material/material.json`**, con la cabecera y `pdfs`: lista de `{escuela, registro,
   archivo, paginas, kb}`, con `archivo` al lado del JSON, 4 páginas como mucho y 500 KB como
   mucho, con una décima (#74).
@@ -326,7 +332,8 @@ python -m src.contrato --todas
     `glosario.json` y `maqueta-generica.json`;
   - **el mapa**, 2000 KB como mucho: `relieve/`, `edificios.geojson`, `calor.geojson`,
     `cobertura.png`, `capas.json` y `agua.geojson`;
-  - `maqueta.stl`, `maqueta-stl.json` y `comun/reserva.json` no cuentan: se cargan a petición.
+  - `maqueta.stl`, `maqueta-stl.json`, `comun/reserva.json` y `comun/demostracion.json` no
+    cuentan: se cargan a petición.
 - Imprime una fila por archivo, con su estado y sus KB, los dos totales de cada escuela y los
   errores, cada uno con su archivo y su campo (`ejemplo/clima.json: lluvia.p99: falta`). Sale
   con 1 si algo falla.
