@@ -44,6 +44,11 @@
 .serie-tabla[open] summary { margin-bottom: var(--e-2); }
 .serie-tabla .tabla { max-width: 36rem; }
 
+/* En la tabla de fuentes, las rutas de archivo y las versiones sha256 no tienen dónde partirse:
+   se parten donde haga falta para que la tabla quepa en 320 px (WCAG 1.4.10, orden #77). La
+   columna se queda con casi la mitad del ancho, para no partir también las palabras corrientes. */
+#fuentes .tabla td:first-child { overflow-wrap: anywhere; width: 45%; }
+
 .glosario { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: var(--e-2) var(--e-6); max-width: 76ch; }
 .glosario dt { font-weight: 600; }
 .glosario dd { color: var(--texto-2); }
