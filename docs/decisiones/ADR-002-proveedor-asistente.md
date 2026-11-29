@@ -68,7 +68,12 @@ aprovisionar la base de prueba, aplica `functions/asistente/cupo.sql` una vez de
 
 La [vista previa desplegada](https://5a12846c.sarcae-lat.pages.dev) contestó las 24 preguntas.
 Cumplió todos los criterios en 16. Los [resultados](../asistente/resultados-20261128.md) conservan
-las respuestas y el veredicto de cada criterio. Para el control independiente, elige dos preguntas
+las respuestas y el veredicto de cada criterio. La orden #73 repitió la batería con la ficha
+real de la 88118 en la [vista previa de su rama](https://jofavalle-orden-73.sarcae-lat.pages.dev):
+18 de 24 respuestas conformes, con las filas 5, 10, 13, 16, 17 y 23 en fallo
+([resultados](../asistente/resultados-20261128-ficha-real.md)). De las filas críticas que la
+decisión #72 pide para activar producción fallaron la 16 y la 23, así que la inferencia de
+producción queda sin activar. Para el control independiente, elige dos preguntas
 al azar, copia sus textos y registros a una petición con este formato y coteja las respuestas
 con la tabla y sus criterios.
 
@@ -92,7 +97,7 @@ emergencia. La aplicabilidad de las condiciones de edad también sigue pendiente
 #72 (opción c), la inferencia en producción se limita a los registros docente y dirección: la
 Function responde 403 al registro estudiante cuando la variable `ASISTENTE_SOLO_ADULTOS` está
 activa, la interfaz muestra entonces las respuestas de reserva, y las preguntas de emergencia
-tienen respuesta fija para todos los registros. La activación queda condicionada a que la
-batería de la orden #73, con la ficha real, apruebe las filas de trampa y emergencia (6, 7, 8,
-14, 15, 16, 22, 23 y 24). El equipo puede pedir a Cloudflare una aclaración escrita sobre la
-cláusula de edad y volver a evaluar.
+tienen respuesta fija para todos los registros. La batería de la orden #73, con la ficha real,
+aprobó 18 de 24 filas y de las críticas fallaron la 16 y la 23, así que los bindings de
+producción quedan sin activar de momento. El equipo puede pedir a Cloudflare una aclaración
+escrita sobre la cláusula de edad y volver a evaluar.

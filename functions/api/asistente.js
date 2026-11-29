@@ -77,7 +77,7 @@ const nombresDe = (archivo) => (archivo?.fuentes ?? []).map((f) => f.nombre);
 // La ficha compacta que ve el modelo: la escuela y sus criterios, los tres indicadores con
 // sus periodos y su fuente, el límite de ERA5, la validación si la hay, las preguntas para
 // conversar y los límites del registro, y las fuentes (orden #73).
-async function fichaDe(env, url, slug, registro, diag) {
+async function fichaDe(env, url, slug, registro) {
   const [escuelas, escuela, clima, limites, validacion, recorrido] = await Promise.all([
     leerJson(env, url, "datos/escuelas.json"),
     leerJson(env, url, `datos/${slug}/escuela.json`),
@@ -86,11 +86,6 @@ async function fichaDe(env, url, slug, registro, diag) {
     leerJson(env, url, `datos/${slug}/validacion.json`),
     leerJson(env, url, `datos/${slug}/recorrido.json`),
   ]);
-  if (diag) {
-    diag.cargados = { escuelas: !!escuelas, escuela: !!escuela, clima: !!clima,
-      limites: !!limites, validacion: !!validacion, recorrido: !!recorrido,
-      assets: !!env.ASSETS };
-  }
   if (!(escuelas?.escuelas ?? []).some((e) => e.slug === slug) || !escuela || !clima) {
     return null;
   }
@@ -193,16 +188,15 @@ export async function onRequest({ request, env }) {
     );
   }
 
-  const diag = {};
   let ficha;
   try {
-    ficha = await fichaDe(env, request.url, escuela, registro, diag);
+    ficha = await fichaDe(env, request.url, escuela, registro);
   } catch (error) {
     console.error(`fichaDe ${escuela}: ${error?.stack ?? error}`);
-    return json({ error: "No se pudo armar la ficha de esa escuela.", diag }, 400);
+    return json({ error: "No se pudo armar la ficha de esa escuela." }, 400);
   }
   if (!ficha) {
-    return json({ error: "No hay ficha de esa escuela.", diag }, 400);
+    return json({ error: "No hay ficha de esa escuela." }, 400);
   }
 
   try {
