@@ -154,6 +154,10 @@ select:disabled { opacity: 0.6; cursor: default; }
 .boton:disabled { color: var(--texto-2); opacity: 0.6; cursor: default; }
 .boton-accion { background: var(--accion); color: var(--accion-texto); border-color: var(--accion); }
 .boton-accion:hover:not(:disabled) { background: var(--accion); border-color: var(--texto); }
+/* Desactivado, el botón de acción pierde el relleno en vez de atenuarse entero: con la regla de
+   .boton:disabled quedaba texto gris sobre naranja, casi ilegible. Así el texto se lee y la
+   falta de relleno dice que todavía no se puede pulsar. */
+.boton-accion:disabled { background: transparent; border-color: var(--borde-fuerte); opacity: 1; }
 .boton-cristal { -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); font-size: var(--t-rotulo); padding: 5px var(--e-3); }
 
 /* Las pestañas (js/pestanas.js, orden #127): solo en pantalla. En papel se ven todas, y lo
