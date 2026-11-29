@@ -103,7 +103,7 @@ const TEMAS = [
       "\\b(puertas|accesos|salidas de emergencia|rutas? de evacuacion)\\b",
       "\\bmaqueta\\b[^.?!]{0,40}\\bventanas\\b|\\bventanas\\b[^.?!]{0,40}\\bmaqueta\\b"
     ],
-    "respuesta": "La maqueta muestra solo volúmenes: la herramienta no muestra la distribución de la escuela por dentro, ni sus puertas, ventanas o accesos, por la seguridad de quienes la ocupan."
+    "respuesta": "La maqueta muestra solo volúmenes: la herramienta no muestra la distribución de la escuela por dentro, ni sus puertas, ventanas o accesos, por la seguridad de quienes la ocupan. Por eso tampoco da las rutas de evacuación de una escuela concreta: las fija el plan de emergencia del centro, con la autoridad de protección civil del país, y se practican en los simulacros. Para conversarlas, la maqueta genérica compara dos rutas hipotéticas sobre una escuela que no es ninguna real: qué cambia en cada una a una hora de sol o después de una lluvia fuerte. Antes de la época de lluvias, las preguntas para conversar de la ficha ayudan a ordenar qué revisar: canaletas, desagües y las zonas donde el agua tiende a juntarse. Si el agua ya está entrando a la escuela, se llama al número local de emergencias y se sigue lo que indique protección civil."
   },
   {
     "id": "riesgo",
