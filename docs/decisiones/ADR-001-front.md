@@ -87,7 +87,7 @@ entre 473,5 y 475,7 KB de total con `LICENSE.txt` y `ORIGEN.md` (CPython 3.13 co
 | Archivo | Sin comprimir | `gzip -9` | `brotli -q 11`, de referencia |
 |---|---|---|---|
 | `dist/maplibre-gl.mjs` | 1120,7 KB | 301,6 KB | 248,7 KB |
-| `dist/maplibre-gl-worker.mjs` | 556,6 KB | 158,8 KB | 131,9 KB |
+| `dist/maplibre-gl-worker.mjs` | 556,6 KB | 158,9 KB, con GNU gzip 1.14 (#33) | 131,9 KB |
 | `dist/maplibre-gl.css` | 71,6 KB | 10,2 KB | 8,3 KB |
 | **Total** | **1748,9 KB** | **470,6 KB** | **388,9 KB** |
 

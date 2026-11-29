@@ -148,6 +148,8 @@ function llenarEscuelas(select, escuelas, elegida) {
   if (elegida === "ejemplo") opciones.push(["ejemplo", "Escuela de ejemplo, con cifras ficticias"]);
   select.replaceChildren(...opciones.map(([slug, texto]) => new Option(texto, slug, false, slug === elegida)));
   select.disabled = opciones.length < 2;
+  const ver = document.getElementById("ver-escuela");
+  if (ver) ver.disabled = select.disabled;
 }
 
 function mostrarAvisos(avisos) {
@@ -164,7 +166,9 @@ function enlazarMandos(ctx) {
   const $ = (id) => document.getElementById(id);
   const radios = (nombre) => [...document.querySelectorAll(`input[name="${nombre}"]`)];
 
-  $("escuela").addEventListener("change", (e) => ctx.cambiar({ escuela: e.target.value }));
+  // Otra escuela vuelve a cargar la página: lo hace el botón y no el cambio del selector, que
+  // con el teclado salta a cada flecha (WCAG 3.2.2).
+  $("ver-escuela").addEventListener("click", () => ctx.cambiar({ escuela: $("escuela").value }));
   for (const nombre of ["registro", "capa", "vista"]) {
     for (const r of radios(nombre)) r.addEventListener("change", () => ctx.cambiar({ [nombre]: r.value }));
   }

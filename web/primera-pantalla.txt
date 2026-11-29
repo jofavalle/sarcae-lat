@@ -34,15 +34,16 @@ fonts/ibm-plex-sans-latin-600-normal.woff2
 fonts/ibm-plex-mono-latin-400-normal.woff2
 fonts/ibm-plex-mono-latin-500-normal.woff2
 
-# Los datos (docs/contrato-datos.md). validacion.json y recorrido.json de la ancla todavía no
-# existen (#71 y #67): hasta que lleguen, se miden en su lugar los del ejemplo, que siguen el
-# mismo contrato, y quien los traiga cambia aquí su ruta. material.json (#74) y
-# sv-88118/maqueta-stl.json (#75) entran aquí con su orden.
+# Los datos (docs/contrato-datos.md): todo lo que cargar() de app.js pide al abrir la página
+# de la ancla. validacion.json (#71), recorrido.json (#67), material.json (#74) y
+# maqueta-stl.json (#75) ya existen, y se miden los de la ancla (#77).
 datos/escuelas.json
 datos/sv-88118/escuela.json
 datos/sv-88118/clima.json
-datos/ejemplo/validacion.json
-datos/ejemplo/recorrido.json
+datos/sv-88118/validacion.json
+datos/sv-88118/recorrido.json
+datos/sv-88118/maqueta-stl.json
 datos/comun/limites.json
 datos/comun/glosario.json
 datos/comun/maqueta-generica.json
+material/material.json
