@@ -1,0 +1,125 @@
+{
+  "contrato": 1,
+  "generado": {
+    "utc": "2026-11-29T07:47:27+00:00",
+    "commit": "dd8dfb63f7f4e6a3012ec93008c5638a503dc841",
+    "comando": "escrito por el equipo (orden #139)"
+  },
+  "fuentes": [
+    {
+      "nombre": "Plan de preparación de la parada «preparar» del recorrido (orden #131) y escuela tipo de la maqueta (orden #133)",
+      "version": "2026-11-29",
+      "licencia": "CC-BY-4.0",
+      "url": "https://github.com/jofavalle/sarcae-lat/blob/main/docs/material/recorrido/sv-88118.json"
+    }
+  ],
+  "titulo": "Para preparar el plan del centro",
+  "cierre": "El plan del centro lo fijan la dirección y Protección Civil, y en una emergencia se sigue lo que indiquen.",
+  "situaciones": {
+    "calor": {
+      "estudiante": {
+        "antes": {
+          "texto": "Antes de un día de mucho calor, ubica con tu grupo qué partes del patio central y de las terrazas tienen sombra de árboles a la hora del recreo."
+        },
+        "durante": {
+          "texto": "Durante el calor, busca la sombra del pasillo techado y de los árboles, bebe agua seguido y no corras en las terrazas sin sombra al mediodía."
+        },
+        "despues": {
+          "texto": "Después, cuenta en clase en qué sitios se sintió más calor, como la planta alta o el patio techado, y compáralo con lo que muestra la maqueta."
+        }
+      },
+      "docente": {
+        "antes": {
+          "texto": "Antes de los meses de más calor, conviene ver qué aulas de la planta alta, bajo la lámina, se calientan más por la tarde, y prever agua y pausas."
+        },
+        "durante": {
+          "texto": "En un día así, las actividades físicas pueden ir a primera hora, a la sombra del pasillo techado o de los árboles del patio central."
+        },
+        "despues": {
+          "texto": "Después, el grupo puede anotar en un croquis a qué hora se calientan más la planta alta, el patio techado y las terrazas, y cruzarlo con la maqueta."
+        }
+      },
+      "direccion": {
+        "antes": {
+          "texto": "Antes de la época de más calor, conviene revisar la ventilación de la planta alta, la sombra de las terrazas y el agua para el recreo."
+        },
+        "durante": {
+          "texto": "En un día como estos, se puede mover el recreo y la formación para no ocupar el patio techado ni las terrazas al mediodía."
+        },
+        "despues": {
+          "texto": "Después, conviene anotar qué cambios funcionaron y llevarlos al plan del centro, con la sombra que haga falta en las terrazas y el patio central."
+        }
+      }
+    },
+    "lluvia": {
+      "estudiante": {
+        "antes": {
+          "texto": "Antes de las lluvias, ayuda a ver si las bajadas de los techos y el canal del patio central tienen hojas o basura."
+        },
+        "durante": {
+          "texto": "Con lluvia fuerte, no cruces el canal por la tierra: se pasa por la losa o por el pasillo techado de las alas."
+        },
+        "despues": {
+          "texto": "Después, marca en un dibujo del patio dónde se juntó el agua, como junto al canal o en las terrazas, para compararlo con la maqueta."
+        }
+      },
+      "docente": {
+        "antes": {
+          "texto": "Antes de la época de lluvias, conviene revisar con el grupo las canaletas, las bajadas de las alas y el canal, y anotar dónde se juntan hojas."
+        },
+        "durante": {
+          "texto": "Durante la lluvia el canal se puede llenar: los grupos pueden moverse por el pasillo techado y cruzar solo por la losa."
+        },
+        "despues": {
+          "texto": "Después de la lluvia, el grupo puede recorrer las terrazas y el borde del patio techado para anotar los charcos y compararlos con la capa de agua."
+        }
+      },
+      "direccion": {
+        "antes": {
+          "texto": "Antes de la época de lluvias, conviene programar la limpieza del canal, de las canaletas y de las bajadas, y revisar el estado de la losa."
+        },
+        "durante": {
+          "texto": "Con lluvia fuerte, conviene que el paso entre el patio techado y el ala del fondo vaya por el pasillo o por la losa, no por las terrazas."
+        },
+        "despues": {
+          "texto": "Después, conviene anotar hasta dónde llegó el agua en las terrazas y junto al canal, y cuánto tardó en escurrir, para el plan del centro con Protección Civil."
+        }
+      }
+    },
+    "evacuacion": {
+      "estudiante": {
+        "antes": {
+          "texto": "En los simulacros, fíjate por dónde se baja de la planta alta: en la maqueta, por la escalera del ala del fondo."
+        },
+        "durante": {
+          "texto": "Al evacuar, sigue a tu docente, baja la escalera sin correr y no cruces el canal fuera de la losa."
+        },
+        "despues": {
+          "texto": "Después del simulacro, conversa con tu grupo qué tramos de las rutas iban al sol o por la zona mojada junto al canal."
+        }
+      },
+      "docente": {
+        "antes": {
+          "texto": "Antes de un simulacro, conviene conocer las rutas del plan del centro y ver cuáles pasan por la escalera, el canal o la losa."
+        },
+        "durante": {
+          "texto": "Al evacuar, la escalera recibe a toda la planta alta: conviene bajar en orden y, si llovió, no pasar por la zona baja del canal."
+        },
+        "despues": {
+          "texto": "Después, el grupo puede comparar las rutas A y B de la maqueta con las del plan, y anotar qué cambia en la losa y el pasillo con sol o con lluvia."
+        }
+      },
+      "direccion": {
+        "antes": {
+          "texto": "Antes de cada simulacro, conviene revisar que la escalera, el pasillo techado y la losa del canal estén despejados."
+        },
+        "durante": {
+          "texto": "En el simulacro, conviene medir cuánto tarda en bajar la planta alta por la escalera y si alguien cruza por las terrazas mojadas."
+        },
+        "despues": {
+          "texto": "Después, conviene llevar al plan de evacuación del centro, que se fija con Protección Civil, lo observado en la escalera y en la losa."
+        }
+      }
+    }
+  }
+}

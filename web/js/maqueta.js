@@ -58,6 +58,11 @@ function horaTexto(h) {
 }
 
 const coma = (n) => String(n).replace(".", ",");
+// El día del año de una fecha "AAAA-MM-DD", con febrero de 28 días, como el selector del día.
+export function diaDelAnio(iso) {
+  const [, m, d] = iso.split("-").map(Number);
+  return DIAS_MES.slice(0, m - 1).reduce((t, x) => t + x, 0) + Math.min(d, DIAS_MES[m - 1]);
+}
 const rumbo = (acimut) => RUMBOS[Math.round(acimut / 45) % 8];
 
 // Geometría, en metros: x hacia el este, y hacia el norte.
@@ -427,8 +432,8 @@ export function iniciar(ctx) {
 
   // Las situaciones para conversar (orden #127): calor, lluvia y evacuación, sobre la escuela
   // tipo. Su lógica está en ./escenarios.js, que se carga la primera vez que se elige una.
-  const elige = () => html("p", { class: "nota", texto: "Elige una situación para verla en la escuela tipo: el calor a lo largo de la jornada, un día de lluvia intensa o la evacuación por dos rutas hipotéticas." });
-  const OPCIONES = [["", "Ninguna"], ["calor", "Calor en la jornada"], ["lluvia", "Lluvia intensa"], ["evacuacion", "Evacuación"]];
+  const elige = () => html("p", { class: "nota", texto: "Elige una situación para verla en la escuela tipo: el calor a lo largo de la jornada, los días de más calor, un día de lluvia intensa o la evacuación por dos rutas hipotéticas." });
+  const OPCIONES = [["", "Ninguna"], ["calor", "Calor en la jornada"], ["extremo", "Días de más calor"], ["lluvia", "Lluvia intensa"], ["evacuacion", "Evacuación"]];
   const radiosEscenario = OPCIONES.map(([valor]) => html("input", { type: "radio", name: "escenario", value: valor }));
   const panelEscenario = html("div", { class: "escenario-panel" },
     elige());
@@ -443,6 +448,9 @@ export function iniciar(ctx) {
       const e = r.value || null;
       const parcial = { escenario: e };
       if (e === "calor") parcial.capa = "calor";
+      // Días de más calor (#139): el primero de la lista, con su sol, desde las 7:00.
+      const caluroso = ctx.datos.clima?.dias_calor?.lista?.[0];
+      if (e === "extremo") Object.assign(parcial, { capa: "calor", episodio: 0, hora: 7 }, caluroso ? { dia: diaDelAnio(caluroso.fecha) } : {});
       if (e === "lluvia") Object.assign(parcial, { capa: "agua", episodio: ctx.estado.episodio ?? 0, horaEpisodio: ctx.estado.horaEpisodio ?? 0 });
       ctx.cambiar(parcial);
     });
@@ -588,14 +596,17 @@ export function iniciar(ctx) {
 
   // Cada situación usa su capa: si la persona elige otra, la situación se cierra. Se cierra
   // después de este aviso, para no cambiar el estado en medio de él.
-  const CAPA_DE = { calor: "calor", lluvia: "agua" };
+  const CAPA_DE = { calor: "calor", extremo: "calor", lluvia: "agua" };
   ctx.alCambiar((estado, cambiadas) => {
     if (cambiadas.includes("capa") && CAPA_DE[estado.escenario] && estado.capa !== CAPA_DE[estado.escenario]) {
       queueMicrotask(() => ctx.cambiar({ escenario: null }));
     }
     if (cambiadas.includes("escenario")) ponerEscenario(estado);
     escenarios?.alCambiar(estado, cambiadas);
-    if (cambiadas.includes("dia")) pintarTabla(estado);
+    if (cambiadas.includes("dia")) {
+      if (fecha) asegurarDia(fecha, estado.dia);
+      pintarTabla(estado);
+    }
     if (cambiadas.some((c) => ["dia", "hora", "capa", "vista", "escenario", "episodio", "horaEpisodio"].includes(c))) pintar(estado);
   });
   girar.addEventListener("click", () => {

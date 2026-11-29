@@ -91,6 +91,7 @@
 .maqueta-svg .celda-sol { fill: var(--calor); }
 .maqueta-svg .mojado { fill: var(--sombra-mapa); }
 .maqueta-svg .charco { fill: var(--agua); stroke: var(--agua); stroke-width: 0.2; }
+.maqueta-svg .canal-lleno { fill: var(--agua); }
 .maqueta-svg .gota { stroke: var(--agua); stroke-opacity: 0.75; stroke-width: 0.18; stroke-linecap: round; animation: mq-gota 0.9s linear infinite; }
 @keyframes mq-gota { from { transform: translateY(-6px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(6px); opacity: 0; } }
 .maqueta-svg .tramo-sol { fill: none; stroke: var(--sol); stroke-width: 0.9; stroke-linecap: round; }
@@ -108,6 +109,11 @@
 .escenario-panel select { width: 100%; background: var(--superficie-2); border: 1px solid var(--borde); border-radius: var(--radio-1); padding: 4px var(--e-2); font-size: var(--t-pequeno); }
 .escenario-panel select option { background: var(--superficie-solida); color: var(--texto); }
 .escenario-acciones { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+/* La guía de antes, durante y después (#139), y el canal lleno de la lluvia. */
+.escenario-guia { display: grid; gap: var(--e-1); padding-top: var(--e-2); border-top: 1px solid var(--borde); }
+.escenario-momentos { display: grid; grid-template-columns: auto 1fr; gap: var(--e-1) var(--e-3); margin: 0; }
+.escenario-momentos dt { font-weight: 600; color: var(--texto); }
+.escenario-momentos dd { margin: 0; color: var(--texto-2); }
 .escenario-opcion { display: flex; align-items: center; gap: var(--e-2); cursor: pointer; }
 .escenario-opcion input { width: 18px; height: 18px; accent-color: var(--accion); margin: 0; }
 .escenario-claves { display: grid; gap: var(--e-1); font-size: var(--t-rotulo); color: var(--texto-2); }

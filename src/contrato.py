@@ -98,6 +98,7 @@ ARCHIVOS_COMUNES = (
     ("comun/maqueta-generica.json", "primera"),
     ("comun/reserva.json", "peticion"),
     ("comun/demostracion.json", "peticion"),
+    ("comun/guia-situaciones.json", "peticion"),
 )
 
 PNG = b"\x89PNG\r\n\x1a\n"
@@ -1108,6 +1109,42 @@ def validar_reserva(e, d, ejemplo=False):
             numero(e, x, "fila_bateria", ri, 1, entero=True)
 
 
+SITUACIONES_GUIA = ("calor", "lluvia", "evacuacion")
+MOMENTOS = ("antes", "durante", "despues")
+# Los lugares de la escuela tipo (#133) que puede nombrar una frase de la guía (#139).
+LUGARES = ("canal", "losa", "patio techado", "patio central", "planta alta", "terrazas",
+           "pasillo", "escalera", "bajadas", "canaletas", "arboles", "alas")
+
+
+def validar_guia(e, d, ejemplo=False):
+    """La guía de antes, durante y después de cada situación de la maqueta (orden #139): una
+    frase por momento y por registro, sin palabras vetadas y nombrando un lugar de la maqueta."""
+    cabecera(e, d, "", ejemplo)
+    if not isinstance(d, dict):
+        return
+    for k in ("titulo", "cierre"):
+        t = texto(e, d, k, "")
+        if t and vetadas(t):
+            e(k, f"lleva {', '.join(vetadas(t))}")
+    sits = objeto(e, d, "situaciones", "")
+    if sits is None:
+        return
+    for s in SITUACIONES_GUIA:
+        regs = objeto(e, sits, s, "situaciones")
+        for r in REGISTROS if regs is not None else ():
+            momentos = objeto(e, regs, r, f"situaciones.{s}")
+            for m in MOMENTOS if momentos is not None else ():
+                ri = f"situaciones.{s}.{r}.{m}"
+                x = objeto(e, momentos, m, f"situaciones.{s}.{r}")
+                t = texto(e, x, "texto", ri, maximo=220) if x is not None else None
+                if not t:
+                    continue
+                if vetadas(t):
+                    e(ri + ".texto", f"lleva {', '.join(vetadas(t))}")
+                if not any(_patron(lugar).search(_plano(t)) for lugar in LUGARES):
+                    e(ri + ".texto", "no nombra ningún lugar de la maqueta")
+
+
 ORIGENES = ("equipo", "modelo")
 
 
@@ -1166,6 +1203,7 @@ VALIDADORES_COMUNES = {
     "comun/maqueta-generica.json": validar_maqueta_generica,
     "comun/reserva.json": validar_reserva,
     "comun/demostracion.json": validar_demostracion,
+    "comun/guia-situaciones.json": validar_guia,
 }
 
 

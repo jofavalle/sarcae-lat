@@ -53,7 +53,7 @@ const opcion = (lista) => (v) => (lista.includes(v) ? v : undefined);
 //   parada        el id de una parada de recorrido.json, o null para la primera
 //   episodio      el índice de clima.json → episodios.lista, de 0 a 2, o null sin episodio
 //   horaEpisodio  la hora local del episodio, de 0 a 23, o null
-//   escenario     la situación de la maqueta (#127): calor, lluvia o evacuacion, o null
+//   escenario     la situación de la maqueta (#127): calor, extremo (#139), lluvia o evacuacion, o null
 const ESTADO = {
   escuela: { defecto: null, validar: (v) => (esSlug(v) ? v : undefined) },
   registro: { defecto: "docente", validar: opcion(REGISTROS) },
@@ -71,7 +71,7 @@ const ESTADO = {
   parada: { defecto: null, validar: (v) => (v === null || esSlug(v) ? v : undefined) },
   episodio: { defecto: null, validar: (v) => (v === null ? v : entero(0, 2)(v)) },
   horaEpisodio: { defecto: null, validar: (v) => (v === null ? v : entero(0, 23)(v)) },
-  escenario: { defecto: null, validar: (v) => (v === null || v === "" ? null : opcion(["calor", "lluvia", "evacuacion"])(v)) },
+  escenario: { defecto: null, validar: (v) => (v === null || v === "" ? null : opcion(["calor", "extremo", "lluvia", "evacuacion"])(v)) },
 };
 const SIEMPRE_EN_URL = ["escuela", "registro"];
 
