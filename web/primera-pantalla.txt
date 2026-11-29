@@ -47,3 +47,7 @@ datos/comun/limites.json
 datos/comun/glosario.json
 datos/comun/maqueta-generica.json
 material/material.json
+
+# Las respuestas de reserva del asistente (#73): js/asistente.js las pide al abrir la página,
+# porque las preguntas frecuentes se ven siempre.
+datos/comun/reserva.json
