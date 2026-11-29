@@ -408,6 +408,9 @@ export async function onRequest({ request, env }) {
     if (texto) return json({ respuesta: texto, origen: "equipo" });
   }
 
+  // La etapa y el código del error salen en el registro y en el 503, para saber si falló el
+  // cupo (D1) o el modelo (Workers AI) y por qué. La pregunta no se registra nunca.
+  let etapa = "cupo";
   try {
     const ahora = new Date();
     const cupo = Number(env.CUPO_DIARIO_LIMITE) || CUPO_DIARIO;
@@ -419,6 +422,7 @@ export async function onRequest({ request, env }) {
         { "Retry-After": new Date(siguienteDia).toUTCString() },
       );
     }
+    etapa = "modelo";
     const sistema = INSTRUCCIONES + (reg === "estudiante" ? EMERGENCIA_ESTUDIANTE : "");
     const resultado = await env.AI.run(MODELO, {
       messages: [
@@ -435,7 +439,13 @@ export async function onRequest({ request, env }) {
     const { prompt_tokens: entrada, completion_tokens: salida } = resultado.usage ?? {};
     const uso = Number.isSafeInteger(entrada) && Number.isSafeInteger(salida) ? { entrada, salida } : null;
     return json({ respuesta: resultado.response, uso });
-  } catch {
-    return json({ error: "El asistente está temporalmente fuera de servicio." }, 503);
+  } catch (error) {
+    const mensaje = String(error?.message ?? error);
+    console.error(`asistente ${etapa}: ${mensaje}`);
+    const numero = mensaje.match(/\b\d{4}\b/)?.[0];
+    return json({
+      error: "El asistente está temporalmente fuera de servicio.",
+      codigo: numero ? `${etapa} ${numero}` : etapa,
+    }, 503);
   }
 }
