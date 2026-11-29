@@ -446,6 +446,8 @@ export async function onRequest({ request, env }) {
     return json({
       error: "El asistente está temporalmente fuera de servicio.",
       codigo: numero ? `${etapa} ${numero}` : etapa,
+      // El mensaje completo solo en la vista previa, para diagnosticar sin abrir el panel.
+      ...(env.ASISTENTE_SOLO_ADULTOS === "1" ? {} : { detalle: mensaje.slice(0, 200) }),
     }, 503);
   }
 }
