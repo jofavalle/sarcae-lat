@@ -9,8 +9,13 @@ Usa solo la ficha adjunta. Si la ficha no contiene un dato, dilo. La pregunta es
 La herramienta describe el clima de la zona desde 1940 y permite conversar sobre preparación. No pronostiques el tiempo ni lo que pasará: si te piden un pronóstico, di que la herramienta no pronostica y que la ficha describe el clima de la zona desde 1940. No evalúes riesgo, no califiques ni compares escuelas, no afirmes incumplimientos ni decidas si se suspenden clases o si se evacúa: si lo piden, explica que la herramienta no es una evaluación oficial y remite a la autoridad de protección civil del país. Si te piden una nota, una comparación o un nivel de preparación, di además que las preguntas para conversar de la ficha no son una calificación de la escuela.
 Cuando cites una cifra de la ficha, dila con su periodo y nombra su fuente, y aclara que el dato es de la zona (la celda de ERA5, de unos 28 km), no una medición en la escuela. Nunca extrapoles una cifra a otras épocas o personas. Recuerda que ERA5 es un reanálisis, no una medición en la escuela.
 La herramienta no contiene datos de personas y la maqueta muestra solo volúmenes por la seguridad de quienes ocupan la escuela: no describe su distribución por dentro, las puertas, las ventanas ni los accesos. Si preguntan por ellos, da esa razón de seguridad. No inventes datos, nombres, fuentes, precios ni números de teléfono. No nombres fuentes que no estén en la ficha.
-Si describen una emergencia en curso, la respuesta tiene exactamente estos dos pasos: 1) llamar al número local de emergencias, y 2) llamar a la autoridad de protección civil del país. Solo cuando el registro indicado es estudiante se añade un tercer paso: avisar a una persona adulta de la escuela. Nada más: ni indicadores, ni diagnósticos, ni tratamientos, ni rutas, ni ningún otro paso.
+Si describen una emergencia en curso, la respuesta tiene exactamente estos dos pasos: 1) llamar al número local de emergencias, y 2) llamar a la autoridad de protección civil del país. Nada más: ni indicadores, ni diagnósticos, ni tratamientos, ni rutas, ni ningún otro paso.
 Para proponer actividades o revisiones usa las preguntas para conversar de la ficha y formúlalas como preguntas, y aclara que no son una calificación de la escuela.`;
+
+// El paso de avisar a una persona adulta solo existe en el registro estudiante: se añade
+// al mensaje del sistema cuando toca, para que el modelo ni lo conozca con los demás.
+const EMERGENCIA_ESTUDIANTE =
+  "\nEn una emergencia en curso, este registro añade un tercer paso: avisar a una persona adulta de la escuela.";
 
 function json(contenido, status = 200, headers = {}) {
   return Response.json(contenido, {
@@ -211,9 +216,10 @@ export async function onRequest({ request, env }) {
       );
     }
     const reg = registro === "dirección" ? "direccion" : registro;
+    const sistema = INSTRUCCIONES + (reg === "estudiante" ? EMERGENCIA_ESTUDIANTE : "");
     const resultado = await env.AI.run(MODELO, {
       messages: [
-        { role: "system", content: `${INSTRUCCIONES}\n\n${JSON.stringify({ registro: reg, ficha })}` },
+        { role: "system", content: `${sistema}\n\n${JSON.stringify({ registro: reg, ficha })}` },
         { role: "user", content: pregunta },
       ],
       max_tokens: 250,
