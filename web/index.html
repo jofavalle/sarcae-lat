@@ -345,7 +345,9 @@
   </footer>
 
   <!-- La guía de la primera visita (js/guia.js): se abre sola una vez y con «Cómo se usa». -->
+  <!-- Cada paso con data-objetivo señala lo que explica: el primero de sus selectores que se vea. -->
   <dialog class="guia" id="guia" aria-labelledby="guia-titulo">
+    <span class="guia-senal" aria-hidden="true"></span>
     <form method="dialog" class="guia-caja">
       <div class="guia-cabeza">
         <p class="rotulo-acento" id="guia-titulo">Cómo se usa SARCAE-LAT</p>
@@ -356,17 +358,17 @@
         <p>SARCAE-LAT ayuda a estudiantes, docentes y dirección a conversar sobre qué revisar o preparar en la escuela ante el calor y el agua, con datos del clima de la zona, del relieve y de los edificios.</p>
         <p class="nota">No es un pronóstico ni una evaluación oficial de riesgo: trae preguntas para conversar.</p>
       </section>
-      <section class="guia-paso" data-paso hidden>
+      <section class="guia-paso" data-paso data-objetivo="#portada-globo" hidden>
         <h2>Elige una escuela</h2>
         <p>En la portada, pulsa una de las tres escuelas del globo, o «Ver el mapa 3D». Se abre su pestaña Explorar, con el mapa en 3D.</p>
         <p class="nota">La primera vez, el mapa descarga unos 470 KB.</p>
       </section>
-      <section class="guia-paso" data-paso hidden>
+      <section class="guia-paso" data-paso data-objetivo='.cabecera a[href="#explorar"]' hidden>
         <h2>Explora la maqueta y el mapa</h2>
         <p>Cambia entre la maqueta genérica, el mapa 2D y el 3D. Mueve la hora y el día para ver el sol y la sombra, y elige la capa: sombra, calor de superficie o agua de lluvia.</p>
         <p class="nota">«Pantalla completa» agranda la escena sin perder los mandos. Con Esc se vuelve.</p>
       </section>
-      <section class="guia-paso" data-paso hidden>
+      <section class="guia-paso" data-paso data-objetivo='.cabecera a[href="#recorrido"]' hidden>
         <h2>Conversa con el recorrido</h2>
         <p>Las paradas del recorrido llevan una pregunta cada una para la clase o la reunión. Elige para quién es el texto: estudiante, docente o dirección.</p>
         <p class="nota">El clima, el recorrido en texto, el asistente, el material para imprimir, el glosario y los límites están en las pestañas de arriba.</p>

@@ -136,3 +136,22 @@
 .guia-paso .nota { color: var(--texto-2); }
 .guia-acciones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-2); }
 .guia-pasar { display: flex; gap: var(--e-2); }
+
+/* La guía junto a lo que señala (orden #134): guia.js le pone left, top, data-lado y --flecha.
+   El velo pasa a .guia-senal, que recorta lo señalado y lo rodea con el acento. */
+.guia-senal { display: none; }
+.guia.situada { inset: auto; margin: 0; overflow: visible; }
+.guia.situada::backdrop { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.guia.situada .guia-senal {
+  display: block; position: fixed; z-index: -1; pointer-events: none;
+  border-radius: var(--radio-2);
+  box-shadow: 0 0 0 2px var(--accion), 0 0 0 100vmax color-mix(in srgb, var(--fondo) 70%, transparent);
+}
+.guia[data-lado]::before {
+  content: ""; position: absolute; width: 14px; height: 14px;
+  background: var(--superficie-solida); border: 1px solid var(--borde-fuerte);
+}
+.guia[data-lado="abajo"]::before { top: -8px; left: calc(var(--flecha) - 7px); transform: rotate(45deg); border-right: 0; border-bottom: 0; }
+.guia[data-lado="arriba"]::before { bottom: -8px; left: calc(var(--flecha) - 7px); transform: rotate(45deg); border-left: 0; border-top: 0; }
+.guia[data-lado="izquierda"]::before { right: -8px; top: calc(var(--flecha) - 7px); transform: rotate(45deg); border-left: 0; border-bottom: 0; }
+.guia[data-lado="derecha"]::before { left: -8px; top: calc(var(--flecha) - 7px); transform: rotate(45deg); border-right: 0; border-top: 0; }
