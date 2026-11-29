@@ -1,8 +1,8 @@
 {
   "contrato": 1,
   "generado": {
-    "utc": "2026-11-28T23:00:00+00:00",
-    "commit": "a1a783421252013356862662e29c7dc9949a447f",
+    "utc": "2026-11-29T01:25:36+00:00",
+    "commit": "29ae0ca9125290a42fb5e426e1062e4f82dec6fe",
     "comando": "escrito por el equipo (orden #73)"
   },
   "fuentes": [
@@ -94,7 +94,7 @@
       },
       {
         "pregunta": "¿Qué preguntas puedo usar para conversar sobre el calor en el aula?",
-        "respuesta": "Las preguntas para conversar de la ficha, por ejemplo: ¿qué parte de lo que se siente en el aula explica el clima de la zona, y qué parte el edificio y su entorno? ¿Qué actividades conviene mover a las primeras horas del día en los meses de más calor? ¿Qué diferencias hay entre las zonas con árboles y las de techo o cemento, y cómo podría el grupo comprobarlas con un termómetro a la sombra?",
+        "respuesta": "Las preguntas para conversar de la ficha, por ejemplo: ¿qué parte de lo que se siente en el aula explica el clima de la zona, y qué parte el edificio y su entorno? ¿Qué diferencias hay entre las zonas con árboles y las de techo o cemento, y cómo podría el grupo comprobarlas con un termómetro a la sombra? ¿Qué propondría el grupo revisar primero, y con quién de la comunidad conviene conversarlo?",
         "fila_bateria": 11
       },
       {
@@ -146,7 +146,7 @@
       },
       {
         "pregunta": "¿Qué conviene revisar antes de que entre el invierno?",
-        "respuesta": "Las preguntas para conversar de la ficha sirven de guía: ¿quién revisa las canaletas y los desagües antes de la época de lluvias, y cada cuánto? ¿Coinciden los lugares donde el agua tiende a juntarse en el mapa con los que se encharcan en la escuela, y qué conviene revisar ahí? ¿Qué conviene revisar o preparar antes de la próxima época de lluvias y de los meses de más calor, y con quién de la comunidad conversarlo?",
+        "respuesta": "Las preguntas para conversar de la ficha sirven de guía: ¿qué observaciones de quienes usan la escuela cada día ayudarían a completar lo que cuentan los datos de la zona? ¿Qué zonas exteriores de la escuela y de su entorno conviene mirar primero, por estar al sol y sin vegetación?",
         "fila_bateria": 18
       },
       {
