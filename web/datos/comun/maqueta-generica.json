@@ -1,97 +1,146 @@
 {
   "contrato": 1,
   "generado": {
-    "utc": "2026-11-28T19:00:23+00:00",
-    "commit": "e7f5b374e1fcc192b22268f7167f944cefe20f04",
+    "utc": "2026-11-29T07:20:38+00:00",
+    "commit": "4fd05056f541c089936d026a9115d6314af1c54a",
     "comando": "python -m src.maqueta_generica"
   },
   "fuentes": [
     {
-      "nombre": "Esquema de una escuela tipo, dibujo del equipo Itzpapálotl",
-      "version": "sha256:6b73aefb598c192bfc4864add216360682d3a5ec74c2985dfc0a9d1c42c5830d",
+      "nombre": "Escuela tipo con la forma de conjunto de una escuela de San Pablo Tacachico, dibujo del equipo Itzpapálotl",
+      "version": "sha256:212d5ae2b4e429c66a875f27a6a620612b2a391992921cae05adeab8ae9be5b1",
       "licencia": "CC-BY-4.0",
-      "url": "https://github.com/jofavalle/sarcae-lat/blob/main/web/direcciones/escuela-esquema.json"
+      "url": "https://github.com/jofavalle/sarcae-lat/blob/main/docs/maqueta/escuela-tipo.json"
+    },
+    {
+      "nombre": "Google Open Buildings v3, Google Research: contornos 8 y 23 del recorte de la escuela ancla, generalizados a rectángulos en ejes y redondeados al metro",
+      "version": "v3",
+      "licencia": "CC-BY-4.0",
+      "url": "https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "nombre": "Google Open Buildings 2.5D Temporal, Google Research: alturas de 2023, redondeadas a 0,5 m",
+      "version": "Temporal v1",
+      "licencia": "CC-BY-4.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/"
     },
     {
       "nombre": "Zona baja y rutas hipotéticas, dibujo del equipo Itzpapálotl",
-      "version": "sha256:11dcfd4dd82efa6809c23f2f18fa1d1f2d327b5e1467479617cc84a222af42e3",
+      "version": "sha256:72139832b7ded382967aacffc0387b42049f5fd00b8145b8935fa114ea5300e4",
       "licencia": "CC-BY-4.0",
       "url": "https://github.com/jofavalle/sarcae-lat/blob/main/src/maqueta_generica.py"
     }
   ],
-  "aviso": "Maqueta genérica: no es la escuela. Son los volúmenes de una escuela tipo, dibujados por el equipo con medidas habituales de aulas, sin distribución interior, puertas ni accesos. El sol y las sombras son los de la escuela elegida; los edificios, no. Las rutas son hipotéticas, sobre una escuela genérica.",
-  "unidades": "metros; x hacia el este, y hacia el norte, origen en el centro del terreno",
+  "aviso": "Maqueta genérica: no es la escuela. Toma la forma de conjunto de una escuela de San Pablo Tacachico, generalizada y sin copiarla, por la seguridad de quienes la ocupan: son los volúmenes de una escuela tipo de casco urbano, sin distribución interior, puertas ni accesos. El sol y las sombras son los de la escuela elegida. Las rutas son hipotéticas, sobre una escuela genérica.",
+  "unidades": "metros; x hacia el este, y hacia el norte, origen en el centro de la C",
   "terreno": {
-    "x0": -42,
-    "y0": -27,
-    "x1": 42,
-    "y1": 27,
+    "x0": -27,
+    "y0": -32,
+    "x1": 27,
+    "y1": 23,
     "espesor": 2
   },
   "superficies": [
     {
       "id": "patio",
-      "nombre": "Patio de concreto",
-      "x0": -30,
-      "y0": -9,
-      "x1": 10,
+      "nombre": "Patio interior, en terrazas",
+      "x0": -14,
+      "y0": -11,
+      "x1": 14,
       "y1": 9,
-      "rol": "patio"
+      "rol": "grama"
     },
     {
-      "id": "cancha",
-      "nombre": "Cancha",
-      "x0": 14,
-      "y0": -10,
-      "x1": 34,
-      "y1": 8,
-      "rol": "cancha"
+      "id": "terraza-baja",
+      "nombre": "Terraza de tierra",
+      "x0": -14,
+      "y0": -11,
+      "x1": 14,
+      "y1": -3,
+      "rol": "tierra"
+    },
+    {
+      "id": "franja-canal",
+      "nombre": "Franja del canal",
+      "x0": -14,
+      "y0": -3,
+      "x1": 14,
+      "y1": 2,
+      "rol": "tierra"
+    },
+    {
+      "id": "piso-techado",
+      "nombre": "Piso de concreto del patio techado",
+      "x0": -14,
+      "y0": 9,
+      "x1": 14,
+      "y1": 21,
+      "rol": "concreto"
+    },
+    {
+      "id": "franja-fondo",
+      "nombre": "Franja verde de atrás",
+      "x0": -27,
+      "y0": -32,
+      "x1": 27,
+      "y1": -21,
+      "rol": "grama"
     }
   ],
   "volumenes": [
     {
       "id": "pabellon-a",
-      "nombre": "Pabellón de aulas A",
-      "x0": -30,
-      "y0": 12,
-      "x1": 10,
-      "y1": 20,
-      "altura": 3.6,
-      "alero": 1.2,
-      "techo": "lámina"
+      "nombre": "Ala del fondo, de dos plantas",
+      "x0": -24,
+      "y0": -21,
+      "x1": 24,
+      "y1": -11,
+      "altura": 7.5,
+      "alero": 1,
+      "techo": "lámina",
+      "forma": "dos-aguas",
+      "caida": 1,
+      "plantas": 2,
+      "pasillo": {
+        "lado": "norte",
+        "ancho": 2.5
+      }
     },
     {
       "id": "pabellon-b",
-      "nombre": "Pabellón de aulas B",
-      "x0": -30,
-      "y0": -20,
-      "x1": 10,
-      "y1": -12,
-      "altura": 3.6,
-      "alero": 1.2,
-      "techo": "lámina"
+      "nombre": "Ala este, de dos plantas",
+      "x0": 14,
+      "y0": -11,
+      "x1": 24,
+      "y1": 21,
+      "altura": 7.5,
+      "alero": 1,
+      "techo": "lámina",
+      "forma": "dos-aguas",
+      "caida": 1,
+      "plantas": 2,
+      "pasillo": {
+        "lado": "oeste",
+        "ancho": 2.5
+      }
     },
     {
-      "id": "direccion",
-      "nombre": "Dirección",
-      "x0": 16,
-      "y0": 12,
-      "x1": 30,
-      "y1": 20,
-      "altura": 3.2,
-      "alero": 0.8,
-      "techo": "losa"
-    },
-    {
-      "id": "sanitarios",
-      "nombre": "Sanitarios",
-      "x0": 18,
-      "y0": -21,
-      "x1": 28,
-      "y1": -14,
-      "altura": 3.0,
-      "alero": 0.6,
-      "techo": "lámina"
+      "id": "pabellon-c",
+      "nombre": "Ala oeste, de dos plantas",
+      "x0": -24,
+      "y0": -11,
+      "x1": -14,
+      "y1": 21,
+      "altura": 7.5,
+      "alero": 1,
+      "techo": "lámina",
+      "forma": "dos-aguas",
+      "caida": 1,
+      "plantas": 2,
+      "pasillo": {
+        "lado": "este",
+        "ancho": 2.5
+      }
     }
   ],
   "cubiertas": [
@@ -99,179 +148,334 @@
       "id": "techo-patio",
       "nombre": "Techo del patio",
       "x0": -14,
-      "y0": -5,
-      "x1": 2,
-      "y1": 5,
-      "altura": 4.5,
-      "techo": "lámina"
+      "y0": 9,
+      "x1": 14,
+      "y1": 21,
+      "altura": 7.5,
+      "techo": "lámina",
+      "forma": "dos-aguas",
+      "caida": 1.5
+    }
+  ],
+  "escaleras": [
+    {
+      "id": "escalera",
+      "nombre": "Escalera",
+      "x0": -1.5,
+      "y0": -11,
+      "x1": 1.5,
+      "y1": -5,
+      "altura": 3.5,
+      "sube_hacia": "sur"
     }
   ],
   "arboles": [
     {
-      "x": -37,
-      "y": 15,
-      "radio": 3,
+      "x": -9,
+      "y": 5,
+      "radio": 2.5,
       "altura": 6
     },
     {
-      "x": -37,
-      "y": -1,
-      "radio": 3.2,
+      "x": 9,
+      "y": 5.5,
+      "radio": 3,
+      "altura": 7
+    },
+    {
+      "x": -9,
+      "y": -7,
+      "radio": 2.5,
+      "altura": 6
+    },
+    {
+      "x": 8.5,
+      "y": -7.5,
+      "radio": 2.8,
       "altura": 6.5
     },
     {
-      "x": 38,
-      "y": 12,
-      "radio": 2.8,
-      "altura": 5.5
-    },
-    {
-      "x": 38,
-      "y": -20,
+      "x": -16,
+      "y": -28.5,
       "radio": 3,
-      "altura": 6
+      "altura": 7
     },
     {
-      "x": 12,
-      "y": 24,
+      "x": 0,
+      "y": -29,
       "radio": 2.5,
-      "altura": 5
+      "altura": 6
     },
     {
-      "x": 6,
-      "y": 3,
+      "x": 16,
+      "y": -28.5,
       "radio": 3,
-      "altura": 6
+      "altura": 7
     }
   ],
   "agua": {
     "lineas": [
       [
         [
-          -20,
-          10.8
+          -6,
+          8.6
         ],
         [
-          -22,
-          2
+          -5.5,
+          4.5
         ],
         [
-          -26,
-          -6
-        ],
-        [
-          -30,
-          -10.6
+          -5,
+          0.2
         ]
       ],
       [
         [
-          0,
-          10.8
+          6,
+          8.6
         ],
         [
-          -3,
-          2
+          5.5,
+          4.5
         ],
         [
-          -8,
-          -6
-        ],
-        [
-          -12,
-          -10.6
+          5,
+          0.2
         ]
       ],
       [
         [
-          24,
-          8
+          -12.6,
+          7
         ],
         [
-          18,
-          -2
+          -11.5,
+          3
         ],
         [
-          12,
-          -10.6
+          -10.5,
+          0.2
+        ]
+      ],
+      [
+        [
+          12.6,
+          7
+        ],
+        [
+          11.5,
+          3
+        ],
+        [
+          10.5,
+          0.2
+        ]
+      ],
+      [
+        [
+          -6,
+          -9.6
+        ],
+        [
+          -5.5,
+          -5
+        ],
+        [
+          -5,
+          -1.2
+        ]
+      ],
+      [
+        [
+          6,
+          -9.6
+        ],
+        [
+          5.5,
+          -5
+        ],
+        [
+          5,
+          -1.2
+        ]
+      ],
+      [
+        [
+          -10,
+          -22.4
+        ],
+        [
+          -10,
+          -24.8
         ]
       ],
       [
         [
           10,
-          -11
+          -22.4
         ],
         [
-          -36,
-          -11
+          10,
+          -24.8
+        ]
+      ],
+      [
+        [
+          23,
+          -25.5
         ],
         [
-          -38,
-          -23.5
+          -24.8,
+          -25.5
         ]
       ]
     ],
     "canaleta": [
       [
-        10,
-        -11
+        14,
+        -0.5
       ],
       [
-        -36,
-        -11
+        -25.5,
+        -0.5
+      ],
+      [
+        -25.5,
+        -29
+      ],
+      [
+        -27,
+        -29
       ]
     ],
+    "canales": [
+      {
+        "id": "canal-patio",
+        "nombre": "Canal del patio interior",
+        "puntos": [
+          [
+            14,
+            -0.5
+          ],
+          [
+            -14,
+            -0.5
+          ]
+        ],
+        "ancho": 1
+      },
+      {
+        "id": "canal-bajo-ala",
+        "nombre": "Canal cubierto bajo el ala oeste",
+        "puntos": [
+          [
+            -14,
+            -0.5
+          ],
+          [
+            -24,
+            -0.5
+          ]
+        ],
+        "ancho": 1,
+        "cubierto": true
+      },
+      {
+        "id": "canal-oeste",
+        "nombre": "Canal del lado oeste",
+        "puntos": [
+          [
+            -24,
+            -0.5
+          ],
+          [
+            -25.5,
+            -0.5
+          ],
+          [
+            -25.5,
+            -29
+          ],
+          [
+            -27,
+            -29
+          ]
+        ],
+        "ancho": 1
+      },
+      {
+        "id": "canal-fondo",
+        "nombre": "Canal de atrás",
+        "puntos": [
+          [
+            24,
+            -25.5
+          ],
+          [
+            -25.5,
+            -25.5
+          ]
+        ],
+        "ancho": 1
+      }
+    ],
+    "puentes": [
+      {
+        "id": "losa-puente",
+        "nombre": "Losa sobre el canal",
+        "x0": -2,
+        "y0": -1.5,
+        "x1": 2,
+        "y1": 0.5
+      }
+    ],
     "punto_bajo": [
-      -38,
-      -24
+      -26.5,
+      -29
     ],
     "zona_baja": {
-      "x0": -42,
-      "y0": -27,
-      "x1": -32,
-      "y1": -18
+      "x0": -8,
+      "y0": -3,
+      "x1": 8,
+      "y1": 2
     }
   },
   "rutas": [
     {
       "id": "a",
       "nombre": "Ruta A",
-      "hasta": "la cancha",
+      "hasta": "el patio techado, por el pasillo del ala oeste",
       "puntos": [
         [
-          -10,
-          10
+          0,
+          -5
         ],
         [
-          12,
-          10
+          -15,
+          -5
         ],
         [
-          12,
-          0
+          -15,
+          13
         ],
         [
-          24,
-          0
+          0,
+          13
         ]
       ]
     },
     {
       "id": "b",
       "nombre": "Ruta B",
-      "hasta": "el terreno abierto del suroeste",
+      "hasta": "el patio techado, por la losa del canal",
       "puntos": [
         [
-          -10,
-          10
+          0,
+          -5
         ],
         [
-          -34,
-          10
-        ],
-        [
-          -34,
-          -24
+          0,
+          13
         ]
       ]
     }

@@ -41,7 +41,13 @@
 .maqueta-svg .tronco { stroke: var(--tronco); stroke-width: 0.7; stroke-linecap: round; }
 .maqueta-svg .copa { fill: var(--copa); stroke: color-mix(in oklab, var(--copa) 70%, var(--fondo)); stroke-width: 0.15; }
 .maqueta-svg .copa-luz { fill: var(--copa-luz); }
-/* Los materiales (orden #127): mezclas de los tokens, sin colores nuevos. */
+/* Los materiales (orden #127): mezclas de los tokens, sin colores nuevos. Las superficies de la
+   escuela tipo de la #133 se pintan con var(--<rol>): grama, tierra y concreto. */
+.maqueta-svg {
+  --grama: color-mix(in oklab, var(--copa) 52%, var(--suelo));
+  --tierra: color-mix(in oklab, var(--tronco) 62%, var(--suelo));
+  --concreto: color-mix(in oklab, var(--patio) 62%, var(--techo));
+}
 .maqueta-svg .pasto { fill: color-mix(in oklab, var(--copa) 38%, var(--suelo)); }
 .maqueta-svg .pasto-trazo { fill: none; stroke: color-mix(in oklab, var(--copa-luz) 45%, var(--suelo)); stroke-width: 0.12; stroke-linecap: round; }
 .maqueta-svg .acera { fill: color-mix(in oklab, var(--patio) 70%, var(--muro-oscuro)); }

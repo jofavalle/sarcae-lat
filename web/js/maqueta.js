@@ -1,9 +1,10 @@
-// La maqueta genérica (orden #65): una escuela tipo en SVG isométrico, con el sol y las
+// La maqueta genérica (órdenes #65 y #133): una escuela tipo en SVG isométrico, con el sol y las
 // sombras del día y la hora elegidos en la latitud de la escuela seleccionada, y la tabla de
 // la sombra del patio, y dos rutas de evacuación hipotéticas que se comparan sin recomendar
 // ninguna. Es la escena del prototipo de web/direcciones/maqueta.js (PR #35),
 // portada a este módulo. Nunca representa una escuela concreta (docs/PLAN.md, sección 7): los
-// volúmenes son los de comun/maqueta-generica.json, y de la escuela elegida solo se toma el sol.
+// volúmenes son los de comun/maqueta-generica.json, con la forma de conjunto de una escuela de
+// San Pablo Tacachico generalizada (#133), y de la escuela elegida solo se toma el sol.
 //
 // Punto de montaje: #maqueta, dentro de .lienzo, y #maqueta-notas, en la columna lateral de
 // Explorar, para la leyenda y las tablas (orden #127). Activa los mandos del día y de la capa,
@@ -606,7 +607,7 @@ export function iniciar(ctx) {
   const cuerpoRutas = html("tbody");
   const bloqueRutas = html("section", { class: "maqueta-bloque", "aria-labelledby": "rutas-titulo" },
     html("h2", { class: "maqueta-titulo", id: "rutas-titulo", texto: "Dos rutas de evacuación hipotéticas" }),
-    html("p", { class: "nota", texto: "Salen del mismo punto, junto al pabellón de aulas A, y se comparan: ninguna es la recomendada." }),
+    html("p", { class: "nota", texto: "Salen del mismo punto, el pie de la escalera del ala del fondo, llegan al patio techado y se comparan: ninguna es la recomendada." }),
     html("table", { class: "tabla tabla-rutas" },
       html("caption", { class: "visualmente-oculto", texto: "Las dos rutas hipotéticas de la maqueta genérica: largo, metros al sol a la hora elegida y metros por la zona baja" }),
       html("thead", {}, html("tr", {},
@@ -736,18 +737,18 @@ export function iniciar(ctx) {
     }
 
     leyenda.textContent = {
-      sombra: `Sombras con el sol de ${punto.nombre}, sobre una escuela tipo: los edificios no son los suyos. El alero de los pabellones de aulas mide ${coma(alero)} m.`,
-      calor: "Tiñe el suelo del patio y de la cancha que recibe sol directo a esta hora. No es una temperatura: la de superficie, de Landsat, se ve en el mapa del entorno.",
-      agua: "Por dónde tendería a correr el agua de lluvia según la pendiente dibujada de la escuela tipo, hacia el punto bajo, en la zona baja de la esquina suroeste. No es el relieve de la escuela.",
+      sombra: `Sombras con el sol de ${punto.nombre}, sobre una escuela tipo: los edificios no son los suyos. El alero de las alas mide ${coma(alero)} m.`,
+      calor: "Tiñe el suelo del patio interior, de sus terrazas y del patio techado que recibe sol directo a esta hora. No es una temperatura: la de superficie, de Landsat, se ve en el mapa del entorno.",
+      agua: "Por dónde tendería a correr el agua de lluvia en la escuela tipo, según lo que el equipo ha visto al llover: de los techos a las terrazas y al canal, que se sale en la zona baja junto a la losa y sale por la esquina suroeste. No es el relieve medido de la escuela.",
     }[estado.capa];
 
     const partes = [
-      `Escuela tipo, no es ${punto.nombre}: dos pabellones de aulas, la dirección, los sanitarios, un techo sobre el patio, una cancha y árboles.`,
+      `Escuela tipo, no es ${punto.nombre}: una C de dos plantas abierta al norte, con un patio techado junto a la abertura, un patio interior en terrazas con árboles, un canal con una losa encima y una escalera en el centro del ala del fondo.`,
       `${dia}, ${hora}.`,
       sol.altura > 0 ? `El sol está a ${Math.round(sol.altura)}° de altura, hacia ${rumbo(sol.acimut)}.` : "El sol está bajo el horizonte.",
     ];
     if (conSol) partes.push(`El ${patio} % del patio queda a la sombra.`);
-    if (estado.capa === "agua") partes.push("Capa de agua: el agua baja de los techos hacia la canaleta del pabellón de aulas B y corre hacia el punto bajo, en la esquina suroeste.");
+    if (estado.capa === "agua") partes.push("Capa de agua: el agua baja de los techos y de las terrazas al canal del patio interior, que pasa bajo el ala oeste y corre hacia el punto bajo, en la esquina suroeste.");
     if (ganchos?.texto) partes.push(ganchos.texto);
 
     // Las rutas: lo que se ve en la tabla, y lo mismo en la descripción de la escena.

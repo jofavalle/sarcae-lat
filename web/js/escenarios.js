@@ -2,8 +2,8 @@
 // las preguntas preparadas para el asistente (datos/comun/demostracion.json, #73) y se ensaya
 // sobre la escuela tipo, que no es ninguna escuela real:
 //
-// - calor: el patio, la cancha y los techos según las horas de sol directo que llevan desde
-//   las 7:00, con la cifra de la ficha del mes elegido (pregunta calor-salud);
+// - calor: el patio interior, el patio techado y los techos según las horas de sol directo
+//   que llevan desde las 7:00, con la cifra de la ficha del mes elegido (pregunta calor-salud);
 // - lluvia: un episodio real de ERA5, hora a hora, con la lluvia cayendo y el agua bajando a
 //   la zona baja, sin simular caudal ni profundidad (pregunta lluvias-inundacion, texto de la
 //   #68);
@@ -42,12 +42,12 @@ const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const TEXTOS = {
   calor: {
     titulo: "Calor en la jornada",
-    entrada: "El patio, la cancha y los techos se tiñen según las horas de sol directo que llevan desde las 7:00, en el día elegido y con el sol del lugar de la escuela. No es una temperatura.",
+    entrada: "El patio interior, el patio techado y los techos se tiñen según las horas de sol directo que llevan desde las 7:00, en el día elegido y con el sol del lugar de la escuela. No es una temperatura.",
     pregunta: "¿Qué actividades conviene mover a las primeras horas del día en los meses de más calor?",
   },
   lluvia: {
     titulo: "Lluvia intensa",
-    entrada: "Así llovió %fecha% en la zona, según ERA5, hora a hora. En la escuela tipo, el agua baja de los techos a la canaleta y corre hacia la zona baja: la maqueta no simula caudal ni profundidad.",
+    entrada: "Así llovió %fecha% en la zona, según ERA5, hora a hora. En la escuela tipo, el agua baja de los techos y de las terrazas al canal, que se sale en la zona baja junto a la losa: la maqueta no simula caudal ni profundidad.",
     pregunta: "¿Coinciden los lugares donde el agua tiende a juntarse con los que se encharcan en la escuela, y qué conviene revisar ahí?",
   },
   evacuacion: {

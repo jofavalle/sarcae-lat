@@ -29,8 +29,10 @@ def test_las_rutas_se_suman_a_mano_y_el_validador_las_comprueba():
     datos = maqueta_generica.documento(maqueta_generica.RAIZ, {})
     largos = {r["id"]: sum(abs(b[0] - a[0]) + abs(b[1] - a[1])  # segmentos en ejes
                            for a, b in zip(r["puntos"], r["puntos"][1:])) for r in datos["rutas"]}
-    assert largos == {"a": 44, "b": 58}
-    assert datos["agua"]["zona_baja"] == {"x0": -42, "y0": -27, "x1": -32, "y1": -18}
+    assert largos == {"a": 48, "b": 18}
+    assert datos["agua"]["zona_baja"] == {"x0": -8, "y0": -3, "x1": 8, "y1": 2}
+    # La B cruza la zona baja por la losa, de y = -3 a y = 2; la A la rodea.
+    assert datos["rutas"][0]["puntos"][0] == datos["rutas"][1]["puntos"][0] == [0, -5]
 
     datos["rutas"][1]["hasta"] = "la puerta del fondo"
     datos["rutas"][0]["puntos"] = [[0, 0]]

@@ -1,16 +1,17 @@
-"""Escribe web/datos/comun/maqueta-generica.json desde el esquema del prototipo (orden #65).
+"""Escribe web/datos/comun/maqueta-generica.json desde la escuela tipo (órdenes #65 y #133).
 
-Toma de web/direcciones/escuela-esquema.json los volúmenes, superficies, cubiertas, árboles y
-agua, en metros, y deja fuera su latitud, su longitud y su huso: la maqueta genérica no lleva
-puntos geográficos, y el sol sale de la escuela elegida. Tampoco lleva el calor de Landsat del
-prototipo, que era una cifra de ejemplo.
+Toma de docs/maqueta/escuela-tipo.json los volúmenes, superficies, cubiertas, escaleras, árboles
+y agua, en metros. La escuela tipo tiene la forma de conjunto de una escuela de San Pablo
+Tacachico, generalizada (orden #133): una C de dos plantas abierta al norte, con un patio
+techado junto a la abertura, un patio interior en terrazas cruzado por un canal con una losa
+encima, y una escalera en el centro del ala del fondo. No lleva puntos geográficos: el sol sale
+de la escuela elegida.
 
-Añade lo que el esquema no tiene: la zona baja, el rectángulo de la esquina suroeste donde el
-agua del esquema tiende a juntarse, alrededor de su punto bajo, y dos rutas de evacuación
-hipotéticas, la A y la B, que salen del mismo punto junto al pabellón de aulas A. Ninguna es la
-recomendada: la interfaz las compara con su largo, sus metros al sol y sus metros por la zona
-baja, y con una pregunta para conversar. Sin puertas ni accesos: el punto de salida está fuera
-del pabellón, junto a su alero.
+Añade lo que la escuela tipo no tiene: la zona baja, el rectángulo del patio interior donde el
+canal se sale cuando llueve fuerte, alrededor de la losa, y dos rutas de evacuación
+hipotéticas, la A y la B, que salen del mismo punto, el pie de la escalera, y llegan al patio
+techado. Ninguna es la recomendada: la interfaz las compara con su largo, sus metros al sol y
+sus metros por la zona baja, y con una pregunta para conversar. Sin puertas ni accesos.
 
 Uso: python -m src.maqueta_generica
 """
@@ -22,30 +23,46 @@ import json
 
 from src.recortes import RAIZ, generado, guardar_json
 
-ESQUEMA = "web/direcciones/escuela-esquema.json"
+ESQUEMA = "docs/maqueta/escuela-tipo.json"
 DESTINO = "web/datos/comun/maqueta-generica.json"
 REPO = "https://github.com/jofavalle/sarcae-lat/blob/main/"
-CLAVES = ("terreno", "superficies", "volumenes", "cubiertas", "arboles", "agua")
+CLAVES = ("terreno", "superficies", "volumenes", "cubiertas", "escaleras", "arboles", "agua")
 
-# x0, y0, x1, y1 en metros, como las superficies.
-ZONA_BAJA = {"x0": -42, "y0": -27, "x1": -32, "y1": -18}
+# x0, y0, x1, y1 en metros, como las superficies: la franja del patio interior que cruza el
+# canal, de 16 m de ancho, con la losa en el centro.
+ZONA_BAJA = {"x0": -8, "y0": -3, "x1": 8, "y1": 2}
 
-# Los segmentos van en ejes, para que el largo se pueda sumar a mano: la A mide 22 + 10 + 12 =
-# 44 m, y la B, 24 + 34 = 58 m, 6 de ellos por la zona baja. Salen del frente del pabellón A,
-# que se ve en la maqueta: el frente del B queda detrás de él, visto desde el suroeste.
+# Los segmentos van en ejes, para que el largo se pueda sumar a mano: la A mide 15 + 18 + 15 =
+# 48 m y rodea por el pasillo del ala oeste, donde el canal va cubierto; la B mide 18 m y cruza
+# el patio interior por la losa, 5 de ellos por la zona baja.
 RUTAS = [
-    {"id": "a", "nombre": "Ruta A", "hasta": "la cancha",
-     "puntos": [[-10, 10], [12, 10], [12, 0], [24, 0]]},
-    {"id": "b", "nombre": "Ruta B", "hasta": "el terreno abierto del suroeste",
-     "puntos": [[-10, 10], [-34, 10], [-34, -24]]},
+    {"id": "a", "nombre": "Ruta A", "hasta": "el patio techado, por el pasillo del ala oeste",
+     "puntos": [[0, -5], [-15, -5], [-15, 13], [0, 13]]},
+    {"id": "b", "nombre": "Ruta B", "hasta": "el patio techado, por la losa del canal",
+     "puntos": [[0, -5], [0, 13]]},
 ]
 
 AVISO = (
-    "Maqueta genérica: no es la escuela. Son los volúmenes de una escuela tipo, dibujados por el "
-    "equipo con medidas habituales de aulas, sin distribución interior, puertas ni accesos. "
-    "El sol y las sombras son los de la escuela elegida; los edificios, no. Las rutas son "
-    "hipotéticas, sobre una escuela genérica."
+    "Maqueta genérica: no es la escuela. Toma la forma de conjunto de una escuela de San Pablo "
+    "Tacachico, generalizada y sin copiarla, por la seguridad de quienes la ocupan: son los "
+    "volúmenes de una escuela tipo de casco urbano, sin distribución interior, puertas ni "
+    "accesos. El sol y las sombras son los de la escuela elegida. Las rutas son hipotéticas, "
+    "sobre una escuela genérica."
 )
+
+OPEN_BUILDINGS = [{
+    "nombre": "Google Open Buildings v3, Google Research: contornos 8 y 23 del recorte de la "
+              "escuela ancla, generalizados a rectángulos en ejes y redondeados al metro",
+    "version": "v3",
+    "licencia": "CC-BY-4.0",
+    "url": "https://sites.research.google/gr/open-buildings/",
+}, {
+    "nombre": "Google Open Buildings 2.5D Temporal, Google Research: alturas de 2023, "
+              "redondeadas a 0,5 m",
+    "version": "Temporal v1",
+    "licencia": "CC-BY-4.0",
+    "url": "https://sites.research.google/gr/open-buildings/temporal/",
+}]
 
 
 def _sha256(texto):
@@ -59,11 +76,12 @@ def documento(raiz, procedencia):
         "contrato": 1,
         "generado": procedencia,
         "fuentes": [{
-            "nombre": "Esquema de una escuela tipo, dibujo del equipo Itzpapálotl",
+            "nombre": "Escuela tipo con la forma de conjunto de una escuela de San Pablo "
+                      "Tacachico, dibujo del equipo Itzpapálotl",
             "version": _sha256(texto),
             "licencia": "CC-BY-4.0",
             "url": REPO + ESQUEMA,
-        }, {
+        }, *copy.deepcopy(OPEN_BUILDINGS), {
             "nombre": "Zona baja y rutas hipotéticas, dibujo del equipo Itzpapálotl",
             "version": _sha256(json.dumps({"zona_baja": ZONA_BAJA, "rutas": RUTAS}, sort_keys=True)),
             "licencia": "CC-BY-4.0",
@@ -85,7 +103,8 @@ def main(argv=None):
     datos = documento(RAIZ, generado("python -m src.maqueta_generica"))
     guardar_json(RAIZ / DESTINO, datos)
     print(f"{len(datos['volumenes'])} volúmenes, {len(datos['cubiertas'])} cubiertas, "
-          f"{len(datos['arboles'])} árboles y {len(datos['rutas'])} rutas, escritos en {DESTINO}")
+          f"{len(datos['escaleras'])} escaleras, {len(datos['arboles'])} árboles y "
+          f"{len(datos['rutas'])} rutas, escritos en {DESTINO}")
     return 0
 
 
