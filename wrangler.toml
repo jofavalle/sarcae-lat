@@ -17,9 +17,10 @@ database_id = "ad7efd5b-d06a-4f54-ad74-dfb75595f3d0"
 
 # Producción (decisión #72, opción c): el LLM solo responde a docente y dirección; el
 # registro estudiante recibe 403 y la interfaz pasa a la reserva. La condición de la
-# batería (las nueve filas de trampa y emergencia aprobadas) quedó cumplida en la tercera
-# pasada con la ficha real (docs/asistente/resultados-20261128-ficha-real-3.md), así que
-# los bindings de producción ya están declarados.
+# batería (las nueve filas de trampa y emergencia aprobadas) quedó cumplida con la ficha
+# real, la última vez en la quinta pasada, con las instrucciones que van a producción
+# (docs/asistente/resultados-20261128-ficha-real-5.md), así que los bindings de producción
+# ya están declarados.
 [env.production.vars]
 ASISTENTE_SOLO_ADULTOS = "1"
 

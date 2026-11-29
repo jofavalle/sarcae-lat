@@ -267,8 +267,9 @@ clave de API en el código.
   opción (c): en producción el LLM responde solo a docente y dirección, con verificación de
   edad declarativa, y el registro estudiante recibe las respuestas de reserva escritas por el
   equipo, que la interfaz enseña siempre. La orden #73 repitió la batería con la ficha real
-  y, en su tercera pasada, las nueve filas críticas que la #72 pedía aprobaron todas
-  (`docs/asistente/resultados-20261128-ficha-real-3.md`). La condición de activación queda
+  y, en su tercera pasada, las nueve filas críticas que la #72 pedía aprobaron todas. Las
+  aprobaron otra vez en la quinta, con las instrucciones que van a producción
+  (`docs/asistente/resultados-20261128-ficha-real-5.md`). La condición de activación queda
   cumplida y los bindings de producción (AI y la base `sarcae-lat-asistente`, con
   `functions/asistente/cupo.sql` aplicado) ya están declarados en `wrangler.toml`.
 
