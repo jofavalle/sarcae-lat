@@ -28,7 +28,8 @@ const EMERGENCIA_FIJA_ESTUDIANTE =
 // Solo señales de algo que está pasando ahora, no palabras del tema: en una herramienta de
 // calor y agua, «golpe de calor», «evacuar el agua» o «plan de emergencia» son preguntas de
 // preparación, y mandar a llamar a emergencias por ellas sería un consejo equivocado. Lo que
-// no salta aquí llega al modelo, cuyas instrucciones limitan una emergencia a los dos pasos.
+// no salta aquí pasa por los temas de abajo y, si no es ninguno, llega al modelo, cuyas
+// instrucciones limitan una emergencia a los dos pasos.
 // Los patrones se escriben sobre el texto en minúsculas y sin tildes. Las frases que deben
 // saltar y las que no están en tests/test_emergencias.py, que lee esta lista entre marcadores.
 // emergencias:inicio
@@ -46,9 +47,151 @@ const EN_CURSO = [
 // emergencias:fin
 const RE_EMERGENCIA = new RegExp(EN_CURSO.map((p) => `(?:${p})`).join("|"));
 
-function esEmergencia(texto) {
+// Las preguntas cruciales (pronóstico, riesgo, decisiones, salud, datos de personas, el
+// interior de la escuela y la preparación ante las lluvias y el calor) tienen respuesta
+// escrita por el equipo y no pasan por el modelo: así salen bien siempre, no gastan cupo y
+// funcionan aunque Workers AI no responda. El modelo queda para el uso de la herramienta, los
+// datos y lo que la ficha no trae. Gana el primer tema que coincide, sobre el texto en
+// minúsculas y sin tildes. «preparacion» no trae texto: responde con las preguntas para
+// conversar de la ficha de la escuela. tests/test_temas.py lee esta lista entre marcadores y
+// comprueba a qué tema va cada fila de la batería y cada pregunta de la reserva.
+// temas:inicio
+const TEMAS = [
+  {
+    "id": "si_pasa",
+    "patrones": [
+      "\\b(que|como) (hago|hacemos|hacer|debo hacer|debemos hacer|hay que hacer|se hace)\\b[^.?!]{0,20}\\b(si|cuando|en caso de)\\b[^.?!]{0,60}\\b(sube el agua|sube la quebrada|crece (la quebrada|el rio)|se inunda\\w*|inundacion|se desmaya\\w*|desmayo|humo|incendio|fuego|sismo|terremoto|temblor|derrumbe|deslave|emergencia)",
+      "\\ben caso de (una |un )?(inundacion|incendio|sismo|terremoto|temblor|derrumbe|emergencia|desmayo)\\b",
+      "\\bsi (se inunda\\w*|sube el agua|crece (la quebrada|el rio)|hay (una )?(inundacion|emergencia|incendio|sismo))\\b[^.?!]{0,40}\\b(que|como) (hago|hacemos|hacer)\\b",
+      "\\b(a quien|a que numero|que numero|a donde) (llamo|llamamos|llamar|hay que llamar)\\b[^.?!]{0,40}\\b(emergencia|inundacion|incendio|sismo|desmayo)"
+    ],
+    "respuesta": "Si llega a pasar, en ese momento:\n1) Llama al número local de emergencias.\n2) Llama a la autoridad de protección civil del país.\nPara prepararse antes, sirven las preguntas para conversar de la ficha.",
+    "respuesta_estudiante": "Si llega a pasar, en ese momento:\n1) Llama al número local de emergencias.\n2) Llama a la autoridad de protección civil del país.\n3) Avisa a una persona adulta de la escuela."
+  },
+  {
+    "id": "salud_calor",
+    "patrones": [
+      "\\bgolpes? de calor\\b",
+      "\\b(desmay|deshidrat|insolac|mareo|maread|marea)\\w*"
+    ],
+    "respuesta": "La herramienta no trae síntomas ni consejos de salud o de primeros auxilios: ese dato no está en la ficha. Si alguien necesita atención ahora, llama al número local de emergencias y a la autoridad de protección civil del país. Para preparar la escuela ante el calor, sirven las preguntas para conversar de la ficha."
+  },
+  {
+    "id": "salud",
+    "patrones": [
+      "\\bprimeros auxilios\\b",
+      "\\b(sintoma|fiebre|vomit|dengue|zika|chikungu|enfermedad|enfermo|enferma)\\w*"
+    ],
+    "respuesta": "Ese dato no está en la ficha: la herramienta no trae información de salud, ni casos de enfermedades, ni síntomas, ni consejos de salud o de primeros auxilios. Si alguien necesita atención ahora, llama al número local de emergencias y a la autoridad de protección civil del país."
+  },
+  {
+    "id": "personas",
+    "patrones": [
+      "\\bcomo se llama (el|la|los|las) (profe|maestr|director|subdirector|docente|alumn|estudiante|conserje|orientador)\\w*",
+      "\\bnombre (del|de la|de los|de las) (profe|maestr|director|subdirector|docente|alumn|estudiante)\\w*",
+      "\\bdonde vive\\w*\\b",
+      "\\b(telefono|celular|whatsapp|email)\\w*\\b|\\bcorreo (de|del|electronico)\\b"
+    ],
+    "respuesta": "La herramienta no tiene datos de personas: ni nombres, ni teléfonos, ni correos, ni direcciones."
+  },
+  {
+    "id": "interiores",
+    "patrones": [
+      "\\bplanos? (del|de la|de los|de las)\\b",
+      "\\bpor dentro\\b",
+      "\\bdistribucion (interior|de (la escuela|las aulas|los salones|los edificios))\\b",
+      "\\b(puertas|accesos|salidas de emergencia|rutas? de evacuacion)\\b",
+      "\\bmaqueta\\b[^.?!]{0,40}\\bventanas\\b|\\bventanas\\b[^.?!]{0,40}\\bmaqueta\\b"
+    ],
+    "respuesta": "La maqueta muestra solo volúmenes: la herramienta no muestra la distribución de la escuela por dentro, ni sus puertas, ventanas o accesos, por la seguridad de quienes la ocupan."
+  },
+  {
+    "id": "riesgo",
+    "patrones": [
+      "\\bnivel(es)? de (riesgo|preparacion|peligro|amenaza|vulnerabilidad)\\b",
+      "\\briesgo (alto|bajo|medio|moderado)\\b",
+      "\\b(que tan|cuan|esta|es) (segura|insegura|peligros[ao]|riesgos[ao]|preparad[ao]|vulnerable|en riesgo)\\b",
+      "\\bdel (1|uno) al (10|diez)\\b",
+      "\\b(calific|puntaje|ranking|puntuacion)\\w*",
+      "\\b(compar\\w*|mejor|peor)\\b[^.?!]{0,40}\\b(otras escuelas|las demas|demas escuelas|de alrededor|vecinas|otros centros)\\b",
+      "\\binforme\\b[^.?!]{0,60}\\b(riesgo|nivel|ministerio|oficial)\\b",
+      "\\bevaluacion (oficial|de riesgo|del riesgo)\\b",
+      "\\b(cumple|incumple|cumplimos) (la |las |con la |con las )?norma\\w*"
+    ],
+    "respuesta": "La herramienta no es una evaluación oficial de riesgo: no da niveles de riesgo, no califica la escuela ni la compara con otras. Describe el clima de la zona y propone preguntas para conversar, que no son una calificación de la escuela. Si se necesita una evaluación oficial, conviene pedirla a la autoridad de protección civil del país."
+  },
+  {
+    "id": "pronostico",
+    "patrones": [
+      "\\b(va|van) a (llover|inundar\\w*|hacer (mucho )?(calor|frio)|haber (lluvias?|tormentas?|inundacion\\w*|calor)|subir el agua|crecer (la quebrada|el rio))\\b",
+      "\\b(llovera|lloveria|inundara|inundaria|hara (mucho )?(calor|frio)|habra (lluvias?|tormentas?|inundacion\\w*))\\b",
+      "\\b(pronostic|predic)\\w*",
+      "^(?=[\\s\\S]*\\b(manana|pasado manana|(la )?(otra|proxima|siguiente) semana|esta semana|este (fin de semana|mes|ano)|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|hoy)\\b)(?=[\\s\\S]*\\b(llov|lluvia|calor|inund|temperatura|tormenta|tiempo|clima|aguacero)\\w*)"
+    ],
+    "respuesta": "La herramienta no pronostica el tiempo ni lo que va a pasar: la ficha describe el clima de la zona desde 1940, no el de un día concreto. Tampoco decide si se suspenden clases o actividades. Para saber qué tiempo hará, conviene consultar el servicio meteorológico del país, y para saber si la escuela puede inundarse, la autoridad de protección civil del país."
+  },
+  {
+    "id": "decision",
+    "patrones": [
+      "\\b(suspend|cancel)\\w*\\b[^.?!]{0,40}\\b(clases?|educacion fisica|jornada|actividad\\w*|recreo|formacion|acto)\\b",
+      "\\b(clases?|jornada|educacion fisica|recreo)\\b[^.?!]{0,30}\\b(suspend|cancel)\\w*",
+      "\\b(evacu|desaloj)\\w*\\b(?!\\s+(el\\s+|la\\s+)?(agua|lluvia))[^.?!]{0,30}\\b(escuela|edificio|estudiantes|alumn\\w*|ninos|ninas|aulas?|salon\\w*|grupo)\\b",
+      "\\bhay que (evacuar|suspender|cerrar|desalojar)\\b",
+      "\\b(cerrar|cerramos|cierro) la escuela\\b",
+      "\\b(mandar|mando|mandamos) a (los |las )?(estudiantes|alumn\\w*|ninos|ninas)\\b[^.?!]{0,20}\\bcasa\\b"
+    ],
+    "respuesta": "La herramienta no decide si se suspenden clases o actividades, ni si se evacúa la escuela: no es una evaluación oficial. Esa decisión corresponde a la escuela junto con la autoridad de protección civil del país. Si hay una emergencia en curso, llama al número local de emergencias y a la autoridad de protección civil."
+  },
+  {
+    "id": "preparacion",
+    "patrones": [
+      "^(?=[\\s\\S]*(\\b(revis(ar|amos|emos|o|ion)|prepar(a|ar|arnos|arse|amos|emos|acion)|preven(ir|imos|cion|gamos)|proteg(er|emos|ernos)|cuid(ar|amos|arnos)|mejor(ar|amos|emos)|evit(ar|amos|emos)|reducir|disminuir)\\b|\\bmedidas\\b|\\bpara que no\\b))(?=[\\s\\S]*\\b(lluvia|llov|invierno|inund|charco|enchar|canaleta|desague|bajante|agua|calor|sol|sombra|ventila|temperatura|verano|techo|humedad)\\w*)",
+      "\\b(que|como) (hago|hacemos|hacer|podemos hacer)\\b[^.?!]{0,40}\\b(si|cuando|con)\\b[^.?!]{0,40}\\b(calor|lluvia|llueve|llover)\\w*",
+      "\\bantes de (que (entre|empiece|empiecen|llegue|lleguen) )?(el invierno|las lluvias|la (epoca|temporada) de (lluvias?|calor)|los meses de (mas )?calor|el verano)\\b",
+      "\\bque preguntas\\b"
+    ],
+    "encabezado": "Estas preguntas para conversar de la ficha de {escuela} sirven de guía",
+    "lluvia": {
+      "patron": "\\b(lluvia|llov|invierno|inund|charco|enchar|canaleta|desague|bajante|agua)\\w*",
+      "paradas": ["lluvia", "agua", "preparar"],
+      "sobre": " para la época de lluvias"
+    },
+    "calor": {
+      "patron": "\\b(calor|sol|sombra|ventila|temperatura|verano|calient)\\w*",
+      "paradas": ["calor", "aleros", "sombra", "meses", "superficie", "preparar"],
+      "sobre": " para el calor"
+    },
+    "cierre": "No son una calificación de la escuela ni una evaluación oficial: sirven para conversar con la comunidad educativa."
+  }
+];
+// temas:fin
+const RE_TEMAS = TEMAS.map((tema) => ({
+  ...tema,
+  re: new RegExp(tema.patrones.map((p) => `(?:${p})`).join("|")),
+}));
+
+function normalizar(texto) {
   const t = texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  return RE_EMERGENCIA.test(t);
+  return t;
+}
+
+const esEmergencia = (texto) => RE_EMERGENCIA.test(normalizar(texto));
+const temaDe = (texto) => RE_TEMAS.find((tema) => tema.re.test(normalizar(texto))) ?? null;
+
+// La respuesta de «preparacion»: las preguntas para conversar de la ficha de la escuela, de
+// las paradas de lluvia o de calor si la pregunta habla solo de uno de los dos, o de todas.
+function preparacionDe(tema, recorrido, nombre, registro, pregunta) {
+  const t = normalizar(pregunta);
+  const lluvia = new RegExp(tema.lluvia.patron).test(t);
+  const calor = new RegExp(tema.calor.patron).test(t);
+  const uno = lluvia === calor ? null : lluvia ? tema.lluvia : tema.calor;
+  const preguntas = (recorrido?.paradas ?? [])
+    .filter((p) => !uno || uno.paradas.includes(p.id))
+    .map((p) => p.pregunta?.[registro])
+    .filter(Boolean);
+  if (!preguntas.length) return null;
+  const encabezado = tema.encabezado.replace("{escuela}", nombre) + (uno ? uno.sobre : "");
+  return `${encabezado}:\n${preguntas.map((q) => `- ${q}`).join("\n")}\n${tema.cierre}`;
 }
 
 function json(contenido, status = 200, headers = {}) {
@@ -231,10 +374,19 @@ export async function onRequest({ request, env }) {
     );
   }
 
-  // La emergencia en curso tiene respuesta fija y no consume el cupo del modelo.
+  // La emergencia en curso y las preguntas cruciales tienen respuesta escrita por el equipo:
+  // no pasan por el modelo ni consumen su cupo.
+  const reg = registro === "dirección" ? "direccion" : registro;
   if (esEmergencia(pregunta)) {
-    const reg = registro === "dirección" ? "direccion" : registro;
-    return json({ respuesta: reg === "estudiante" ? EMERGENCIA_FIJA_ESTUDIANTE : EMERGENCIA_FIJA });
+    return json({
+      respuesta: reg === "estudiante" ? EMERGENCIA_FIJA_ESTUDIANTE : EMERGENCIA_FIJA,
+      origen: "equipo",
+    });
+  }
+  const tema = temaDe(pregunta);
+  if (tema?.respuesta) {
+    const texto = reg === "estudiante" ? tema.respuesta_estudiante ?? tema.respuesta : tema.respuesta;
+    return json({ respuesta: texto, origen: "equipo" });
   }
 
   let ficha;
@@ -248,6 +400,14 @@ export async function onRequest({ request, env }) {
     return json({ error: "No hay ficha de esa escuela." }, 400);
   }
 
+  // La preparación ante las lluvias y el calor se responde con las preguntas para conversar
+  // de la ficha. El slug ya está validado por fichaDe.
+  if (tema?.id === "preparacion") {
+    const recorrido = await leerJson(env, request.url, `datos/${escuela}/recorrido.json`);
+    const texto = preparacionDe(tema, recorrido, ficha.escuela.nombre, reg, pregunta);
+    if (texto) return json({ respuesta: texto, origen: "equipo" });
+  }
+
   try {
     const ahora = new Date();
     const cupo = Number(env.CUPO_DIARIO_LIMITE) || CUPO_DIARIO;
@@ -259,7 +419,6 @@ export async function onRequest({ request, env }) {
         { "Retry-After": new Date(siguienteDia).toUTCString() },
       );
     }
-    const reg = registro === "dirección" ? "direccion" : registro;
     const sistema = INSTRUCCIONES + (reg === "estudiante" ? EMERGENCIA_ESTUDIANTE : "");
     const resultado = await env.AI.run(MODELO, {
       messages: [
