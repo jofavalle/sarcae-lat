@@ -57,7 +57,9 @@ Desde la mañana del 28 entraron en `main` los primeros datos versionados:
 - los indicadores de la 88118 (#61, PR #91, #94 y #112) y los de las réplicas (#102, PR #107),
   desde los recortes reales de ERA5 en `recortes/<escuela>/era5/`;
 - el asistente conectado a la ficha real (#73, PR #123), fusionado a las 22:26 y activo en
-  producción para docente y dirección.
+  producción para docente y dirección;
+- la lluvia diaria de CHIRPS v3.0 de las tres escuelas en `recortes/<escuela>/chirps/`, y su
+  comparación con ERA5 en `experiments/20261128-lluvia-chirps/` (#79, PR #126).
 
 El plan está entero en órdenes (`gh issue list --label orden`): la #54 y la #56, de la
 validación, y 25 más de la #57 a la #82, con la decisión #72 entre ellas. Cada una de las 25
@@ -103,9 +105,24 @@ qué necesita en `main` antes de empezar y, si las hay, qué órdenes esperan po
 
    En la 88118, las horas de clase sobre 27 °C corregidas son 1912,3 al año en 1961–1990 y
    2026,4 en 1996–2025, y el p99 de la lluvia diaria es de 19,6 mm. En Bogotá esas horas son 0.
-   Queda revisar la lluvia de la 88118: 0,715 m al año en toda la serie, por debajo del control
-   de `src/era5_checks.py` (de 1,0 a 3,5 m). Se mira contra CHIRPS en la #79, y la #69 conserva
-   los rangos por sede.
+   **La lluvia de ERA5 se aparta de la de CHIRPS v3.0** (#79, PR #126). Es la media anual de
+   1981 a 2025, en días UTC, del punto de rejilla de ERA5 y del píxel de CHIRPS de cada escuela:
+
+   | Escuela | ERA5 | CHIRPS | ERA5 frente a CHIRPS |
+   |---|---|---|---|
+   | La 88118 | 734 mm | 2030 mm | −64 % |
+   | Bogotá | 1125 mm | 1004 mm | +12 % |
+   | Maracaibo | 1311 mm | 597 mm | +119 % |
+
+   Es un límite que se declara, no una calificación de ninguna de las dos fuentes. En la 88118,
+   CHIRPS sí cae dentro del control de `src/era5_checks.py` (de 1,0 a 3,5 m al año) que ERA5 no
+   pasa, y su p99 diario de 1991–2020 es de 43,7 mm, frente a 25,6 mm en ERA5. Lo que el
+   recorrido de la 88118 enseña en milímetros sale de ERA5 y depende de esa diferencia: el umbral de
+   19,6 mm y los 117,6 mm del 15 de octubre de 2011. Los días al año sobre el umbral, en cambio,
+   se cuentan con el umbral de la propia celda. El límite llega a la ficha con la orden #131
+   (PR #135, en revisión): una frase en la parada `lluvia` de cada escuela y la tabla en
+   `docs/material/plan-preparacion.md`. Al README llega con la #80. La #69 conserva los rangos
+   por sede.
 3. **El asistente está en producción** (#73, PR #123, fusionado el 28 a las 22:26). Después de
    fusionar, `sarcae-lat.pages.dev` enseña la declaración de uso demostrativo, una pregunta de
    pronóstico de docente recibe el texto fijo con `origen: "equipo"`, y estudiante recibe 403 y
