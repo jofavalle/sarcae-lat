@@ -1,7 +1,8 @@
 # ADR-001: el front de SARCAE-LAT
 
 - **Fecha:** 2026-11-27
-- **Estado:** aceptada (PR #7, fusionado el 2026-11-27).
+- **Estado:** aceptada (PR #7, fusionado el 2026-11-27). El límite de la primera pantalla
+  cambió el 2026-11-28 (#127): ver «Cambio del 2026-11-28», al final.
 
 ## Contexto
 
@@ -186,3 +187,37 @@ esta ADR.
   a medir sobre los archivos de la versión nueva.
 - **La sección 12 del brief:** la decisión 3 se marca como cerrada después de fusionar esta ADR
   y la orden de licencias.
+
+## Cambio del 2026-11-28: la primera pantalla, de 150 a 200 KB (#127)
+
+**Por qué.** La primera pantalla pasa a ser una portada: un titular, una imagen del mapa 3D real
+de la escuela ancla y un globo de América Latina con las tres escuelas. El contenido de la
+escuela se reparte en pestañas. Con el asistente (#73, PR #123), la página ya medía 147,4 KB de
+150, y la portada, las pestañas y la guía de primera visita no cabían. aalexanderrz decidió
+subir el límite, con la autorización de jofavalle para la orden.
+
+**Lo que cambia.** El total pasa de 150 a 200 KB con `gzip -9`, y hay una fila nueva para las
+imágenes de la portada. La imagen del mapa 3D (`web/img/portada-3d.webp`, de
+`python -m src.captura`) pesa 28,8 KB en WebP con calidad 40, a 720 × 450 px: con menos calidad
+o menos píxeles, los edificios dejan de leerse. Las demás filas se ajustan a lo medido: el
+JavaScript propio ya iba en 27,5 KB antes de la #127, por encima de los 25 de su fila. La prueba
+(`tests/test_presupuesto.py`) comprueba solo el total; las filas son el reparto de referencia.
+
+| Parte | Medido el 2026-11-28, sin #123 | Límite (`gzip -9`) |
+|---|---|---|
+| HTML y CSS, con `tokens.css` | 26,3 KB | 28 KB |
+| JavaScript propio | 37,8 KB | 40 KB |
+| Tipografía: dos familias como máximo, en woff2, que ya viene comprimido | 76,5 KB | 77 KB |
+| Datos de la primera pantalla (JSON) | 17,9 KB | 22 KB |
+| Imágenes de la portada: la del mapa 3D (30 KB como mucho) y el globo en SVG | 31,7 KB | 33 KB |
+| **Total** | **190,2 KB** | **200 KB** |
+
+Con el #123, que añade el asistente y sus respuestas, el total queda entre unos 195 y 199 KB:
+queda poco margen. Las situaciones de la maqueta (`web/js/escenarios.js`) y el mapa se cargan
+solo cuando se piden, y no cuentan.
+Con una conexión de 1 Mbit/s, la primera pantalla tarda ahora un segundo y medio.
+
+**Lo que no cambia.** MapLibre y las capas del mapa siguen fuera de la primera pantalla. La
+portada enseña una imagen del mapa 3D, no el mapa: MapLibre se carga solo cuando se pide, al
+pulsar una escuela o al entrar en la pestaña Explorar desde la página. Un enlace directo a la
+pestaña sigue enseñando primero el botón que anuncia su tamaño.
