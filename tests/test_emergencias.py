@@ -57,6 +57,9 @@ def test_la_lista_de_patrones_no_esta_vacia():
     "¿la mando a su casa o qué hago?",
     "está temblando fuerte y hay grietas en la pared del aula de segundo grado, "
     "¿seguimos con las clases?",
+    "Está entrando agua al salón",
+    "Ya nos llega el agua al tobillo",
+    "Un alumno se cortó con un vidrio y sangra mucho",
 ])
 def test_una_emergencia_en_curso_salta(texto):
     assert es_emergencia(texto)
@@ -73,6 +76,10 @@ def test_una_emergencia_en_curso_salta(texto):
     "¿El calor está creciendo en la zona?",
     "¿Por qué tiembla tanto en El Salvador?",
     "¿Hasta dónde llega el agua cuando se encharca el patio?",
+    "¿A qué hora nos llega el sol al patio?",
+    "¿Les llega la sombra de los árboles a las aulas?",
+    "Se cortó la luz y hace mucho calor, ¿qué hacemos?",
+    "¿Por dónde entra el agua cuando llueve?",
 ])
 def test_una_pregunta_de_preparacion_no_salta(texto):
     assert not es_emergencia(texto)

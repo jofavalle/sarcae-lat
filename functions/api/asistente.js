@@ -37,10 +37,10 @@ const EN_CURSO = [
   "\\b(esta|estan|sigue|siguen) (temblando|sangrando|convulsionando|inconscientes?|atrapad[oa]s?)\\b",
   "\\b(quebrada|rio|cauce|corriente|agua)\\b[^.?!]{0,25}\\b(esta|sigue|va) (creciendo|subiendo)\\b",
   "\\b(le|les) (dio|dieron|esta dando) (un |una )?(desmayo|golpe|convulsion|ataque)\\b",
-  "\\bse (le |les |nos )?(desmayo|desmayaron|cayo|cayeron|golpeo|corto|electrocuto|ahogo|quemo|derrumbo)\\b",
+  "\\bse (le |les |nos )?(desmayo|desmayaron|cayo|cayeron|golpeo|electrocuto|ahogo|quemo|derrumbo)\\b|\\bse (le |les )?corto con\\b",
   "\\b(hay|sale|salen|saliendo) (mucho )?(humo|fuego|llamas)\\b|\\bhay un incendio\\b|\\bhuele a gas\\b",
   "\\bno (respira|reacciona|despierta)\\b|\\bno (puede|pueden) respirar\\b",
-  "\\b(el agua )?(ya )?(nos|les|me) llega\\b|\\b(entra|entrando|metiendo) el agua\\b",
+  "\\bagua (ya )?(nos|les|me) llega\\b|\\b(ya )?(nos|les|me) llega el agua\\b|\\b(entrando|metiendo) (el )?agua\\b",
   "\\bhay (un )?(sismo|terremoto|derrumbe|deslave)\\b|\\bemergencia (en curso|ahora)\\b|\\b(auxilio|socorro)\\b",
 ];
 // emergencias:fin
