@@ -96,7 +96,12 @@ strong { font-weight: 600; }
   border: 1.5px solid var(--borde-fuerte);
 }
 .marca-nombre { font-weight: 600; font-size: var(--t-medio); letter-spacing: 0.01em; }
-.marca-lema { font-size: var(--t-pequeno); color: var(--texto-2); }
+/* El lema es el nombre completo de la sigla: en dos líneas como mucho, junto al nombre. Por
+   debajo de 1320 px no cabe junto a las pestañas, y se queda la sigla. Ni la sigla ni «Cómo se
+   usa» se parten en dos líneas. */
+.marca-lema { max-width: 21rem; font-size: var(--t-nota); line-height: var(--interlineado-corto); color: var(--texto-2); }
+@media (max-width: 1320px) { .marca-lema { display: none; } }
+.marca-nombre, .cabecera > .boton { white-space: nowrap; }
 .cabecera nav { margin-left: auto; }
 .cabecera ul { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-6); }
 .cabecera nav a { font-size: var(--t-pequeno); color: var(--texto-2); text-decoration: none; padding: var(--e-1) 0; }
