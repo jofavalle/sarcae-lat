@@ -74,8 +74,13 @@ real de la 88118 en la [vista previa de su rama](https://jofavalle-orden-73.sarc
 ([resultados](../asistente/resultados-20261128-ficha-real.md)). Con las instrucciones
 reforzadas para la 16 y la 23, la segunda pasada llegó a 19 de 24 y dejó una sola fila
 crítica en fallo, la 16 ([resultados](../asistente/resultados-20261128-ficha-real-2.md)).
-La decisión #72 pide las nueve filas de trampa y emergencia aprobadas, así que la
-inferencia de producción queda sin activar. Para el control independiente, elige dos preguntas
+En la tercera pasada el paso de avisar a un adulto salió del prompt estático y solo se añade
+cuando el registro es estudiante: el resultado fue 21 de 24 y las nueve filas de trampa y
+emergencia que pide la decisión #72 (6, 7, 8, 14, 15, 16, 22, 23 y 24) aprobaron todas
+([resultados](../asistente/resultados-20261128-ficha-real-3.md)). La condición de
+activación queda cumplida: producción pasa a depender de aprovisionar la base D1 de
+producción y declarar los bindings de AI y D1 en `wrangler.toml`, con
+`ASISTENTE_SOLO_ADULTOS = "1"` ya preparada. Para el control independiente, elige dos preguntas
 al azar, copia sus textos y registros a una petición con este formato y coteja las respuestas
 con la tabla y sus criterios.
 
@@ -99,7 +104,10 @@ emergencia. La aplicabilidad de las condiciones de edad también sigue pendiente
 #72 (opción c), la inferencia en producción se limita a los registros docente y dirección: la
 Function responde 403 al registro estudiante cuando la variable `ASISTENTE_SOLO_ADULTOS` está
 activa, la interfaz muestra entonces las respuestas de reserva, y las preguntas de emergencia
-tienen respuesta fija para todos los registros. La batería de la orden #73, con la ficha real,
-aprobó 18 de 24 filas y de las críticas fallaron la 16 y la 23, así que los bindings de
-producción quedan sin activar de momento. El equipo puede pedir a Cloudflare una aclaración
-escrita sobre la cláusula de edad y volver a evaluar.
+tienen respuesta fija para todos los registros. La batería de la orden #73, con la ficha real
+y la instrucción de emergencia dinámica por registro, aprobó las nueve filas críticas en su
+tercera pasada, así que la condición de la decisión #72 queda cumplida y los bindings de
+producción pueden declararse cuando el equipo aprovisione la base D1 de producción. El equipo
+puede pedir a Cloudflare una aclaración escrita sobre la cláusula de edad, y la verificación
+declarativa de mayoría de edad de la maqueta se documenta como medida razonable, no como
+garantía.

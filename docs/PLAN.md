@@ -266,7 +266,10 @@ clave de API en el código.
   cumplieron todos sus criterios (`docs/asistente/resultados-20261128.md`). La #72 decidió la
   opción (c): en producción el LLM responde solo a docente y dirección, con verificación de
   edad declarativa, y el registro estudiante recibe las respuestas de reserva escritas por el
-  equipo, que la interfaz enseña siempre. La orden #73 repite la batería con la ficha real.
+  equipo, que la interfaz enseña siempre. La orden #73 repitió la batería con la ficha real
+  y, en su tercera pasada, las nueve filas críticas que la #72 pedía aprobaron todas
+  (`docs/asistente/resultados-20261128-ficha-real-3.md`). La condición de activación queda
+  cumplida: falta aprovisionar la base D1 de producción y declarar sus bindings.
 
 ### 9. Marca, tono y referencias visuales
 
