@@ -2,7 +2,7 @@
 // las preguntas preparadas para el asistente (datos/comun/demostracion.json, #73) y se ensaya
 // sobre la escuela tipo, que no es ninguna escuela real:
 //
-// - calor: el patio interior, el patio techado y los techos según las horas de sol directo
+// - calor: el patio central, el patio techado y los techos según las horas de sol directo
 //   que llevan desde las 7:00, con la cifra de la ficha del mes elegido (pregunta calor-salud);
 // - lluvia: un episodio real de ERA5, hora a hora, con la lluvia cayendo y el agua bajando a
 //   la zona baja, sin simular caudal ni profundidad (pregunta lluvias-inundacion, texto de la
@@ -42,7 +42,7 @@ const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const TEXTOS = {
   calor: {
     titulo: "Calor en la jornada",
-    entrada: "El patio interior, el patio techado y los techos se tiñen según las horas de sol directo que llevan desde las 7:00, en el día elegido y con el sol del lugar de la escuela. No es una temperatura.",
+    entrada: "El patio central, el patio techado y los techos se tiñen según las horas de sol directo que llevan desde las 7:00, en el día elegido y con el sol del lugar de la escuela. No es una temperatura.",
     pregunta: "¿Qué actividades conviene mover a las primeras horas del día en los meses de más calor?",
   },
   lluvia: {

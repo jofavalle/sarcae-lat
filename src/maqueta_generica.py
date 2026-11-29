@@ -3,11 +3,11 @@
 Toma de docs/maqueta/escuela-tipo.json los volúmenes, superficies, cubiertas, escaleras, árboles
 y agua, en metros. La escuela tipo tiene la forma de conjunto de una escuela de San Pablo
 Tacachico, generalizada (orden #133): una C de dos plantas abierta al norte, con un patio
-techado junto a la abertura, un patio interior en terrazas cruzado por un canal con una losa
+techado junto a la abertura, un patio central en terrazas cruzado por un canal con una losa
 encima, y una escalera en el centro del ala del fondo. No lleva puntos geográficos: el sol sale
 de la escuela elegida.
 
-Añade lo que la escuela tipo no tiene: la zona baja, el rectángulo del patio interior donde el
+Añade lo que la escuela tipo no tiene: la zona baja, el rectángulo del patio central donde el
 canal se sale cuando llueve fuerte, alrededor de la losa, y dos rutas de evacuación
 hipotéticas, la A y la B, que salen del mismo punto, el pie de la escalera, y llegan al patio
 techado. Ninguna es la recomendada: la interfaz las compara con su largo, sus metros al sol y
@@ -26,20 +26,21 @@ from src.recortes import RAIZ, generado, guardar_json
 ESQUEMA = "docs/maqueta/escuela-tipo.json"
 DESTINO = "web/datos/comun/maqueta-generica.json"
 REPO = "https://github.com/jofavalle/sarcae-lat/blob/main/"
-CLAVES = ("terreno", "superficies", "volumenes", "cubiertas", "escaleras", "arboles", "agua")
+CLAVES = ("terreno", "superficies", "volumenes", "cubiertas", "bordes", "escaleras", "arboles", "agua")
 
-# x0, y0, x1, y1 en metros, como las superficies: la franja del patio interior que cruza el
+# x0, y0, x1, y1 en metros, como las superficies: la franja del patio central que cruza el
 # canal, de 16 m de ancho, con la losa en el centro.
 ZONA_BAJA = {"x0": -8, "y0": -3, "x1": 8, "y1": 2}
 
-# Los segmentos van en ejes, para que el largo se pueda sumar a mano: la A mide 15 + 18 + 15 =
-# 48 m y rodea por el pasillo del ala oeste, donde el canal va cubierto; la B mide 18 m y cruza
-# el patio interior por la losa, 5 de ellos por la zona baja.
+# Los segmentos van en ejes, para que el largo se pueda sumar a mano: la A mide 15 + 15 + 4 =
+# 34 m y rodea por el pasillo del ala oeste, donde el canal va cubierto; la B mide 15 m y cruza
+# el patio central por la losa, 5 de ellos por la zona baja. Las dos terminan un metro dentro
+# del patio techado, que empieza en y = 9.
 RUTAS = [
     {"id": "a", "nombre": "Ruta A", "hasta": "el patio techado, por el pasillo del ala oeste",
-     "puntos": [[0, -5], [-15, -5], [-15, 13], [0, 13]]},
+     "puntos": [[0, -5], [-15, -5], [-15, 10], [-11, 10]]},
     {"id": "b", "nombre": "Ruta B", "hasta": "el patio techado, por la losa del canal",
-     "puntos": [[0, -5], [0, 13]]},
+     "puntos": [[0, -5], [0, 10]]},
 ]
 
 AVISO = (

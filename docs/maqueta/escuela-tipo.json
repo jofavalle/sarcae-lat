@@ -10,7 +10,7 @@
   "unidades": "metros; x hacia el este, y hacia el norte, origen en el centro de la C",
   "terreno": { "x0": -27, "y0": -32, "x1": 27, "y1": 23, "espesor": 2 },
   "superficies": [
-    { "id": "patio", "nombre": "Patio interior, en terrazas", "x0": -14, "y0": -11, "x1": 14, "y1": 9, "rol": "grama" },
+    { "id": "patio", "nombre": "Patio central, en terrazas", "x0": -14, "y0": -11, "x1": 14, "y1": 9, "rol": "grama" },
     { "id": "terraza-baja", "nombre": "Terraza de tierra", "x0": -14, "y0": -11, "x1": 14, "y1": -3, "rol": "tierra" },
     { "id": "franja-canal", "nombre": "Franja del canal", "x0": -14, "y0": -3, "x1": 14, "y1": 2, "rol": "tierra" },
     { "id": "piso-techado", "nombre": "Piso de concreto del patio techado", "x0": -14, "y0": 9, "x1": 14, "y1": 21, "rol": "concreto" },
@@ -23,6 +23,12 @@
   ],
   "cubiertas": [
     { "id": "techo-patio", "nombre": "Techo del patio", "x0": -14, "y0": 9, "x1": 14, "y1": 21, "altura": 7.5, "techo": "lámina", "forma": "dos-aguas", "caida": 1.5 }
+  ],
+  "bordes": [
+    { "id": "borde-norte-oeste", "nombre": "Borde de la terraza alta", "x0": -14, "y0": 1.8, "x1": -2, "y1": 2.2, "altura": 0.4 },
+    { "id": "borde-norte-este", "nombre": "Borde de la terraza alta", "x0": 2, "y0": 1.8, "x1": 14, "y1": 2.2, "altura": 0.4 },
+    { "id": "borde-sur-oeste", "nombre": "Borde de la terraza baja", "x0": -14, "y0": -3.2, "x1": -2, "y1": -2.8, "altura": 0.4 },
+    { "id": "borde-sur-este", "nombre": "Borde de la terraza baja", "x0": 2, "y0": -3.2, "x1": 14, "y1": -2.8, "altura": 0.4 }
   ],
   "escaleras": [
     { "id": "escalera", "nombre": "Escalera", "x0": -1.5, "y0": -11, "x1": 1.5, "y1": -5, "altura": 3.5, "sube_hacia": "sur" }
@@ -50,7 +56,7 @@
     ],
     "canaleta": [[14, -0.5], [-25.5, -0.5], [-25.5, -29], [-27, -29]],
     "canales": [
-      { "id": "canal-patio", "nombre": "Canal del patio interior", "puntos": [[14, -0.5], [-14, -0.5]], "ancho": 1 },
+      { "id": "canal-patio", "nombre": "Canal del patio central", "puntos": [[14, -0.5], [-14, -0.5]], "ancho": 1 },
       { "id": "canal-bajo-ala", "nombre": "Canal cubierto bajo el ala oeste", "puntos": [[-14, -0.5], [-24, -0.5]], "ancho": 1, "cubierto": true },
       { "id": "canal-oeste", "nombre": "Canal del lado oeste", "puntos": [[-24, -0.5], [-25.5, -0.5], [-25.5, -29], [-27, -29]], "ancho": 1 },
       { "id": "canal-fondo", "nombre": "Canal de atrás", "puntos": [[24, -25.5], [-25.5, -25.5]], "ancho": 1 }
