@@ -1,0 +1,30 @@
+{
+  "escuela": "ve-rafael-maria-baralt",
+  "punto_pedido": {
+    "lat": 10.67002,
+    "lon": -71.62749
+  },
+  "pixel_centro": {
+    "lat": 10.675,
+    "lon": -71.625
+  },
+  "resolucion": 0.05,
+  "unidad": "grados",
+  "dia": "día UTC: el valor del día D reparte la lluvia de cerca de las 00:00 UTC de D a las 00:00 UTC de D+1 (Climate Hazards Center, CHIRPS v3.0, daily/final/readme.txt)",
+  "archivos": {
+    "diaria.csv": {
+      "coleccion": "UCSB-CHC/CHIRPS/V3/DAILY_RNL",
+      "desde": "1981-01-01",
+      "hasta": "2025-12-31",
+      "dias": 16436,
+      "reparto": "la péntada de CHIRPS v3.0 repartida con la lluvia diaria de ERA5"
+    },
+    "diaria-sat.csv": {
+      "coleccion": "UCSB-CHC/CHIRPS/V3/DAILY_SAT",
+      "desde": "1998-01-01",
+      "hasta": "2025-12-31",
+      "dias": 10227,
+      "reparto": "la péntada de CHIRPS v3.0 repartida con la lluvia diaria de IMERG Late V07"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "escuela": "co-nicolas-esguerra",
+  "fuente": {
+    "nombre": "CHIRPS v3.0",
+    "version": "v3.0, diaria final, en Google Earth Engine: UCSB-CHC/CHIRPS/V3/DAILY_RNL (1981-2025) y UCSB-CHC/CHIRPS/V3/DAILY_SAT (1998-2025)",
+    "url": "https://www.chc.ucsb.edu/data/chirps3"
+  },
+  "licencia": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "atribucion": "Climate Hazards Center Infrared Precipitation with Stations version 3 (CHIRPS3) Data Repository: https://doi.org/10.15780/G2JQ0P (2025). Data was accessed on 2026-11-28. Recorte: el píxel de 0,05° que contiene la escuela, exportado con Google Earth Engine de UCSB-CHC/CHIRPS/V3/DAILY_RNL y UCSB-CHC/CHIRPS/V3/DAILY_SAT; los valores no se modifican.",
+  "fecha_descarga": "2026-11-28",
+  "generado": {
+    "utc": "2026-11-29T02:08:16+00:00",
+    "commit": "5d93b846d681a0a348ee619a6878ec92d8531bf4",
+    "comando": "python -m src.recortes --escribir recortes/co-nicolas-esguerra/chirps --fuente 'CHIRPS v3.0' --version 'v3.0, diaria final, en Google Earth Engine: UCSB-CHC/CHIRPS/V3/DAILY_RNL (1981-2025) y UCSB-CHC/CHIRPS/V3/DAILY_SAT (1998-2025)' --url-fuente https://www.chc.ucsb.edu/data/chirps3 --licencia CC-BY-4.0 --url-licencia https://creativecommons.org/licenses/by/4.0/ --atribucion 'Climate Hazards Center Infrared Precipitation with Stations version 3 (CHIRPS3) Data Repository: https://doi.org/10.15780/G2JQ0P (2025). Data was accessed on 2026-11-28. Recorte: el píxel de 0,05° que contiene la escuela, exportado con Google Earth Engine de UCSB-CHC/CHIRPS/V3/DAILY_RNL y UCSB-CHC/CHIRPS/V3/DAILY_SAT; los valores no se modifican.' --fecha-descarga 2026-11-28"
+  },
+  "archivos": [
+    {
+      "nombre": "diaria-sat.csv",
+      "bytes": 286446,
+      "sha256": "a76351b95dc58abf40309918c5debd34b79521b4722e921acb44e4587a616724"
+    },
+    {
+      "nombre": "diaria.csv",
+      "bytes": 460930,
+      "sha256": "2e4b737765d219b9dfc9a8c521996384689265fa8ba72e9f3c41527416ce528c"
+    },
+    {
+      "nombre": "pixel.json",
+      "bytes": 903,
+      "sha256": "b24e3218c2f783734240ca6c337dec6abfcc379ead151837e887fda7598e2bfe"
+    }
+  ]
+}

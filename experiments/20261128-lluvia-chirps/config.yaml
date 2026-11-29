@@ -1,0 +1,31 @@
+experimento: "lluvia diaria de ERA5 frente a CHIRPS v3.0 en el punto de cada escuela, de 1981 a 2025, como límite (#79)"
+escuelas: ["sv-88118", "co-nicolas-esguerra", "ve-rafael-maria-baralt"]
+fuentes:
+  era5: "reanalysis-era5-single-levels-timeseries: tp horaria del punto de rejilla más cercano a la escuela (recortes/<escuela>/era5/serie.parquet)"
+  chirps_rnl: "Google Earth Engine, UCSB-CHC/CHIRPS/V3/DAILY_RNL: la péntada de CHIRPS v3.0 repartida con la lluvia diaria de ERA5, desde 1981 (recortes/<escuela>/chirps/diaria.csv)"
+  chirps_sat: "Google Earth Engine, UCSB-CHC/CHIRPS/V3/DAILY_SAT: la misma péntada repartida con IMERG Late V07, desde 1998 (recortes/<escuela>/chirps/diaria-sat.csv)"
+  extraccion: "gee/chirps.js: el píxel de 0,05° que contiene la escuela; src/chirps_recorte.py pasa los CSV al recorte sin tocar los valores"
+  documentacion_chirps: "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/readme.txt"
+periodo:
+  totales_y_sesgo: [1981, 2025]
+  correlacion_rnl: [1981, 2025]
+  correlacion_sat: [1998, 2025]
+  base_p99: [1991, 2020]
+  dias_base_p99: 10958
+  dias_sobre_p99: [1981, 2025]
+dia:
+  chirps: "día UTC: el valor del día D reparte la lluvia de cerca de las 00:00 UTC de D a las 00:00 UTC de D+1 (Climate Hazards Center, CHIRPS v3.0, daily/final/readme.txt)"
+  era5: "día UTC: el día D suma las horas que terminan en (D 00:00, D+1 00:00] UTC, porque la fila T de tp es la lluvia de la hora que termina en T (src/indicadores.py, lluvia_diaria con huso 0); solo días con sus 24 horas"
+  nota: "ERA5 se agrega en días UTC solo para compararlo con CHIRPS; la ficha usa días locales"
+variantes:
+  principal: "DAILY_RNL: cubre 1981–2025 y da los totales, el sesgo, el p99 y los días sobre él"
+  independiente: "DAILY_SAT: empieza en 1998 y da la correlación diaria que no depende de ERA5"
+  control: "las dos reparten la misma péntada, así que sus totales anuales tienen que coincidir de 1998 a 2025"
+definiciones:
+  sesgo: "media de 1981–2025 de (total anual de ERA5 menos total anual de CHIRPS), en mm"
+  sesgo_relativo: "el sesgo dividido por la media anual de CHIRPS"
+  correlacion: "Pearson de las dos series diarias, con todos los días del periodo"
+  p99: "percentil 99 lineal de la lluvia diaria de 1991–2020, con los días secos (numpy, method=linear); cada fuente con el suyo"
+  dias_sobre_p99: "días con lluvia mayor que el p99 de su fuente, estricto"
+semilla: null
+nota_semilla: "no hay semilla: el cálculo no tiene aleatoriedad"
