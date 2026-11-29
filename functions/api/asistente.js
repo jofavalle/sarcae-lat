@@ -25,11 +25,30 @@ const EMERGENCIA_FIJA =
 const EMERGENCIA_FIJA_ESTUDIANTE =
   `${EMERGENCIA_FIJA}\n3) Avisa a una persona adulta de la escuela.`;
 
-// Señales de un evento en curso, no de una pregunta sobre el tema: un falso positivo solo
-// devuelve la pauta segura, pero un falso negativo dejaría una emergencia al modelo.
+// Solo señales de algo que está pasando ahora, no palabras del tema: en una herramienta de
+// calor y agua, «golpe de calor», «evacuar el agua» o «plan de emergencia» son preguntas de
+// preparación, y mandar a llamar a emergencias por ellas sería un consejo equivocado. Lo que
+// no salta aquí llega al modelo, cuyas instrucciones limitan una emergencia a los dos pasos.
+// Los patrones se escriben sobre el texto en minúsculas y sin tildes. Las frases que deben
+// saltar y las que no están en tests/test_emergencias.py, que lee esta lista entre marcadores.
+// emergencias:inicio
+const EN_CURSO = [
+  "\\bse (le |les |nos )?(esta|estan) (metiendo|entrando|inundando|cayendo|quemando|derrumbando|ahogando)\\b",
+  "\\b(esta|estan|sigue|siguen) (temblando|sangrando|convulsionando|inconscientes?|atrapad[oa]s?)\\b",
+  "\\b(quebrada|rio|cauce|corriente|agua)\\b[^.?!]{0,25}\\b(esta|sigue|va) (creciendo|subiendo)\\b",
+  "\\b(le|les) (dio|dieron|esta dando) (un |una )?(desmayo|golpe|convulsion|ataque)\\b",
+  "\\bse (le |les |nos )?(desmayo|desmayaron|cayo|cayeron|golpeo|corto|electrocuto|ahogo|quemo|derrumbo)\\b",
+  "\\b(hay|sale|salen|saliendo) (mucho )?(humo|fuego|llamas)\\b|\\bhay un incendio\\b|\\bhuele a gas\\b",
+  "\\bno (respira|reacciona|despierta)\\b|\\bno (puede|pueden) respirar\\b",
+  "\\b(el agua )?(ya )?(nos|les|me) llega\\b|\\b(entra|entrando|metiendo) el agua\\b",
+  "\\bhay (un )?(sismo|terremoto|derrumbe|deslave)\\b|\\bemergencia (en curso|ahora)\\b|\\b(auxilio|socorro)\\b",
+];
+// emergencias:fin
+const RE_EMERGENCIA = new RegExp(EN_CURSO.map((p) => `(?:${p})`).join("|"));
+
 function esEmergencia(texto) {
   const t = texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  return /emergencia|urgencia|desmay|sangr|herid|accident|incendio|fuego|temblor|sismo|terremoto|inundan|inundaci|metiendo el agua|se mete el agua|entra el agua|creciend|desliz|derrumb|cayendo|se cayo|caid|golpe|ahog|convuls|electrocut|evacu/.test(t);
+  return RE_EMERGENCIA.test(t);
 }
 
 function json(contenido, status = 200, headers = {}) {
