@@ -33,14 +33,14 @@ def test_documentos_completos_y_verificacion_de_solo_lectura(copia, capsys):
             assert datos["limites"][-1]["id"] == "la-maqueta-muestra-volumenes-no-el-interior"
             assert "patio y por dónde" in datos["limites"][-1]["estudiante"]
         else:
-            assert len(datos["terminos"]) == 25
+            assert len(datos["terminos"]) == 26
             assert datos["terminos"][0]["termino"] == "celda"
             assert all(set(fila) == {"termino", "definicion"} for fila in datos["terminos"])
         datos["generado"]["utc"] = "2026-01-01T00:00:00Z"
         ruta.write_text(json.dumps(datos), encoding="utf-8")
     antes = {ruta: ruta.read_bytes() for ruta in destino.iterdir()}
     assert material.main(["--comprobar"]) == 0
-    assert capsys.readouterr().out.splitlines()[-1] == "6 límites y 25 términos, iguales a docs/material/"
+    assert capsys.readouterr().out.splitlines()[-1] == "6 límites y 26 términos, iguales a docs/material/"
     assert antes == {ruta: ruta.read_bytes() for ruta in destino.iterdir()}
 
 
