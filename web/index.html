@@ -25,8 +25,20 @@
 
   <header class="cabecera">
     <a class="marca" href="#inicio">
+      <!-- El logo: el sol (tunal, en náhuat) en greca escalonada, con rayos, y tres gotas de
+           lluvia al modo de los códices. El pie lo reutiliza con <use>. -->
+      <svg class="marca-logo" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <g id="logo">
+          <path class="logo-greca" d="M13.25 10.05h1.5v1.5h-3v-3h4.5v4.5h-4.5"/>
+          <circle class="logo-anillo" cx="14" cy="10.8" r="5"/>
+          <path class="logo-rayos" d="M7.4 10.8L5.2 10.8M8.3 7.5L6.4 6.4M10.7 5.1L9.6 3.2M14 4.2L14 2M17.3 5.1L18.4 3.2M19.7 7.5L21.6 6.4M20.6 10.8L22.8 10.8"/>
+          <circle class="logo-punto" cx="4.3" cy="8.2" r=".6"/><circle class="logo-punto" cx="6.9" cy="3.7" r=".6"/><circle class="logo-punto" cx="11.4" cy="1.1" r=".6"/><circle class="logo-punto" cx="16.6" cy="1.1" r=".6"/><circle class="logo-punto" cx="21.1" cy="3.7" r=".6"/><circle class="logo-punto" cx="23.7" cy="8.2" r=".6"/>
+          <path class="logo-gotas" d="M8.4 18.6C8.4 18.6 6.5 21 6.5 22.3a1.9 1.9 0 0 0 3.8 0C10.3 21 8.4 18.6 8.4 18.6zM14 20.2C14 20.2 12.1 22.6 12.1 23.9a1.9 1.9 0 0 0 3.8 0C15.9 22.6 14 20.2 14 20.2zM19.6 18.6C19.6 18.6 17.7 21 17.7 22.3a1.9 1.9 0 0 0 3.8 0C21.5 21 19.6 18.6 19.6 18.6z"/>
+          <circle class="logo-gota-punto" cx="8.4" cy="22.4" r=".55"/><circle class="logo-gota-punto" cx="14" cy="24" r=".55"/><circle class="logo-gota-punto" cx="19.6" cy="22.4" r=".55"/>
+        </g>
+      </svg>
       <span class="marca-nombre">SARCAE-LAT</span>
-      <span class="marca-lema">Calor y agua en la escuela</span>
+      <span class="marca-lema">Sistema de aprendizaje sobre riesgos de calor y agua en escuelas latinoamericanas</span>
     </a>
     <!-- Cada enlace abre una pestaña (js/pestanas.js): la que contiene su destino. -->
     <nav aria-label="Pestañas">
@@ -147,7 +159,7 @@
       <div class="mando">
         <div class="linea-tiempo">
           <div class="lectura-hora">
-            <label class="rotulo" for="hora">Hora del día</label>
+            <label class="rotulo" for="hora">Hora del sol</label>
             <p class="hora" id="hora-grande">10:00</p>
           </div>
           <div class="pista">
@@ -214,7 +226,7 @@
         </div>
         <div class="pie-mando">
           <p class="estado" id="sol-frase"></p>
-          <p class="leyenda" id="mandos-nota">La hora ya se puede mover. El día, la capa y la vista se activan con la maqueta y el mapa.</p>
+          <p class="leyenda" id="mandos-nota">La hora del sol ya se puede mover. El día, la capa y la vista se activan con la maqueta y el mapa.</p>
         </div>
       </div>
     </section>
@@ -302,7 +314,7 @@
   <footer class="pie">
     <div class="pie-rejilla">
       <div class="pie-proyecto">
-        <p class="marca-nombre">SARCAE-LAT</p>
+        <p class="marca-nombre"><svg class="marca-logo" width="20" height="20" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><use href="#logo"/></svg>SARCAE-LAT</p>
         <p>Del equipo Itzpapálotl, para el reto 10 de CoAfina 2026. Sirve para conversar sobre la preparación ante el calor y el agua; no es un pronóstico ni una evaluación oficial de riesgo.</p>
       </div>
       <div>
@@ -333,7 +345,9 @@
   </footer>
 
   <!-- La guía de la primera visita (js/guia.js): se abre sola una vez y con «Cómo se usa». -->
+  <!-- Cada paso con data-objetivo señala lo que explica: el primero de sus selectores que se vea. -->
   <dialog class="guia" id="guia" aria-labelledby="guia-titulo">
+    <span class="guia-senal" aria-hidden="true"></span>
     <form method="dialog" class="guia-caja">
       <div class="guia-cabeza">
         <p class="rotulo-acento" id="guia-titulo">Cómo se usa SARCAE-LAT</p>
@@ -344,17 +358,17 @@
         <p>SARCAE-LAT ayuda a estudiantes, docentes y dirección a conversar sobre qué revisar o preparar en la escuela ante el calor y el agua, con datos del clima de la zona, del relieve y de los edificios.</p>
         <p class="nota">No es un pronóstico ni una evaluación oficial de riesgo: trae preguntas para conversar.</p>
       </section>
-      <section class="guia-paso" data-paso hidden>
+      <section class="guia-paso" data-paso data-objetivo="#portada-globo" hidden>
         <h2>Elige una escuela</h2>
         <p>En la portada, pulsa una de las tres escuelas del globo, o «Ver el mapa 3D». Se abre su pestaña Explorar, con el mapa en 3D.</p>
         <p class="nota">La primera vez, el mapa descarga unos 470 KB.</p>
       </section>
-      <section class="guia-paso" data-paso hidden>
+      <section class="guia-paso" data-paso data-objetivo='.cabecera a[href="#explorar"]' hidden>
         <h2>Explora la maqueta y el mapa</h2>
         <p>Cambia entre la maqueta genérica, el mapa 2D y el 3D. Mueve la hora y el día para ver el sol y la sombra, y elige la capa: sombra, calor de superficie o agua de lluvia.</p>
         <p class="nota">«Pantalla completa» agranda la escena sin perder los mandos. Con Esc se vuelve.</p>
       </section>
-      <section class="guia-paso" data-paso hidden>
+      <section class="guia-paso" data-paso data-objetivo='.cabecera a[href="#recorrido"]' hidden>
         <h2>Conversa con el recorrido</h2>
         <p>Las paradas del recorrido llevan una pregunta cada una para la clase o la reunión. Elige para quién es el texto: estudiante, docente o dirección.</p>
         <p class="nota">El clima, el recorrido en texto, el asistente, el material para imprimir, el glosario y los límites están en las pestañas de arriba.</p>

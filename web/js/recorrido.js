@@ -164,8 +164,8 @@ export function iniciar(ctx) {
       ctx.cambiar({ episodio: Number(selector.value), capa: "agua", horaEpisodio: 0 });
     });
 
-    const bAnt = el("button", { type: "button", class: "boton", texto: "Hora anterior" });
-    const bSig = el("button", { type: "button", class: "boton", texto: "Hora siguiente" });
+    const bAnt = el("button", { type: "button", class: "boton", texto: "Hora anterior de la lluvia" });
+    const bSig = el("button", { type: "button", class: "boton", texto: "Hora siguiente de la lluvia" });
     const bPlay = el("button", { type: "button", class: "boton boton-accion", texto: "Reproducir" });
     const lectura = el("p", { class: "rotulo", "aria-live": "polite" });
     const lamina = el("div", { class: "lamina lluvia-lamina" });

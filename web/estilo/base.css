@@ -89,14 +89,23 @@ strong { font-weight: 600; }
   border-bottom: 1px solid var(--borde);
 }
 .marca { display: flex; align-items: center; gap: var(--e-3); color: var(--texto); text-decoration: none; }
-.marca::before {
-  content: ""; width: 22px; height: 22px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, var(--sol) 0 38%, transparent 40%),
-              linear-gradient(180deg, transparent 55%, var(--agua) 55%);
-  border: 1.5px solid var(--borde-fuerte);
-}
+/* El logo (index.html): el sol en greca escalonada (xicalcoliuhqui), con rayos y puntos, y tres
+   gotas de códice, con los colores de tokens.css. */
+.marca-logo { flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.logo-espiral { stroke: var(--sol); stroke-width: 1.5; }
+.logo-greca { stroke: var(--sol); stroke-width: 1; stroke-linecap: square; stroke-linejoin: miter; }
+.logo-anillo { stroke: var(--sol); stroke-width: 1.7; }
+.logo-rayos { stroke: var(--sol); stroke-width: 2.1; }
+.logo-punto { fill: var(--sol); }
+.logo-gotas { stroke: var(--agua); stroke-width: 1.6; }
+.logo-gota-punto { fill: var(--agua); }
 .marca-nombre { font-weight: 600; font-size: var(--t-medio); letter-spacing: 0.01em; }
-.marca-lema { font-size: var(--t-pequeno); color: var(--texto-2); }
+/* El lema es el nombre completo de la sigla: en dos líneas como mucho, junto al nombre. Por
+   debajo de 1320 px no cabe junto a las pestañas, y se queda la sigla. Ni la sigla ni «Cómo se
+   usa» se parten en dos líneas. */
+.marca-lema { max-width: 21rem; font-size: var(--t-nota); line-height: var(--interlineado-corto); color: var(--texto-2); }
+@media (max-width: 1320px) { .marca-lema { display: none; } }
+.marca-nombre, .cabecera > .boton { white-space: nowrap; }
 .cabecera nav { margin-left: auto; }
 .cabecera ul { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-6); }
 .cabecera nav a { font-size: var(--t-pequeno); color: var(--texto-2); text-decoration: none; padding: var(--e-1) 0; }
@@ -390,7 +399,7 @@ fieldset.celda .segmentado { clear: both; justify-self: start; }
 .pie-rejilla > div { display: grid; gap: var(--e-2); align-content: start; }
 .pie-titulo { font-size: var(--t-rotulo); font-weight: 600; color: var(--texto); }
 .pie ul { display: grid; gap: var(--e-1); }
-.pie .marca-nombre { color: var(--texto); }
+.pie .marca-nombre { display: flex; align-items: center; gap: var(--e-2); color: var(--texto); }
 .pie-boton { padding: 0; border: 0; background: none; color: var(--accion); font-size: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
 
 /* Pantallas medianas: todo en una columna, con la escena a todo el ancho. */
