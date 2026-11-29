@@ -1,6 +1,8 @@
 // El asistente (orden #73): pregunta a la Function de api/asistente y, si la IA no
 // responde, enseña las respuestas de reserva que escribió el equipo, que viven en
-// datos/comun/reserva.json y están siempre visibles como preguntas frecuentes.
+// datos/comun/reserva.json y están siempre visibles como preguntas frecuentes. Para docente
+// y dirección enseña además la demostración: tres preguntas de prevención con la respuesta
+// ya escrita, en datos/comun/demostracion.json.
 //
 // Punto de montaje: #preguntar, la sección con el formulario. Su CSS es
 // estilo/asistente.css.
@@ -64,8 +66,39 @@ export function iniciar(ctx) {
     return edad >= 18;
   };
 
+  // La demostración: tres preguntas de prevención con la respuesta ya escrita, solo para
+  // docente y dirección (#72). No llaman al modelo. Las preguntas están en el HTML, y
+  // datos/comun/demostracion.json se pide al pulsar la primera, para no cargar la primera
+  // pantalla. Al cambiar de escuela se recarga la página, así que la escuela no cambia aquí.
+  const demo = document.getElementById("preguntar-demostracion");
+  const ORIGEN_DEMO = {
+    equipo: "Respuesta de demostración, escrita por el equipo a partir de la ficha de la escuela.",
+    modelo: "Respuesta de demostración, grabada del modelo.",
+  };
+  let pedidaDemo = null;
+  demo?.addEventListener("click", async (e) => {
+    const b = e.target.closest("button[data-demo]");
+    if (!b) return;
+    pedidaDemo ??= fetch(url("datos/comun/demostracion.json"))
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+    const datos = await pedidaDemo;
+    if (!datos) pedidaDemo = null;
+    const p = datos?.prompts?.find((x) => x.id === b.dataset.demo);
+    const r = p?.respuestas?.[ctx.estado.escuela];
+    entrada.value = p?.pregunta ?? b.textContent;
+    if (!r) {
+      mostrarReserva();
+      return;
+    }
+    estado.textContent = ORIGEN_DEMO[r.origen] ?? ORIGEN_DEMO.equipo;
+    estado.classList.remove("hueco");
+    respuesta.textContent = r.texto;
+  });
+
   const pintarPorRegistro = () => {
     const estudiante = ctx.estado.registro === "estudiante";
+    if (demo) demo.hidden = estudiante;
     filaAdulto.hidden = estudiante;
     notaAdulto.hidden = estudiante;
     notaEstudiante.hidden = !estudiante;

@@ -1,6 +1,13 @@
 /* Estilo de web/js/asistente.js (orden #73). Todo valor sale de tokens.css. */
 
 .frecuentes { margin-block-end: var(--e-4); }
+/* La demostración: tres preguntas en botones de ancho completo, con el texto a la izquierda. */
+.aviso-demo { margin-block-end: var(--e-3); }
+.demostracion { margin-block-end: var(--e-4); }
+.demo-prompt {
+  display: flex; width: 100%; justify-content: flex-start; text-align: start;
+  margin-block-end: var(--e-2); font-size: var(--t-nota);
+}
 .frecuentes-titulo { font-size: var(--t-nota); font-weight: 600; color: var(--texto-2); margin: 0 0 var(--e-2); }
 .frecuente { border-block-end: 1px solid var(--borde); }
 .frecuente summary { cursor: pointer; padding: var(--e-2) 0; font-size: var(--t-cuerpo); }

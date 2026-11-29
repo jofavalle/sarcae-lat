@@ -41,6 +41,12 @@ def test_hay_tres_preguntas_con_respuesta_en_cada_escuela():
         assert set(p["respuestas"]) == slugs, p["id"]
 
 
+def test_los_botones_de_la_pagina_son_las_preguntas_del_archivo():
+    html = (DATOS.parent / "index.html").read_text(encoding="utf-8")
+    botones = re.findall(r'<button[^>]*data-demo="([^"]+)"[^>]*>([^<]+)</button>', html)
+    assert botones == [(p["id"], p["pregunta"]) for p in _demo()["prompts"]]
+
+
 def test_la_evacuacion_responde_lo_mismo_que_la_caja_de_texto():
     p = _por_id()["evacuacion"]
     assert ruta(p["pregunta"]) == "interiores"
