@@ -10,7 +10,7 @@ del recorrido, #131), con una maqueta para conversar y un asistente que responde
 - **Demo:** https://sarcae-lat.pages.dev/, en Cloudflare Pages, con el asistente.
 - **Reserva:** https://jofavalle.github.io/sarcae-lat/, en GitHub Pages. Es la misma página, sin
   el asistente, que necesita la Function de Cloudflare.
-- **Video:** el enlace llega con la orden del video (#81).
+- **Video:** (https://youtu.be/Dbjsqb6diPM).
 
 ## Cómo cumple el reto
 
