@@ -2,10 +2,10 @@
    #127. Todo valor sale de tokens.css: el acento marca lo que se puede pulsar (los países y las
    escuelas), y el sol, las marcas de las escuelas. */
 
-/* La portada: el texto a la izquierda y el globo a la derecha, del alto de la pantalla bajo la
-   cabecera. */
+/* La portada: el texto a la izquierda, alineado con la marca de la cabecera, y el globo a la
+   derecha, del alto de la pantalla bajo la cabecera. El texto se lleva algo más de la mitad. */
 .portada {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   min-height: max(34rem, calc(100dvh - var(--arriba, 5rem)));
   background: var(--halo), var(--fondo-escena);
   border-bottom: 1px solid var(--borde);
@@ -14,8 +14,8 @@
 .portada-texto {
   position: relative; z-index: 1;
   display: grid; align-content: center; gap: var(--e-3);
-  max-width: 38rem; justify-self: end;
-  padding: var(--e-6) var(--e-6) var(--e-6) clamp(var(--e-6), 5vw, var(--e-16));
+  width: 100%; max-width: 46rem; justify-self: start;
+  padding: var(--e-6) var(--e-8);
 }
 /* El titular, en dos líneas como mucho: entre el título de sección y 1,25 veces el de portada,
    para que la imagen y el botón quepan en la pantalla. */
@@ -136,3 +136,22 @@
 .guia-paso .nota { color: var(--texto-2); }
 .guia-acciones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-2); }
 .guia-pasar { display: flex; gap: var(--e-2); }
+
+/* La guía junto a lo que señala (orden #134): guia.js le pone left, top, data-lado y --flecha.
+   El velo pasa a .guia-senal, que recorta lo señalado y lo rodea con el acento. */
+.guia-senal { display: none; }
+.guia.situada { inset: auto; margin: 0; overflow: visible; }
+.guia.situada::backdrop { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.guia.situada .guia-senal {
+  display: block; position: fixed; z-index: -1; pointer-events: none;
+  border-radius: var(--radio-2);
+  box-shadow: 0 0 0 2px var(--accion), 0 0 0 100vmax color-mix(in srgb, var(--fondo) 70%, transparent);
+}
+.guia[data-lado]::before {
+  content: ""; position: absolute; width: 14px; height: 14px;
+  background: var(--superficie-solida); border: 1px solid var(--borde-fuerte);
+}
+.guia[data-lado="abajo"]::before { top: -8px; left: calc(var(--flecha) - 7px); transform: rotate(45deg); border-right: 0; border-bottom: 0; }
+.guia[data-lado="arriba"]::before { bottom: -8px; left: calc(var(--flecha) - 7px); transform: rotate(45deg); border-left: 0; border-top: 0; }
+.guia[data-lado="izquierda"]::before { right: -8px; top: calc(var(--flecha) - 7px); transform: rotate(45deg); border-left: 0; border-bottom: 0; }
+.guia[data-lado="derecha"]::before { left: -8px; top: calc(var(--flecha) - 7px); transform: rotate(45deg); border-right: 0; border-top: 0; }

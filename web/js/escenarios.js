@@ -320,7 +320,7 @@ export function crear({ ctx, esquema, punto }) {
         lecturas = { boton, selector, hora, entrada: partes[0], lectura: html("p", { class: "rotulo", "aria-live": "polite" }), volumen: html("p", { class: "nota" }) };
         partes.push(
           html("div", { class: "campo" }, html("label", { class: "rotulo", for: "escenario-episodio", texto: "Episodio" }), selector),
-          html("div", { class: "campo" }, html("label", { class: "rotulo", for: "escenario-hora", texto: "Hora del episodio" }), hora),
+          html("div", { class: "campo" }, html("label", { class: "rotulo", for: "escenario-hora", texto: "Hora de la lluvia" }), hora),
           html("div", { class: "escenario-acciones" }, boton), lecturas.lectura, lecturas.volumen,
           html("p", { class: "nota", texto: "El volumen es el área de los techos en planta por los milímetros de la hora: no es un caudal ni una profundidad. Que el canal se llene y solo se cruce por la losa es lo que el equipo ha visto cuando llueve fuerte." }));
       }

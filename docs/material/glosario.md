@@ -27,4 +27,5 @@ alfabético.
 - **relieve**: la forma del terreno, con sus subidas, bajadas y llanos. En la maqueta digital sale del modelo de elevación.
 - **temperatura de superficie**: lo calientes que están techos, calles y suelos, medido por satélite en cuadros de 100 m. Al sol puede ser mucho más alta que la del aire.
 - **temperatura del aire**: la que marca un termómetro a la sombra, a unos 2 m del suelo. Es la que da ERA5; el calor que se siente depende además de la humedad.
+- **umbral de lluvia muy fuerte**: el percentil 99 de la lluvia diaria de 1961 a 1990: solo se superó el 1 % de los días, y por eso da unos 3,7 días al año en las tres escuelas.
 - **volumen**: la forma exterior de un edificio vista como un bloque, con su contorno, su altura y su techo, sin nada de lo que hay dentro.
