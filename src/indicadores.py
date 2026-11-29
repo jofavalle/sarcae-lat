@@ -42,6 +42,7 @@ RECIENTE = (1996, 2025)
 SERIE = (1940, 2025)
 DIAS_BASE_P99 = 10957
 N_EPISODIOS = 3
+N_DIAS_CALOR = 3
 HORARIO = "de lunes a viernes, de 07:00 a 17:00 hora local, con las 17:00 fuera"
 FORMULA = "T_local = T_ERA5 − Γ·(z_escuela − z_celda)"
 LIMITES = ["no-es-un-pronostico-ni-una-evaluacion-oficial-de-riesgo",
@@ -171,6 +172,32 @@ def episodios(serie: pd.DataFrame, huso: int, correccion: float, diaria: pd.Seri
     return lista
 
 
+def dias_calor(serie: pd.DataFrame, huso: int, correccion: float,
+               periodo: tuple = RECIENTE, n: int = N_DIAS_CALOR) -> list:
+    """Los `n` días de clase del periodo con la temperatura media más alta en horario escolar.
+
+    El horario es el de `horas_calor`: de lunes a viernes, de las 07:00 a las 16:00 locales
+    incluidas, y solo cuentan los días con sus diez horas. La media es la de esas diez horas,
+    con la corrección por altura. A igual media, va primero el día más antiguo (orden #139).
+
+    Cada día lleva su fecha, su media, las horas de clase por encima del umbral y sus 24
+    temperaturas, como `episodios`: la posición i es el instante de las i+1 locales.
+    """
+    local = pd.DatetimeIndex(hora_local(serie["time"], huso))
+    c = pd.Series(serie["t2m"].to_numpy() - K0 + correccion, index=local)
+    escolar = c[(local.day_of_week < 5) & (local.hour >= HORA_INICIO) & (local.hour < HORA_FIN)]
+    grupos = escolar.groupby(escolar.index.normalize())
+    medias = grupos.mean()[grupos.size() == HORA_FIN - HORA_INICIO]
+    orden = sorted(en_periodo(medias, periodo).items(), key=lambda par: (-par[1], par[0]))[:n]
+    lista = []
+    for dia, m in orden:
+        horas = pd.date_range(dia + pd.Timedelta(hours=1), periods=24, freq="h")
+        clase = escolar[escolar.index.normalize() == dia]
+        lista.append({"fecha": dia, "media": float(m), "horas_sobre": int((clase > UMBRAL_C).sum()),
+                      "temperatura": c.reindex(horas).tolist()})
+    return lista
+
+
 def zona_diseno(altitud: float, iso_pais: str):
     """(zona, desde, hasta, referencia) de la altitud en su país, o None si no tiene tabla."""
     tabla = ZONAS_DISENO.get(iso_pais)
@@ -205,6 +232,7 @@ def calcular(serie: pd.DataFrame, huso: int, z_escuela: float, z_celda: float) -
         "dias_base": int(len(en_periodo(diaria, REFERENCIA))),
         "empates_p99": int((en_periodo(diaria, REFERENCIA) == umbral).sum()),
         "episodios": episodios(serie, huso, k, diaria, umbral),
+        "dias_calor": dias_calor(serie, huso, k),
     }
 
 
@@ -253,6 +281,16 @@ def documento_clima(slug: str, ind: dict, z_escuela: float, z_celda: float) -> d
                        "lluvia": [_r1(v) for v in e["lluvia"]],
                        "temperatura": [_r1(v) for v in e["temperatura"]]}
                       for e in ind["episodios"]],
+        },
+        "dias_calor": {
+            "unidades": {"temperatura": "°C"},
+            "umbral": {"valor": int(UMBRAL_C), "unidad": "°C"},
+            "horario": HORARIO,
+            "lista": [{"fecha": d["fecha"].strftime("%Y-%m-%d"),
+                       "media": _r1(d["media"]),
+                       "horas_sobre": d["horas_sobre"],
+                       "temperatura": [_r1(v) for v in d["temperatura"]]}
+                      for d in ind["dias_calor"]],
         },
         "limites": list(LIMITES),
     }
@@ -343,6 +381,8 @@ def resumen(escuela: dict, clima: dict, ind: dict) -> list:
         f"{ll['dias_1996_2025']} en 1996–2025",
         "episodios: " + ", ".join(f"{e['fecha']} ({e['lluvia_total']} mm)"
                                   for e in clima["episodios"]["lista"]),
+        "días de más calor: " + ", ".join(f"{d['fecha']} ({d['media']} °C de media en clase)"
+                                          for d in clima["dias_calor"]["lista"]),
     ]
     return lineas
 

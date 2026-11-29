@@ -591,6 +591,47 @@ def validar_clima(e, d, slug, ejemplo, contexto):
             for j, v in enumerate(lista(e, x, "temperatura", ri, n=24) or []):
                 valor_numerico(e, v, f"{ri}.temperatura[{j}]", -30, 50, decimales=1)
 
+    # Los días de más calor (orden #139), si están: tres días de clase de 1996 a 2025, de más
+    # calor a menos, con la media de sus diez horas de clase, que son las posiciones 6 a 15.
+    if "dias_calor" in d:
+        dc = objeto(e, d, "dias_calor", "")
+        if dc is not None:
+            u = objeto(e, dc, "unidades", "dias_calor")
+            if u is not None:
+                igual(e, u, "temperatura", "dias_calor.unidades", "°C")
+            um = objeto(e, dc, "umbral", "dias_calor")
+            if um is not None:
+                numero(e, um, "valor", "dias_calor.umbral", 0, 50)
+                igual(e, um, "unidad", "dias_calor.umbral", "°C")
+            texto(e, dc, "horario", "dias_calor")
+            previo, vistas = None, set()
+            for i, x in enumerate(lista(e, dc, "lista", "dias_calor", n=3) or []):
+                ri = f"dias_calor.lista[{i}]"
+                if not isinstance(x, dict):
+                    e(ri, "no es un objeto")
+                    continue
+                f = fecha(e, x, "fecha", ri)
+                if f is not None:
+                    if not RECIENTE[0] <= f.year <= RECIENTE[1]:
+                        e(ri + ".fecha", f"{f} no está en {RECIENTE[0]} a {RECIENTE[1]}")
+                    if f.weekday() > 4:
+                        e(ri + ".fecha", f"{f} no es un día de lunes a viernes")
+                    if f in vistas:
+                        e(ri + ".fecha", f"{f} se repite")
+                    vistas.add(f)
+                m = numero(e, x, "media", ri, -30, 50, decimales=1)
+                if m is not None and previo is not None and m > previo:
+                    e(ri + ".media", "los días van de más calor a menos")
+                previo = m if m is not None else previo
+                numero(e, x, "horas_sobre", ri, 0, 10, entero=True)
+                temps = lista(e, x, "temperatura", ri, n=24) or []
+                buenas = [valor_numerico(e, v, f"{ri}.temperatura[{j}]", -30, 50, decimales=1)
+                          for j, v in enumerate(temps)]
+                if m is not None and len(buenas) == 24 and None not in buenas[6:16]:
+                    clase = sum(buenas[6:16]) / 10
+                    if abs(clase - m) > 0.1 + EPS:
+                        e(ri + ".media", f"es {m}, y las horas de clase dan {clase:.2f}")
+
     lims = lista(e, d, "limites", "", minimo=1)
     ids = contexto.get("limites")
     for i, lim in enumerate(lims or []):
