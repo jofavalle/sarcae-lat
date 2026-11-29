@@ -9,7 +9,7 @@ equipo: un cambio en ella se propone por PR, como cualquier otro. Lo de cada uno
 ## Comandos
 
 - Entorno: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
-- Entrenar: <PENDIENTE: el comando de ejecucion, cuando el proyecto tenga uno (nacido 2026-11-27)>
+- Regenerar los datos: `python -m src.generar --todas --comprobar`
 - Verificar: `python3 .github/higiene.py`
 - Higiene del repositorio: `python3 .github/higiene.py` (en Windows, `py .github/higiene.py`).
   Corre también en CI en cada push y en cada PR.
