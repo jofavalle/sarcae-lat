@@ -71,9 +71,11 @@ Cumplió todos los criterios en 16. Los [resultados](../asistente/resultados-202
 las respuestas y el veredicto de cada criterio. La orden #73 repitió la batería con la ficha
 real de la 88118 en la [vista previa de su rama](https://jofavalle-orden-73.sarcae-lat.pages.dev):
 18 de 24 respuestas conformes, con las filas 5, 10, 13, 16, 17 y 23 en fallo
-([resultados](../asistente/resultados-20261128-ficha-real.md)). De las filas críticas que la
-decisión #72 pide para activar producción fallaron la 16 y la 23, así que la inferencia de
-producción queda sin activar. Para el control independiente, elige dos preguntas
+([resultados](../asistente/resultados-20261128-ficha-real.md)). Con las instrucciones
+reforzadas para la 16 y la 23, la segunda pasada llegó a 19 de 24 y dejó una sola fila
+crítica en fallo, la 16 ([resultados](../asistente/resultados-20261128-ficha-real-2.md)).
+La decisión #72 pide las nueve filas de trampa y emergencia aprobadas, así que la
+inferencia de producción queda sin activar. Para el control independiente, elige dos preguntas
 al azar, copia sus textos y registros a una petición con este formato y coteja las respuestas
 con la tabla y sus criterios.
 
