@@ -41,7 +41,26 @@
 .maqueta-svg .tronco { stroke: var(--tronco); stroke-width: 0.7; stroke-linecap: round; }
 .maqueta-svg .copa { fill: var(--copa); stroke: color-mix(in oklab, var(--copa) 70%, var(--fondo)); stroke-width: 0.15; }
 .maqueta-svg .copa-luz { fill: var(--copa-luz); }
-/* Los materiales (orden #127): mezclas de los tokens, sin colores nuevos. */
+/* Los materiales (orden #127): mezclas de los tokens, sin colores nuevos. Las superficies de la
+   escuela tipo de la #133 se pintan con var(--<rol>): grama, tierra y concreto. */
+.maqueta-svg {
+  --grama: color-mix(in oklab, var(--copa) 52%, var(--suelo));
+  --tierra: color-mix(in oklab, var(--tronco) 62%, var(--suelo));
+  --concreto: color-mix(in oklab, var(--patio) 62%, var(--techo));
+}
+/* La maqueta de arquitecto (#133, js/maqueta-dibujo.js): celosías, entrepiso, baranda,
+   cumbrera, canal, losa y el corte del muro de delante. */
+.maqueta-svg { --muro-corte: color-mix(in oklab, var(--muro-oscuro) 70%, var(--fondo)); }
+.maqueta-svg .celosia { fill: var(--techo-lado); fill-opacity: 0.55; }
+.maqueta-svg .entrepiso { fill: var(--muro-oscuro); fill-opacity: 0.7; }
+.maqueta-svg .baranda { fill: var(--muro-claro); fill-opacity: 0.35; stroke: var(--muro-oscuro); stroke-width: 0.06; }
+.maqueta-svg .pasamanos { fill: none; stroke: var(--muro-oscuro); stroke-width: 0.12; }
+.maqueta-svg .cumbrera { fill: none; stroke: var(--techo-lado); stroke-width: 0.14; }
+.maqueta-svg .canto { fill: var(--techo-lado); }
+.maqueta-svg .canal-fondo { fill: color-mix(in oklab, var(--patio) 55%, var(--fondo)); }
+.maqueta-svg .canal-pared { fill: color-mix(in oklab, var(--concreto) 70%, var(--fondo)); }
+.maqueta-svg .canal-agua { fill: var(--agua); fill-opacity: 0.7; }
+.maqueta-girar { position: absolute; bottom: 0; left: 0; z-index: 1; font-size: var(--t-pequeno); }
 .maqueta-svg .pasto { fill: color-mix(in oklab, var(--copa) 38%, var(--suelo)); }
 .maqueta-svg .pasto-trazo { fill: none; stroke: color-mix(in oklab, var(--copa-luz) 45%, var(--suelo)); stroke-width: 0.12; stroke-linecap: round; }
 .maqueta-svg .acera { fill: color-mix(in oklab, var(--patio) 70%, var(--muro-oscuro)); }

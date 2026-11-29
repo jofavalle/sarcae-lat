@@ -1,9 +1,10 @@
-// La maqueta genérica (orden #65): una escuela tipo en SVG isométrico, con el sol y las
+// La maqueta genérica (órdenes #65 y #133): una escuela tipo en SVG isométrico, con el sol y las
 // sombras del día y la hora elegidos en la latitud de la escuela seleccionada, y la tabla de
 // la sombra del patio, y dos rutas de evacuación hipotéticas que se comparan sin recomendar
 // ninguna. Es la escena del prototipo de web/direcciones/maqueta.js (PR #35),
 // portada a este módulo. Nunca representa una escuela concreta (docs/PLAN.md, sección 7): los
-// volúmenes son los de comun/maqueta-generica.json, y de la escuela elegida solo se toma el sol.
+// volúmenes son los de comun/maqueta-generica.json, con la forma de conjunto de una escuela de
+// San Pablo Tacachico generalizada (#133), y de la escuela elegida solo se toma el sol.
 //
 // Punto de montaje: #maqueta, dentro de .lienzo, y #maqueta-notas, en la columna lateral de
 // Explorar, para la leyenda y las tablas (orden #127). Activa los mandos del día y de la capa,
@@ -18,10 +19,10 @@ import { posicionSol } from "./sol.js";
 
 const RAD = Math.PI / 180;
 const SVG = "http://www.w3.org/2000/svg";
-const GROSOR_TECHO = 0.25;
+export const GROSOR_TECHO = 0.25;
 // Con el sol a menos de 2° no se dibujan sombras: serían más largas que el terreno, y en las
 // rutas no se cuentan metros al sol.
-const SOL_MINIMO = 2;
+export const SOL_MINIMO = 2;
 const HORAS_TABLA = [7, 10, 12, 15];
 const ROTULO = "Maqueta genérica: no es la escuela";
 // La pregunta de la #23, literal.
@@ -96,11 +97,23 @@ function dentroConvexo(poli, x, y) {
   return true;
 }
 
+// La cumbrera de un techo a dos aguas, con su alero: por el centro del eje largo.
+function cumbrera(o, a) {
+  if (o.x1 - o.x0 >= o.y1 - o.y0) {
+    const y = (o.y0 + o.y1) / 2;
+    return [[o.x0 - a, y], [o.x1 + a, y]];
+  }
+  const x = (o.x0 + o.x1) / 2;
+  return [[x, o.y0 - a], [x, o.y1 + a]];
+}
+
 /**
- * Las sombras en el suelo, en metros: polígonos convexos para los volúmenes con su alero y
- * para las cubiertas, y círculos para las copas de los árboles. Con el sol en el cenit, cada
- * sombra es la planta del volumen con su alero. El acimut se mide desde el norte en el
- * sentido de las agujas del reloj, así que la sombra va hacia el lado contrario del sol.
+ * Las sombras en el suelo, en metros: polígonos convexos para los volúmenes con su alero, para
+ * las cubiertas y para las escaleras, y círculos para las copas de los árboles. Con el sol en el
+ * cenit, cada sombra es la planta del volumen con su alero. Un techo a dos aguas proyecta su
+ * borde desde la altura del borde y su cumbrera desde la de la cumbrera (#133). El acimut se
+ * mide desde el norte en el sentido de las agujas del reloj, así que la sombra va hacia el lado
+ * contrario del sol.
  */
 export function sombras(esquema, sol) {
   if (sol.altura <= SOL_MINIMO) return { poligonos: [], circulos: [] };
@@ -108,16 +121,27 @@ export function sombras(esquema, sol) {
   const dx = -Math.sin(sol.acimut * RAD) * k;
   const dy = -Math.cos(sol.acimut * RAD) * k;
   const poligonos = [];
+  const mover = (pts, h) => pts.map(([x, y]) => [x + dx * h, y + dy * h]);
+  // El techo, plano o a dos aguas, de un volumen o de una cubierta, con su alero.
+  const techo = (o, a) => {
+    const dos = o.forma === "dos-aguas";
+    const borde = (dos ? o.altura - (o.caida ?? 1) : o.altura) + GROSOR_TECHO;
+    const planta = rect(o.x0 - a, o.y0 - a, o.x1 + a, o.y1 + a, 0).map(([x, y]) => [x, y]);
+    return mover(planta, borde).concat(dos ? mover(cumbrera(o, a), o.altura + GROSOR_TECHO) : []);
+  };
   for (const v of esquema.volumenes) {
-    const h = v.altura + GROSOR_TECHO;
-    const a = v.alero;
     const base = rect(v.x0, v.y0, v.x1, v.y1, 0).map(([x, y]) => [x, y]);
-    const techo = rect(v.x0 - a, v.y0 - a, v.x1 + a, v.y1 + a, 0).map(([x, y]) => [x + dx * h, y + dy * h]);
-    poligonos.push(envolvente(base.concat(techo)));
+    poligonos.push(envolvente(base.concat(techo(v, v.alero))));
   }
-  for (const c of esquema.cubiertas) {
-    const h = c.altura + GROSOR_TECHO;
-    poligonos.push(rect(c.x0, c.y0, c.x1, c.y1, 0).map(([x, y]) => [x + dx * h, y + dy * h]));
+  for (const c of esquema.cubiertas) poligonos.push(envolvente(techo(c, 0)));
+  // La escalera: su planta y su arista más alta, la del lado al que sube.
+  for (const e of esquema.escaleras ?? []) {
+    const base = rect(e.x0, e.y0, e.x1, e.y1, 0).map(([x, y]) => [x, y]);
+    const arista = {
+      sur: [[e.x0, e.y0], [e.x1, e.y0]], norte: [[e.x0, e.y1], [e.x1, e.y1]],
+      oeste: [[e.x0, e.y0], [e.x0, e.y1]], este: [[e.x1, e.y0], [e.x1, e.y1]],
+    }[e.sube_hacia ?? "sur"];
+    poligonos.push(envolvente(base.concat(mover(arista, e.altura))));
   }
   const circulos = esquema.arboles.map((t) => ({
     x: t.x + dx * (t.altura - t.radio * 0.6),
@@ -204,11 +228,31 @@ function momento(esquema, punto, dia, hora) {
 
 // El dibujo
 
-// Proyección isométrica vista desde el suroeste: el noreste queda al fondo. p, puntos y el se
-// exportan para ./escenarios.js, que dibuja las situaciones en la misma proyección.
+// Proyección isométrica desde el noreste o desde el suroeste (#133): en los ejes de la vista,
+// quien mira queda siempre al suroeste. Por defecto, desde el noreste, que mira dentro de la C
+// por su abertura y deja ver la escalera, el canal con su losa y las dos rutas. Solo se usan
+// esas dos de las cuatro diagonales: la lluvia de ./escenarios.js reparte sus gotas entre dos
+// esquinas del terreno que solo abarcan la escena vista desde ellas. p, puntos y el se exportan
+// para ./escenarios.js y ./maqueta-dibujo.js, que dibujan en la misma proyección.
 const C30 = Math.cos(30 * RAD);
+export const VISTAS = ["el suroeste", "el noroeste", "el noreste", "el sureste"];
+let vista = 2;
+export const vistaActual = () => vista;
+export function ponerVista(k) {
+  vista = ((k % 4) + 4) % 4;
+}
+/** Un punto del suelo, en metros, en los ejes de la vista: quien mira queda al suroeste. */
+export function aVista(x, y) {
+  return [[x, y], [-y, x], [-x, -y], [y, -x]][vista];
+}
+/** Si una cara con esa normal horizontal mira a quien ve la maqueta. */
+export function deFrente(nx, ny) {
+  const [vx, vy] = aVista(nx, ny);
+  return vx + vy < -1e-9;
+}
 export function p(x, y, z = 0) {
-  return [(x - y) * C30, -((x + y) * 0.5 + z)];
+  const [vx, vy] = aVista(x, y);
+  return [(vx - vy) * C30, -((vx + vy) * 0.5 + z)];
 }
 export function puntos(lista) {
   return lista.map(([x, y, z]) => p(x, y, z).map((v) => v.toFixed(2)).join(",")).join(" ");
@@ -231,258 +275,13 @@ function html(nombre, attrs = {}, ...hijos) {
   return n;
 }
 
-// Luz difusa de una cara según el sol: 0 de espaldas, 1 de frente.
-function luz(normal, sol) {
-  if (sol.altura <= 0) return 0.15;
-  const ce = Math.cos(sol.altura * RAD);
-  const s = [Math.sin(sol.acimut * RAD) * ce, Math.cos(sol.acimut * RAD) * ce, Math.sin(sol.altura * RAD)];
-  const d = normal[0] * s[0] + normal[1] * s[1] + normal[2] * s[2];
-  return 0.25 + 0.75 * Math.max(0, d);
-}
-function tono(claro, oscuro, f) {
-  return `color-mix(in oklab, var(${claro}) ${Math.round(f * 100)}%, var(${oscuro}))`;
-}
-
-// Alto del zócalo y de la banda en sombra bajo el alero, en metros (orden #127).
-const ZOCALO = 0.4;
-const BAJO_ALERO = 0.6;
-
-function caja(g, x0, y0, x1, y1, z0, z1, sol, rellenoSup, detalle = false) {
-  // Caras visibles desde el suroeste: sur, oeste y la de arriba. Con detalle, los pabellones
-  // llevan zócalo y la banda que deja en sombra el alero, sin puertas ni ventanas: la maqueta
-  // enseña volúmenes (docs/PLAN.md, sección 7).
-  const caras = [
-    [(a, b) => [[x0, y0, a], [x1, y0, a], [x1, y0, b], [x0, y0, b]], [0, -1, 0]],
-    [(a, b) => [[x0, y0, a], [x0, y1, a], [x0, y1, b], [x0, y0, b]], [-1, 0, 0]],
-  ];
-  for (const [cara, normal] of caras) {
-    el("polygon", { points: puntos(cara(z0, z1)), style: `fill:${tono("--muro-claro", "--muro-oscuro", luz(normal, sol))}` }, g);
-    if (detalle) {
-      el("polygon", { points: puntos(cara(z0, z0 + ZOCALO)), class: "zocalo" }, g);
-      el("polygon", { points: puntos(cara(z1 - BAJO_ALERO, z1)), class: "bajo-alero" }, g);
-    }
-  }
-  if (rellenoSup) el("polygon", { points: puntos(rect(x0, y0, x1, y1, z1)), style: `fill:${rellenoSup}` }, g);
-}
-
-function losa(g, x0, y0, x1, y1, z, material, sol) {
-  const z1 = z + GROSOR_TECHO;
-  const claro = material === "losa" ? "--techo" : "--techo-lamina";
-  const lado = tono(claro, "--techo-lado", 0.35 + 0.4 * luz([0, -1, 0], sol));
-  el("polygon", { points: puntos([[x0, y0, z], [x1, y0, z], [x1, y0, z1], [x0, y0, z1]]), style: `fill:${lado}` }, g);
-  el("polygon", { points: puntos([[x0, y0, z], [x0, y1, z], [x0, y1, z1], [x0, y0, z1]]), style: `fill:${lado}` }, g);
-  el("polygon", {
-    points: puntos(rect(x0, y0, x1, y1, z1)),
-    style: `fill:${tono(claro, "--techo-lado", 0.45 + 0.55 * luz([0, 0, 1], sol))}`,
-  }, g);
-  if (material === "losa") {
-    // El pretil: un borde que se levanta sobre la losa.
-    el("polygon", { points: puntos(rect(x0 + 0.25, y0 + 0.25, x1 - 0.25, y1 - 0.25, z1)), class: "pretil" }, g);
-    return;
-  }
-  // Las ondas de la lámina, cada medio metro, en el sentido de la pendiente.
-  let d = "";
-  for (let x = x0 + 0.25; x < x1; x += 0.5) {
-    const [ax, ay] = p(x, y0, z1);
-    const [bx, by] = p(x, y1, z1);
-    d += `M${ax.toFixed(2)} ${ay.toFixed(2)}L${bx.toFixed(2)} ${by.toFixed(2)}`;
-  }
-  el("path", { d, class: "ondas" }, g);
-}
-
-// Un árbol: el tronco y una copa de tres esferas, con el brillo del lado del sol.
-function arbol(g, t, sol) {
-  const r = t.radio;
-  const zc = t.altura - r * 0.6;
-  const [tx, ty] = p(t.x, t.y, 0);
-  const [cx, cy] = p(t.x, t.y, zc);
-  el("line", { x1: tx.toFixed(2), y1: ty.toFixed(2), x2: cx.toFixed(2), y2: cy.toFixed(2), class: "tronco" }, g);
-  for (const [dx, dy, dz, k] of [[-0.45, 0.2, -0.15, 0.72], [0.4, -0.1, -0.25, 0.7], [0, 0, 0.3, 0.82]]) {
-    const [x, y] = p(t.x + dx * r, t.y + dy * r, zc + dz * r);
-    el("circle", { cx: x.toFixed(2), cy: y.toFixed(2), r: (r * k).toFixed(2), class: "copa" }, g);
-  }
-  if (sol.altura > 0) {
-    const [x, y] = p(t.x + Math.sin(sol.acimut * RAD) * r * 0.35, t.y + Math.cos(sol.acimut * RAD) * r * 0.35, zc + r * 0.4);
-    el("circle", { cx: x.toFixed(2), cy: y.toFixed(2), r: (r * 0.45).toFixed(2), class: "copa-luz",
-      style: `opacity:${(0.25 + 0.5 * Math.sin(sol.altura * RAD)).toFixed(2)}` }, g);
-  }
-}
-
-// Un polígono de n lados que aproxima un círculo en el suelo.
-const circuloSuelo = (cx, cy, r, n = 24) => Array.from({ length: n }, (_, i) =>
-  [cx + r * Math.cos((2 * Math.PI * i) / n), cy + r * Math.sin((2 * Math.PI * i) / n), 0]);
-
-/**
- * Dibuja la escena en el <svg> dado, sin tocar su <title> ni su <desc>. `escenario` es la
- * situación elegida (./escenarios.js), con tres ganchos opcionales: suelo(g), sobre el suelo y
- * debajo de las sombras; techo(g, volumen), sobre cada techo, en su orden de profundidad; y
- * encima(g), sobre la escena y debajo de los rótulos.
- */
-function dibujar(svg, esquema, { sol, s, capa, escenario }) {
-  for (const n of [...svg.children]) if (n.localName !== "title" && n.localName !== "desc") n.remove();
-  const T = esquema.terreno;
-  const esp = T.espesor;
-
-  const defs = el("defs", {}, svg);
-  const flecha = el("marker", { id: "mq-flecha-agua", viewBox: "0 0 10 10", refX: 6, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, defs);
-  el("path", { d: "M0,0 L10,5 L0,10 z", class: "flecha" }, flecha);
-  const recorte = el("clipPath", { id: "mq-recorte-terreno" }, defs);
-  el("polygon", { points: puntos(rect(T.x0, T.y0, T.x1, T.y1, 0)) }, recorte);
-  // La textura del pasto, las sombras suaves y la luz de la hora.
-  const pasto = el("pattern", { id: "mq-pasto", patternUnits: "userSpaceOnUse", width: 2.4, height: 1.6 }, defs);
-  el("path", { d: "M.2 .7l.25-.45M1.1 1.4l.2-.4M1.8.6l.25-.45M.7 1.5l.15-.35M1.5 1.1l.18-.3", class: "pasto-trazo" }, pasto);
-  const suave = el("filter", { id: "mq-suave", x: "-5%", y: "-5%", width: "110%", height: "110%" }, defs);
-  el("feGaussianBlur", { stdDeviation: 0.3 }, suave);
-  const cielo = el("radialGradient", { id: "mq-cielo" }, defs);
-  const brillo = sol.altura > 0 ? 0.1 + 0.32 * (1 - Math.sin(sol.altura * RAD)) : 0;
-  el("stop", { offset: 0, class: "cielo-luz", "stop-opacity": brillo.toFixed(2) }, cielo);
-  el("stop", { offset: 1, class: "cielo-luz", "stop-opacity": 0 }, cielo);
-
-  // La luz cálida del lado del sol, detrás de todo: fuerte con el sol bajo, casi nada al mediodía.
-  if (brillo > 0) {
-    const [lx, ly] = p(Math.sin(sol.acimut * RAD) * 60, Math.cos(sol.acimut * RAD) * 60, 10);
-    el("circle", { cx: lx.toFixed(1), cy: ly.toFixed(1), r: 70, fill: "url(#mq-cielo)" }, svg);
-  }
-
-  // La base, con su espesor, el pasto, las aceras y las superficies del suelo.
-  const base = el("g", { class: "base" }, svg);
-  el("polygon", { points: puntos([[T.x0, T.y0, -esp], [T.x1, T.y0, -esp], [T.x1, T.y0, 0], [T.x0, T.y0, 0]]), style: "fill:var(--suelo-lado-2)" }, base);
-  el("polygon", { points: puntos([[T.x0, T.y0, -esp], [T.x0, T.y1, -esp], [T.x0, T.y1, 0], [T.x0, T.y0, 0]]), style: "fill:var(--suelo-lado)" }, base);
-  const terreno = puntos(rect(T.x0, T.y0, T.x1, T.y1, 0));
-  el("polygon", { points: terreno, class: "pasto" }, base);
-  el("polygon", { points: terreno, fill: "url(#mq-pasto)" }, base);
-  for (const v of esquema.volumenes) {
-    el("polygon", { points: puntos(rect(v.x0 - 1.2, v.y0 - 1.2, v.x1 + 1.2, v.y1 + 1.2, 0)), class: "acera" }, base);
-  }
-  for (const sup of esquema.superficies) {
-    el("polygon", { points: puntos(rect(sup.x0, sup.y0, sup.x1, sup.y1, 0)), style: `fill:var(--${sup.rol})` }, base);
-    if (sup.rol === "cancha") {
-      const cx = (sup.x0 + sup.x1) / 2;
-      const cy = (sup.y0 + sup.y1) / 2;
-      el("polygon", { points: puntos(rect(sup.x0 + 1, sup.y0 + 1, sup.x1 - 1, sup.y1 - 1, 0)), class: "cancha-linea" }, base);
-      el("polyline", { points: puntos([[cx, sup.y0 + 1, 0], [cx, sup.y1 - 1, 0]]), class: "cancha-linea" }, base);
-      el("polygon", { points: puntos(circuloSuelo(cx, cy, 2)), class: "cancha-linea" }, base);
-      for (const [a, b] of [[sup.x0 + 1, sup.x0 + 4.5], [sup.x1 - 4.5, sup.x1 - 1]]) {
-        el("polygon", { points: puntos(rect(a, cy - 2.5, b, cy + 2.5, 0)), class: "cancha-linea" }, base);
-      }
-    }
-    // Capa de calor: el suelo del patio y de la cancha se tiñe, y la sombra lo tapa donde
-    // cae. Lo teñido es lo que recibe sol directo a esta hora; no es una temperatura. La
-    // situación de calor lo cambia por las horas de sol acumuladas (./escenarios.js).
-    if (capa === "calor" && sol.altura > SOL_MINIMO && !escenario?.suelo) {
-      el("polygon", { points: puntos(rect(sup.x0, sup.y0, sup.x1, sup.y1, 0)), class: "suelo-al-sol" }, base);
-    }
-  }
-
-  // La zona baja, con su contorno, para leer la columna de las rutas que pasa por ella.
-  const zb = esquema.agua.zona_baja;
-  if (zb) el("polygon", { points: puntos(rect(zb.x0, zb.y0, zb.x1, zb.y1, 0)), class: "zona-baja" }, base);
-  if (escenario?.suelo) escenario.suelo(el("g", { class: "escenario-suelo" }, svg));
-
-  // Las sombras, suaves y recortadas al terreno. En la capa de agua no se dibujan, como en el
-  // prototipo.
-  if (capa !== "agua") {
-    const gs = el("g", { filter: "url(#mq-suave)" }, el("g", { class: "sombras", "clip-path": "url(#mq-recorte-terreno)" }, svg));
-    for (const q of s.poligonos) el("polygon", { points: puntos(q.map(([x, y]) => [x, y, 0])) }, gs);
-    for (const c of s.circulos) {
-      const [px, py] = p(c.x, c.y, 0);
-      el("ellipse", { cx: px.toFixed(2), cy: py.toFixed(2), rx: (c.r * 1.22).toFixed(2), ry: (c.r * 0.7).toFixed(2) }, gs);
-    }
-  } else {
-    // Capa de agua: canaleta, recorridos y punto bajo, según la pendiente del esquema.
-    const ga = el("g", { class: "agua" }, svg);
-    el("polyline", { points: puntos(esquema.agua.canaleta.map(([x, y]) => [x, y, 0])), class: "canaleta" }, ga);
-    for (const l of esquema.agua.lineas) {
-      el("polyline", { points: puntos(l.map(([x, y]) => [x, y, 0])), class: "flujo", "marker-end": "url(#mq-flecha-agua)" }, ga);
-    }
-    const [bx, by] = p(...esquema.agua.punto_bajo, 0);
-    el("ellipse", { cx: bx, cy: by, rx: 2.4, ry: 1.4, class: "punto-bajo" }, ga);
-  }
-
-  // Las rutas, en el suelo: los volúmenes las tapan donde pasan por detrás. Se distinguen por
-  // el trazo y por su letra, no por el color, y ninguna lleva un estilo de recomendada.
-  const gru = el("g", { class: "rutas" }, svg);
-  for (const ruta of esquema.rutas ?? []) {
-    el("polyline", { points: puntos(ruta.puntos.map(([x, y]) => [x, y, 0])), class: `ruta ruta-${ruta.id}` }, gru);
-  }
-
-  // El muro del fondo, al norte y al este: bajo, para no tapar la escena.
-  const fondo = el("g", { class: "perimetro" }, svg);
-  caja(fondo, T.x0, T.y1 - 0.25, T.x1, T.y1, 0, 1.4, sol, "var(--muro-oscuro)");
-  caja(fondo, T.x1 - 0.25, T.y0, T.x1, T.y1 - 0.25, 0, 1.4, sol, "var(--muro-oscuro)");
-
-  // Volúmenes, cubiertas y árboles, del fondo hacia delante.
-  const objetos = [
-    ...esquema.volumenes.map((v) => ({ tipo: "volumen", o: v, prof: (v.x0 + v.x1 + v.y0 + v.y1) / 2 })),
-    ...esquema.cubiertas.map((c) => ({ tipo: "cubierta", o: c, prof: (c.x0 + c.x1 + c.y0 + c.y1) / 2 })),
-    ...esquema.arboles.map((t) => ({ tipo: "arbol", o: t, prof: t.x + t.y })),
-  ].sort((a, b) => b.prof - a.prof);
-  const gv = el("g", { class: "volumenes" }, svg);
-  for (const { tipo, o } of objetos) {
-    const g = el("g", {}, gv);
-    if (tipo === "volumen") {
-      caja(g, o.x0, o.y0, o.x1, o.y1, 0, o.altura, sol, null, true);
-      const a = o.alero;
-      losa(g, o.x0 - a, o.y0 - a, o.x1 + a, o.y1 + a, o.altura, o.techo === "losa" ? "losa" : "lamina", sol);
-      escenario?.techo?.(g, { ...o, x0: o.x0 - a, y0: o.y0 - a, x1: o.x1 + a, y1: o.y1 + a, z: o.altura + GROSOR_TECHO });
-    } else if (tipo === "cubierta") {
-      for (const [x, y] of [[o.x0, o.y0], [o.x1, o.y0], [o.x0, o.y1], [o.x1, o.y1]]) {
-        caja(g, x - 0.15, y - 0.15, x + 0.15, y + 0.15, 0, o.altura, sol, "var(--muro-oscuro)");
-      }
-      losa(g, o.x0, o.y0, o.x1, o.y1, o.altura, "lamina", sol);
-      escenario?.techo?.(g, { ...o, z: o.altura + GROSOR_TECHO });
-    } else {
-      arbol(g, o, sol);
-    }
-  }
-
-  // La malla del frente, al sur y al oeste: postes y dos barras, que dejan ver la escena.
-  const malla = el("g", { class: "malla" }, svg);
-  const frente = [[[T.x1, T.y0], [T.x0, T.y0]], [[T.x0, T.y0], [T.x0, T.y1]]];
-  for (const [[ax, ay], [bx, by]] of frente) {
-    const largo = Math.hypot(bx - ax, by - ay);
-    let d = "";
-    for (let t = 0; t <= largo + 1e-9; t += 3) {
-      const x = ax + ((bx - ax) * t) / largo;
-      const y = ay + ((by - ay) * t) / largo;
-      const [px, py] = p(x, y, 0);
-      const [qx, qy] = p(x, y, 1.8);
-      d += `M${px.toFixed(2)} ${py.toFixed(2)}L${qx.toFixed(2)} ${qy.toFixed(2)}`;
-    }
-    el("path", { d, class: "poste" }, malla);
-    for (const z of [0.9, 1.8]) el("polyline", { points: puntos([[ax, ay, z], [bx, by, z]]), class: "barra" }, malla);
-  }
-
-  if (escenario?.encima) escenario.encima(el("g", { class: "escenario-encima" }, svg));
-
-  // Los rótulos, encima de todo: la letra de cada ruta en su punto de encuentro y la zona baja
-  // en su esquina, que contiene el punto bajo del agua.
-  const gr = el("g", { class: "rotulos" }, svg);
-  const rotular = (x, y, z, texto, cls = "") => {
-    const [px, py] = p(x, y, z);
-    const g = el("g", { class: `rotulo-svg ${cls}`, transform: `translate(${px.toFixed(2)} ${py.toFixed(2)})` }, gr);
-    const ancho = texto.length * 1.02 + 2.4;
-    el("rect", { x: -ancho / 2, y: -2.1, width: ancho, height: 3.2, rx: 0.2 }, g);
-    el("text", { x: 0, y: 0.4, "text-anchor": "middle" }, g).textContent = texto;
-  };
-  for (const ruta of esquema.rutas ?? []) {
-    const fin = ruta.puntos[ruta.puntos.length - 1];
-    rotular(fin[0], fin[1], 2.2, ruta.id.toUpperCase(), "ruta-letra");
-  }
-  if (zb) rotular(zb.x0 + 1, zb.y1 - 1.5, 0.6, "zona baja");
-  else if (capa === "agua") rotular(...esquema.agua.punto_bajo, 1.5, "punto bajo");
-
-  svg.classList.toggle("sin-sol", sol.altura <= 0);
-}
-
 // La caja que abarca la maqueta entera, para el viewBox.
 function encuadre(esquema, margen = 1) {
   const T = esquema.terreno;
   const alto = Math.max(...esquema.volumenes.map((v) => v.altura), ...esquema.cubiertas.map((c) => c.altura), ...esquema.arboles.map((a) => a.altura)) + 3;
-  const esquinas = [
-    p(T.x0, T.y0, -T.espesor), p(T.x1, T.y0, -T.espesor), p(T.x0, T.y1, -T.espesor),
-    p(T.x1, T.y1, alto), p(T.x0, T.y1, alto), p(T.x1, T.y0, alto),
-  ];
+  // Las cuatro esquinas, abajo y arriba: sirve para cualquiera de las cuatro vistas.
+  const esquinas = [[T.x0, T.y0], [T.x1, T.y0], [T.x0, T.y1], [T.x1, T.y1]]
+    .flatMap(([x, y]) => [p(x, y, -T.espesor), p(x, y, alto)]);
   const xs = esquinas.map((e) => e[0]);
   const ys = esquinas.map((e) => e[1]);
   const x = Math.min(...xs) - margen;
@@ -583,8 +382,14 @@ export function iniciar(ctx) {
   svg.append(titulo, desc);
   const rosa = brujula();
   const leyenda = html("p", { class: "leyenda maqueta-leyenda" });
+  // Girar la vista media vuelta (#133): la escena y la brújula giran juntas.
+  const girar = html("button", { type: "button", class: "boton maqueta-girar" });
+  const rotularGiro = () => {
+    girar.textContent = `Girar la vista (desde ${VISTAS[vista]})`;
+  };
+  rotularGiro();
   const escena = html("div", { class: "maqueta-escena" },
-    html("p", { class: "maqueta-rotulo", texto: ROTULO }), rosa.fig, svg);
+    html("p", { class: "maqueta-rotulo", texto: ROTULO }), rosa.fig, svg, girar);
 
   // La sombra del patio a cuatro horas del día elegido, y la pregunta de la #23.
   const tituloPatio = html("h2", { class: "maqueta-titulo", id: "patio-titulo" });
@@ -606,7 +411,7 @@ export function iniciar(ctx) {
   const cuerpoRutas = html("tbody");
   const bloqueRutas = html("section", { class: "maqueta-bloque", "aria-labelledby": "rutas-titulo" },
     html("h2", { class: "maqueta-titulo", id: "rutas-titulo", texto: "Dos rutas de evacuación hipotéticas" }),
-    html("p", { class: "nota", texto: "Salen del mismo punto, junto al pabellón de aulas A, y se comparan: ninguna es la recomendada." }),
+    html("p", { class: "nota", texto: "Salen del mismo punto, el pie de la escalera del ala del fondo, llegan al patio techado y se comparan: ninguna es la recomendada." }),
     html("table", { class: "tabla tabla-rutas" },
       html("caption", { class: "visualmente-oculto", texto: "Las dos rutas hipotéticas de la maqueta genérica: largo, metros al sol a la hora elegida y metros por la zona baja" }),
       html("thead", {}, html("tr", {},
@@ -706,13 +511,25 @@ export function iniciar(ctx) {
     }));
   };
 
+  // El dibujo de la escena está en ./maqueta-dibujo.js, que se carga la primera vez que se
+  // enseña la maqueta: no entra en la primera pantalla (#133).
+  let dibujo = null;
+  let cargandoDibujo = null;
+  const cargarDibujo = () => {
+    cargandoDibujo ??= import("./maqueta-dibujo.js")
+      .then((m) => { dibujo = m; return m; })
+      .catch((error) => { console.error(error); cargandoDibujo = null; return null; });
+    return cargandoDibujo;
+  };
+
   const pintar = (estado) => {
     const { sol, s, patio } = momento(esquema, punto, estado.dia, estado.hora);
     const conSol = sol.altura > SOL_MINIMO;
     const dia = fechaTexto(estado.dia);
     const hora = horaTexto(estado.hora);
     const ganchos = estado.escenario && escenarios ? escenarios.ganchos(estado.escenario, estado, { sol, s }) : null;
-    dibujar(svg, esquema, { sol, s, capa: estado.capa, escenario: ganchos });
+    if (dibujo) dibujo.dibujar(svg, esquema, { sol, s, capa: estado.capa, escenario: ganchos });
+    else if (estado.vista === "maqueta") cargarDibujo().then((m) => { if (m) pintar(ctx.estado); });
     rosa.pintar(sol);
     escena.hidden = estado.vista !== "maqueta";
     if (notas) notas.hidden = escena.hidden;
@@ -736,18 +553,19 @@ export function iniciar(ctx) {
     }
 
     leyenda.textContent = {
-      sombra: `Sombras con el sol de ${punto.nombre}, sobre una escuela tipo: los edificios no son los suyos. El alero de los pabellones de aulas mide ${coma(alero)} m.`,
-      calor: "Tiñe el suelo del patio y de la cancha que recibe sol directo a esta hora. No es una temperatura: la de superficie, de Landsat, se ve en el mapa del entorno.",
-      agua: "Por dónde tendería a correr el agua de lluvia según la pendiente dibujada de la escuela tipo, hacia el punto bajo, en la zona baja de la esquina suroeste. No es el relieve de la escuela.",
+      sombra: `Sombras con el sol de ${punto.nombre}, sobre una escuela tipo: los edificios no son los suyos. El alero de las alas mide ${coma(alero)} m.`,
+      calor: "Tiñe el suelo del patio central, de sus terrazas y del patio techado que recibe sol directo a esta hora. No es una temperatura: la de superficie, de Landsat, se ve en el mapa del entorno.",
+      agua: "Por dónde tendería a correr el agua de lluvia en la escuela tipo, según lo que el equipo ha visto al llover: de los techos a las terrazas y al canal, que se sale en la zona baja junto a la losa y sale por la esquina suroeste. No es el relieve medido de la escuela.",
     }[estado.capa];
 
     const partes = [
-      `Escuela tipo, no es ${punto.nombre}: dos pabellones de aulas, la dirección, los sanitarios, un techo sobre el patio, una cancha y árboles.`,
+      `Vista desde ${VISTAS[vista]}.`,
+      `Escuela tipo, no es ${punto.nombre}: una C de dos plantas abierta al norte, con un patio techado junto a la abertura, un patio central en terrazas con árboles, un canal con una losa encima y una escalera en el centro del ala del fondo.`,
       `${dia}, ${hora}.`,
       sol.altura > 0 ? `El sol está a ${Math.round(sol.altura)}° de altura, hacia ${rumbo(sol.acimut)}.` : "El sol está bajo el horizonte.",
     ];
     if (conSol) partes.push(`El ${patio} % del patio queda a la sombra.`);
-    if (estado.capa === "agua") partes.push("Capa de agua: el agua baja de los techos hacia la canaleta del pabellón de aulas B y corre hacia el punto bajo, en la esquina suroeste.");
+    if (estado.capa === "agua") partes.push("Capa de agua: el agua baja de los techos y de las terrazas al canal del patio central, que pasa bajo el ala oeste y corre hacia el punto bajo, en la esquina suroeste.");
     if (ganchos?.texto) partes.push(ganchos.texto);
 
     // Las rutas: lo que se ve en la tabla, y lo mismo en la descripción de la escena.
@@ -779,6 +597,12 @@ export function iniciar(ctx) {
     escenarios?.alCambiar(estado, cambiadas);
     if (cambiadas.includes("dia")) pintarTabla(estado);
     if (cambiadas.some((c) => ["dia", "hora", "capa", "vista", "escenario", "episodio", "horaEpisodio"].includes(c))) pintar(estado);
+  });
+  girar.addEventListener("click", () => {
+    ponerVista(vista + 2);
+    svg.setAttribute("viewBox", encuadre(esquema));
+    rotularGiro();
+    pintar(ctx.estado);
   });
   pintarTabla(ctx.estado);
   pintar(ctx.estado);

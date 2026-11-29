@@ -955,6 +955,70 @@ def validar_glosario(e, d, ejemplo=False):
         texto(e, x, "definicion", ri)
 
 
+LADOS_PASILLO = ("norte", "sur", "este", "oeste")
+
+
+def _rect(e, x, ri):
+    """Un rectángulo {x0, y0, x1, y1} en metros, con x0 < x1 y y0 < y1."""
+    x0, y0, x1, y1 = (numero(e, x, k, ri) for k in ("x0", "y0", "x1", "y1"))
+    if None not in (x0, y0, x1, y1) and not (x0 < x1 and y0 < y1):
+        e(ri, "x0 y y0 van por debajo de x1 y y1")
+
+
+def _nombre(e, x, ri):
+    t = texto(e, x, "nombre", ri)
+    if t and vetadas(t):
+        e(ri + ".nombre", f"lleva {', '.join(vetadas(t))}")
+
+
+def _maqueta_tipo(e, d, agua):
+    """Lo que la escuela tipo de la #133 añade, si está: techos a dos aguas, plantas, pasillos,
+    escaleras, bordes, canales y losas. Los nombres tampoco llevan palabras vetadas."""
+    for k in ("volumenes", "cubiertas"):
+        for ri, v in _elementos(e, d.get(k) if isinstance(d.get(k), list) else [], k):
+            if "forma" not in v:
+                continue
+            if v["forma"] != "dos-aguas":
+                e(ri + ".forma", f"{v['forma']!r} no es dos-aguas")
+            altura = v.get("altura")
+            caida = numero(e, v, "caida", ri, minimo=0.1)
+            if caida is not None and _es_numero(altura) and caida >= altura:
+                e(ri + ".caida", "no deja pared bajo el techo")
+            if "plantas" in v:
+                numero(e, v, "plantas", ri, minimo=1, maximo=3, entero=True)
+            if "pasillo" in v:
+                pa = objeto(e, v, "pasillo", ri)
+                if pa is not None:
+                    if pa.get("lado") not in LADOS_PASILLO:
+                        e(ri + ".pasillo.lado", f"{pa.get('lado')!r} no es norte, sur, este ni oeste")
+                    numero(e, pa, "ancho", ri + ".pasillo", minimo=0.5, maximo=5)
+    for k in ("escaleras", "bordes"):
+        if k not in d:
+            continue
+        for ri, x in _elementos(e, lista(e, d, k, ""), k):
+            _rect(e, x, ri)
+            _nombre(e, x, ri)
+            numero(e, x, "altura", ri, minimo=0.1)
+            if k == "escaleras" and x.get("sube_hacia") not in LADOS_PASILLO:
+                e(ri + ".sube_hacia", f"{x.get('sube_hacia')!r} no es norte, sur, este ni oeste")
+    if not isinstance(agua, dict):
+        return
+    if "canales" in agua:
+        for ri, c in _elementos(e, lista(e, agua, "canales", "agua"), "agua.canales"):
+            _nombre(e, c, ri)
+            numero(e, c, "ancho", ri, minimo=0.1, maximo=5)
+            pts = lista(e, c, "puntos", ri, minimo=2) or []
+            for i, (a, b) in enumerate(zip(pts, pts[1:])):
+                if not all(isinstance(q, list) and len(q) == 2 and all(_es_numero(v) for v in q) for q in (a, b)):
+                    e(f"{ri}.puntos[{i}]", "no es un punto [x, y] en metros")
+                elif a[0] != b[0] and a[1] != b[1]:
+                    e(f"{ri}.puntos[{i + 1}]", "el tramo no va en un eje")
+    if "puentes" in agua:
+        for ri, q in _elementos(e, lista(e, agua, "puentes", "agua"), "agua.puentes"):
+            _rect(e, q, ri)
+            _nombre(e, q, ri)
+
+
 def validar_maqueta_generica(e, d, ejemplo=False):
     cabecera(e, d, "", ejemplo)
     if not isinstance(d, dict):
@@ -973,6 +1037,7 @@ def validar_maqueta_generica(e, d, ejemplo=False):
             x0, y0, x1, y1 = (numero(e, z, k, "agua.zona_baja") for k in ("x0", "y0", "x1", "y1"))
             if None not in (x0, y0, x1, y1) and not (x0 < x1 and y0 < y1):
                 e("agua.zona_baja", "x0 y y0 van por debajo de x1 y y1")
+    _maqueta_tipo(e, d, agua)
     if "rutas" in d:
         ids = set()
         for ri, r in _elementos(e, lista(e, d, "rutas", "", n=2), "rutas"):
