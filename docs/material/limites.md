@@ -26,7 +26,7 @@ lado. Cuentan cómo es el clima de toda la zona, no el de tu patio ni el de tu a
 **Docentes.** ERA5 es un reanálisis: combina un programa de computadora con observaciones para
 reconstruir el tiempo de cada hora desde 1940. Da un solo valor por celda, y cada celda mide unos
 28 km de lado, así que describe la zona y no la escuela. El detalle del entorno sale de otros
-datos, como el modelo de elevación y las imágenes de Landsat.
+datos, como el modelo de elevación y Landsat.
 
 **Dirección.** Las cifras de calor y lluvia de la ficha salen de una celda de unos 28 km de lado
 que contiene a la escuela, y no describen su edificio. Sirven para conocer el clima de la zona y
@@ -40,8 +40,8 @@ satélite, no el aire que respiras. Compara zonas del entorno, pero no separa el
 una misma escuela.
 
 **Docentes.** La temperatura de superficie de Landsat mide el calor que desprenden techos, calles y
-suelos, solo a la hora en que pasa el satélite. No es la del aire. Se toma en cuadros de 100 m, y
-cada cuadro mezcla techos, patios, calles y vegetación. Por eso el mapa compara zonas del entorno y
+suelos, solo a la hora en que pasa el satélite. No es la del aire. Se toma en cuadros de 100 m que
+mezclan techos, patios, calles y vegetación. Por eso el mapa compara zonas del entorno y
 no separa el techo del patio de una misma escuela.
 
 **Dirección.** El mapa de calor compara qué zonas del entorno se calientan más. La medida es de
@@ -72,7 +72,7 @@ Colombia y Venezuela se usan, por ahora, ideas más generales, hasta que se encu
 países.
 
 **Docentes.** Los criterios de ventilación, sombra y agua de lluvia vienen del Manual de Diseño Mi
-Nueva Escuela, del Ministerio de Educación de El Salvador. Son salvadoreños: en Colombia y Venezuela
+Nueva Escuela, del Ministerio de Educación de El Salvador: en Colombia y Venezuela
 la herramienta usa criterios generales mientras no se encuentren sus equivalentes. Conviene decirlo
 en clase si se comparan escuelas de distintos países.
 

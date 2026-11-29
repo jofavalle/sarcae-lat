@@ -26,9 +26,9 @@
       "maqueta": {"volumen": "patio", "capa": "sombra", "hora": 10},
       "mapa": {"vista": "2d", "capa": "relieve"},
       "texto": {
-        "estudiante": "Tu escuela está en {{escuela.municipio}}, {{escuela.division}}, a unos {{escuela.altitud.valor}} m sobre el nivel del mar. Aquí sirve para comparar: se miran las mismas cifras que en la escuela principal del proyecto, que está en El Salvador. Los datos del clima vienen de ERA5, que divide el mapa en cuadros de muchos kilómetros de lado. Cuentan cómo es el clima de toda la zona, no el de tu patio ni el de tu aula.",
-        "docente": "La {{escuela.nombre}} está en {{escuela.municipio}} ({{escuela.division}}, {{escuela.pais}}), a {{escuela.altitud.valor}} m según NASADEM. Es una {{escuela.criterios}}: se calculan los mismos indicadores que en la escuela ancla, en El Salvador. Las cifras del clima salen de la celda de ERA5 que la contiene, de muchos kilómetros de lado: describen la zona, no la escuela.",
-        "direccion": "La escuela está en {{escuela.municipio}} ({{escuela.division}}), a {{escuela.altitud.valor}} m. Se presenta como {{escuela.criterios}}, con los mismos indicadores que la escuela ancla, en El Salvador. Las cifras salen de una celda de ERA5 de muchos kilómetros de lado, corregidas por altura: describen la zona, no el edificio. Los criterios para revisar son generales, no los de una norma venezolana."
+        "estudiante": "Tu escuela está en {{escuela.municipio}}, {{escuela.division}}, a unos {{escuela.altitud.valor}} m sobre el nivel del mar. Aquí sirve para comparar con la escuela principal del proyecto, en El Salvador. Lo que más pesa aquí es el calor: unas {{clima.calor.horas_1996_2025}} horas de clase al año sobre 27 °C entre 1996 y 2025. Los datos de ERA5 cuentan el clima de la zona, no el de tu patio.",
+        "docente": "La {{escuela.nombre}} está en {{escuela.municipio}} ({{escuela.division}}, {{escuela.pais}}), a {{escuela.altitud.valor}} m. Es una {{escuela.criterios}}, con los mismos indicadores que la escuela ancla, en El Salvador. Lo que más pesa aquí es el calor: {{clima.calor.horas_1996_2025}} horas de clase al año sobre 27 °C en 1996–2025. Son cifras de la celda de ERA5: describen la zona.",
+        "direccion": "La escuela está en {{escuela.municipio}} ({{escuela.division}}), a {{escuela.altitud.valor}} m, y se presenta como {{escuela.criterios}} con la escuela ancla, en El Salvador. Lo que más pesa aquí es el calor: {{clima.calor.horas_1996_2025}} horas de clase al año sobre 27 °C en 1996–2025, frente a {{clima.calor.horas_1961_1990}} en 1961–1990. Son cifras de una celda de ERA5: describen la zona, no el edificio. Los criterios para revisar son generales, no los de una norma venezolana."
       },
       "pregunta": {
         "estudiante": "¿En qué se parece el clima que sientes en tu escuela al de los lugares de alrededor, y en qué es distinto?",
@@ -106,9 +106,9 @@
       "maqueta": {"volumen": "techo-patio", "capa": "agua", "hora": 15},
       "mapa": {"vista": "2d", "capa": "agua"},
       "texto": {
-        "estudiante": "En la zona, un día de lluvia muy fuerte es uno con más de {{clima.lluvia.p99.valor}} milímetros: pasaba unos {{clima.lluvia.dias_1961_1990}} días al año entre 1961 y 1990, y unos {{clima.lluvia.dias_1996_2025}} entre 1996 y 2025. Las líneas del mapa muestran por dónde tiende a correr el agua y dónde tiende a juntarse. No dicen cuánta agua pasa ni qué tan honda queda.",
-        "docente": "Los días con más de {{clima.lluvia.p99.valor}} mm, el umbral de lluvia intensa de 1961–1990 en la celda, fueron {{clima.lluvia.dias_1961_1990}} al año en 1961–1990 y {{clima.lluvia.dias_1996_2025}} en 1996–2025. El más lluvioso de 1996–2025, el {{clima.episodios.lista.0.fecha|fecha}}, sumó {{clima.episodios.lista.0.lluvia_total}} mm. Las líneas del mapa siguen la pendiente de NASADEM, sin caudal ni profundidad.",
-        "direccion": "Los días con más de {{clima.lluvia.p99.valor}} mm de lluvia fueron {{clima.lluvia.dias_1961_1990}} al año en 1961–1990 y {{clima.lluvia.dias_1996_2025}} en 1996–2025, en la zona; el más lluvioso de 1996–2025, el {{clima.episodios.lista.0.fecha|fecha}}, sumó {{clima.episodios.lista.0.lluvia_total}} mm. La capa de agua muestra por dónde tiende a correr y a juntarse según el relieve, sin ver canaletas ni cunetas."
+        "estudiante": "En la zona, un día de lluvia muy fuerte es uno con más de {{clima.lluvia.p99.valor}} milímetros: pasaba unos {{clima.lluvia.dias_1961_1990}} días al año entre 1961 y 1990, y unos {{clima.lluvia.dias_1996_2025}} entre 1996 y 2025. Esos milímetros son los de ERA5, y otra fuente de lluvia da cifras distintas aquí: por eso se comparan los días que pasan el umbral de la misma celda. Las líneas del mapa muestran por dónde tiende a correr el agua y dónde tiende a juntarse.",
+        "docente": "Los días con más de {{clima.lluvia.p99.valor}} mm, el umbral de lluvia muy fuerte de 1961–1990 en la celda, fueron {{clima.lluvia.dias_1961_1990}} al año en 1961–1990 y {{clima.lluvia.dias_1996_2025}} en 1996–2025. Los milímetros son los de la celda de ERA5, y otra fuente de lluvia da cifras distintas en esta zona: por eso lo que se compara son los días que superan el umbral de la propia celda. Las líneas del mapa siguen la pendiente de NASADEM, sin caudal ni profundidad.",
+        "direccion": "Los días con más de {{clima.lluvia.p99.valor}} mm de lluvia fueron {{clima.lluvia.dias_1961_1990}} al año en 1961–1990 y {{clima.lluvia.dias_1996_2025}} en 1996–2025, en la zona. Los milímetros son los de la celda de ERA5, y otra fuente de lluvia da cifras distintas en esta zona: por eso lo que se compara son los días que superan el umbral de la propia celda. La capa de agua muestra por dónde tiende a correr y a juntarse según el relieve, sin ver canaletas ni cunetas."
       },
       "pregunta": {
         "estudiante": "¿Por dónde corre el agua en tu patio cuando llueve fuerte, y dónde se queda?",
@@ -122,14 +122,14 @@
       "maqueta": {"volumen": "techo-patio", "capa": "sombra", "hora": 10},
       "mapa": {"vista": "3d", "capa": "relieve"},
       "texto": {
-        "estudiante": "Estas preguntas no son un examen de tu escuela. Sirven para conversar con tu grupo sobre qué revisar o preparar ante el calor y la lluvia fuerte, con lo que ya sabes de tu escuela y lo que viste en el mapa y en la maqueta.",
-        "docente": "Las preguntas para conversar no califican a la escuela ni la ordenan frente a las otras del proyecto: son un punto de partida para trabajar en clase qué revisar o preparar ante el calor y la lluvia intensa. Se pueden cruzar con lo que el grupo observa: dónde da el sol, por dónde entra la brisa, dónde se encharca y qué aulas se calientan más.",
-        "direccion": "Las preguntas no califican a la escuela ni sustituyen a protección civil, que decide evacuaciones y medidas ante una emergencia. Sirven para ordenar qué revisar o preparar ante el calor y la lluvia intensa, y de qué conversar con la comunidad, junto con el protocolo vigente del plantel. Se apoyan en criterios generales, no en una norma venezolana."
+        "estudiante": "Dos cosas que puedes hacer con tu grupo. De mayo a agosto, los meses con más horas de calor, lleva agua para beber y cuéntale a tu docente en qué aula se siente más calor, como viste en la parada del calor mes a mes. Después de un aguacero, mira dónde se junta el agua en el patio y compáralo con la capa de agua del mapa. Lo que encuentren sirve para conversar qué revisar o preparar.",
+        "docente": "Un plan para empezar, que la escuela completa con quién y cuándo. De mayo a agosto, los meses con más horas sobre 27 °C, pasar la actividad física a primera hora y tener agua para beber (parada del calor mes a mes). Antes de mayo, revisar la ventilación cruzada, porque el aire que se mueve ayuda con el calor húmedo (la misma parada). Una tarde, ver qué ventanas toman sol, que calienta el aula, y si tienen alero o parteluz (parada de la sombra).",
+        "direccion": "Un plan para empezar, que la escuela completa con quién y cuándo. Antes de mayo, revisar la ventilación cruzada y la sombra de las ventanas con sol de tarde, porque de mayo a agosto hay más horas sobre 27 °C (paradas del calor mes a mes y de la sombra). Antes de la época de lluvias, revisar canaletas, bajantes y desagües, y ver dónde se junta el agua (capa de agua). Y repasar con protección civil el protocolo del plantel."
       },
       "pregunta": {
-        "estudiante": "¿Qué cambiarías primero en tu escuela para estar mejor en los días de calor o de lluvia fuerte, y por qué?",
-        "docente": "¿Qué propondría el grupo revisar primero, y con quién de la comunidad conviene conversarlo?",
-        "direccion": "¿Qué conviene revisar o preparar antes de los meses de más calor y de la próxima época de lluvias, y con quién de la comunidad conversarlo?"
+        "estudiante": "¿Qué otra cosa añadirías al plan para estar mejor en los días de calor o de lluvia fuerte, y por qué?",
+        "docente": "¿Qué punto del plan trabajaría el grupo en clase, y con quién?",
+        "direccion": "¿Quién se encarga de cada punto, y cuándo?"
       }
     }
   ]

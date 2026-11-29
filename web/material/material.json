@@ -1,14 +1,14 @@
 {
   "contrato": 1,
   "generado": {
-    "utc": "2026-11-28T22:31:41+00:00",
-    "commit": "34c5eb71b9a9bfd2b20e3a43eb90427fbc161591",
+    "utc": "2026-11-29T06:39:19+00:00",
+    "commit": "4585dd7ca27453ab3f90de1c56cf87b3403f1cf2",
     "comando": "python -m src.imprimir --todas"
   },
   "fuentes": [
     {
       "nombre": "Ficha de SARCAE-LAT para imprimir, del equipo Itzpapálotl",
-      "version": "sha256:fcd4b12880641c063f38dddc080635a69e8e2cf6fb007411572cde21762b3077",
+      "version": "sha256:5e90e487f10558abe444b2e1fa6c997c03c18b94859545dfbcfa0a20f301172f",
       "licencia": "CC-BY-4.0",
       "url": "https://github.com/jofavalle/sarcae-lat/blob/main/web/estilo/imprimir.css"
     }
@@ -19,63 +19,63 @@
       "registro": "estudiante",
       "archivo": "sv-88118-estudiante.pdf",
       "paginas": 4,
-      "kb": 177.6
+      "kb": 118.3
     },
     {
       "escuela": "sv-88118",
       "registro": "docente",
       "archivo": "sv-88118-docente.pdf",
       "paginas": 4,
-      "kb": 179.9
+      "kb": 120.4
     },
     {
       "escuela": "sv-88118",
       "registro": "direccion",
       "archivo": "sv-88118-direccion.pdf",
       "paginas": 4,
-      "kb": 179.5
+      "kb": 120.2
     },
     {
       "escuela": "co-nicolas-esguerra",
       "registro": "estudiante",
       "archivo": "co-nicolas-esguerra-estudiante.pdf",
       "paginas": 4,
-      "kb": 176.6
+      "kb": 117.9
     },
     {
       "escuela": "co-nicolas-esguerra",
       "registro": "docente",
       "archivo": "co-nicolas-esguerra-docente.pdf",
       "paginas": 4,
-      "kb": 179.2
+      "kb": 120.5
     },
     {
       "escuela": "co-nicolas-esguerra",
       "registro": "direccion",
       "archivo": "co-nicolas-esguerra-direccion.pdf",
       "paginas": 4,
-      "kb": 178.9
+      "kb": 120.4
     },
     {
       "escuela": "ve-rafael-maria-baralt",
       "registro": "estudiante",
       "archivo": "ve-rafael-maria-baralt-estudiante.pdf",
       "paginas": 4,
-      "kb": 180.0
+      "kb": 121.0
     },
     {
       "escuela": "ve-rafael-maria-baralt",
       "registro": "docente",
       "archivo": "ve-rafael-maria-baralt-docente.pdf",
       "paginas": 4,
-      "kb": 182.4
+      "kb": 123.5
     },
     {
       "escuela": "ve-rafael-maria-baralt",
       "registro": "direccion",
       "archivo": "ve-rafael-maria-baralt-direccion.pdf",
       "paginas": 4,
-      "kb": 182.1
+      "kb": 123.4
     }
   ]
 }

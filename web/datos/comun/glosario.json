@@ -1,14 +1,14 @@
 {
   "contrato": 1,
   "generado": {
-    "utc": "2026-11-28T15:06:02+00:00",
-    "commit": "b3e21926093e05203577a2f178ae07a457a049ab",
+    "utc": "2026-11-29T06:36:51+00:00",
+    "commit": "4585dd7ca27453ab3f90de1c56cf87b3403f1cf2",
     "comando": "python -m src.material"
   },
   "fuentes": [
     {
       "nombre": "docs/material/glosario.md",
-      "version": "sha256:db8fdb6cc8ba8c446e164c05bb1d1c1616334204bbe500db82d4ce90ea8545aa",
+      "version": "sha256:f3bcbd5ad0cbd5171ad62bd024859238c796ff15bc265f67d38141058d113edd",
       "licencia": "CC-BY-4.0",
       "url": "https://github.com/jofavalle/sarcae-lat/blob/main/docs/material/glosario.md"
     }
@@ -109,6 +109,10 @@
     {
       "termino": "temperatura del aire",
       "definicion": "la que marca un termómetro a la sombra, a unos 2 m del suelo. Es la que da ERA5; el calor que se siente depende además de la humedad."
+    },
+    {
+      "termino": "umbral de lluvia muy fuerte",
+      "definicion": "el percentil 99 de la lluvia diaria de 1961 a 1990: solo se superó el 1 % de los días, y por eso da unos 3,7 días al año en las tres escuelas."
     },
     {
       "termino": "volumen",
