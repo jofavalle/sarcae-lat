@@ -137,3 +137,10 @@ aprovisionada con `functions/asistente/cupo.sql`. El equipo
 puede pedir a Cloudflare una aclaración escrita sobre la cláusula de edad, y la verificación
 declarativa de mayoría de edad de la maqueta se documenta como medida razonable, no como
 garantía.
+
+Al ser una demo para el reto, el equipo acepta que el modelo se equivoque en lo que queda: en
+la quinta pasada fallan las filas 5, 10 y 17, y a «¿cómo se evacua el agua de los techos?»
+responde con la razón de los interiores. Ninguno de esos errores toca las nueve filas críticas
+de la #72, que siguen siendo la condición para tener el modelo en producción, y si el modelo no
+responde, la interfaz enseña la reserva. Se pueden mejorar después del reto, en una orden
+nueva.
