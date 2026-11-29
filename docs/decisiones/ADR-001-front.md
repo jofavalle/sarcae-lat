@@ -212,7 +212,7 @@ JavaScript propio ya iba en 27,5 KB antes de la #127, por encima de los 25 de su
 | Imágenes de la portada: la del mapa 3D (30 KB como mucho) y el globo en SVG | 31,7 KB | 33 KB |
 | **Total** | **190,2 KB** | **200 KB** |
 
-Con el #123, que añade el asistente y sus respuestas, el total queda entre unos 195 y 199 KB:
+Con el #123 integrado, que añade el asistente y sus respuestas de reserva, el total mide 196,7 KB:
 queda poco margen. Las situaciones de la maqueta (`web/js/escenarios.js`) y el mapa se cargan
 solo cuando se piden, y no cuentan.
 Con una conexión de 1 Mbit/s, la primera pantalla tarda ahora un segundo y medio.
