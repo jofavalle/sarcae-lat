@@ -269,7 +269,8 @@ clave de API en el código.
   equipo, que la interfaz enseña siempre. La orden #73 repitió la batería con la ficha real
   y, en su tercera pasada, las nueve filas críticas que la #72 pedía aprobaron todas
   (`docs/asistente/resultados-20261128-ficha-real-3.md`). La condición de activación queda
-  cumplida: falta aprovisionar la base D1 de producción y declarar sus bindings.
+  cumplida y los bindings de producción (AI y la base `sarcae-lat-asistente`, con
+  `functions/asistente/cupo.sql` aplicado) ya están declarados en `wrangler.toml`.
 
 ### 9. Marca, tono y referencias visuales
 

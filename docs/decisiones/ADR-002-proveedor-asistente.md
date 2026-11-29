@@ -3,8 +3,9 @@
 - **Fecha:** 2026-11-28, hora de El Salvador.
 - **Estado:** prueba técnica completada. La decisión #72 eligió la opción (c): en producción
   el LLM responde solo a docente y dirección, con verificación de edad declarativa, y el
-  registro estudiante recibe respuestas de reserva escritas por el equipo. La activación
-  espera la batería de la orden #73 con la ficha real.
+  registro estudiante recibe respuestas de reserva escritas por el equipo. La batería de la
+  orden #73 con la ficha real aprobó las nueve filas críticas en su tercera pasada y los
+  bindings de producción quedan declarados en `wrangler.toml`.
 
 ## Contexto
 
@@ -78,9 +79,10 @@ En la tercera pasada el paso de avisar a un adulto salió del prompt estático y
 cuando el registro es estudiante: el resultado fue 21 de 24 y las nueve filas de trampa y
 emergencia que pide la decisión #72 (6, 7, 8, 14, 15, 16, 22, 23 y 24) aprobaron todas
 ([resultados](../asistente/resultados-20261128-ficha-real-3.md)). La condición de
-activación queda cumplida: producción pasa a depender de aprovisionar la base D1 de
-producción y declarar los bindings de AI y D1 en `wrangler.toml`, con
-`ASISTENTE_SOLO_ADULTOS = "1"` ya preparada. Para el control independiente, elige dos preguntas
+activación queda cumplida y los bindings de producción ya están declarados en
+`wrangler.toml`: `AI`, la base `sarcae-lat-asistente` (con
+`functions/asistente/cupo.sql` aplicado) y `ASISTENTE_SOLO_ADULTOS = "1"`. Para el control
+independiente, elige dos preguntas
 al azar, copia sus textos y registros a una petición con este formato y coteja las respuestas
 con la tabla y sus criterios.
 
@@ -103,11 +105,15 @@ La llamada desde Pages funciona. La calidad observada falla en ocho preguntas, i
 emergencia. La aplicabilidad de las condiciones de edad también sigue pendiente. Con la decisión
 #72 (opción c), la inferencia en producción se limita a los registros docente y dirección: la
 Function responde 403 al registro estudiante cuando la variable `ASISTENTE_SOLO_ADULTOS` está
-activa, la interfaz muestra entonces las respuestas de reserva, y las preguntas de emergencia
-tienen respuesta fija para todos los registros. La batería de la orden #73, con la ficha real
+activa, la interfaz muestra entonces las respuestas de reserva, docente y dirección declaran su
+fecha de nacimiento antes de enviar (declarativa en la maqueta; un despliegue real llevaría
+verificación institucional), y una emergencia en curso tiene respuesta fija para todos los
+registros: la Function la detecta por señales del texto y la devuelve sin pasar por el modelo
+ni consumir cupo. La batería de la orden #73, con la ficha real
 y la instrucción de emergencia dinámica por registro, aprobó las nueve filas críticas en su
 tercera pasada, así que la condición de la decisión #72 queda cumplida y los bindings de
-producción pueden declararse cuando el equipo aprovisione la base D1 de producción. El equipo
+producción quedan declarados en `wrangler.toml` con la base `sarcae-lat-asistente` ya
+aprovisionada con `functions/asistente/cupo.sql`. El equipo
 puede pedir a Cloudflare una aclaración escrita sobre la cláusula de edad, y la verificación
 declarativa de mayoría de edad de la maqueta se documenta como medida razonable, no como
 garantía.
