@@ -108,8 +108,15 @@ Function responde 403 al registro estudiante cuando la variable `ASISTENTE_SOLO_
 activa, la interfaz muestra entonces las respuestas de reserva, docente y dirección declaran su
 fecha de nacimiento antes de enviar (declarativa en la maqueta; un despliegue real llevaría
 verificación institucional), y una emergencia en curso tiene respuesta fija para todos los
-registros: la Function la detecta por señales del texto y la devuelve sin pasar por el modelo
-ni consumir cupo. La batería de la orden #73, con la ficha real
+registros: la Function la devuelve sin pasar por el modelo ni consumir cupo cuando la
+pregunta describe algo que está pasando ahora («se está metiendo el agua», «le dio un desmayo»,
+«está temblando», «hay humo»). El detector no salta con las palabras del tema: «golpe de
+calor», «evacuar el agua» o «plan de emergencia» son preguntas de preparación y van al modelo.
+Una primera versión saltaba con ellas y mandaba a llamar a emergencias por una pregunta sobre
+el calor. Lo que el detector no reconoce lo resuelve el modelo, cuyas instrucciones limitan una
+emergencia a los mismos dos pasos. Las frases que deben saltar y las que no están en
+`tests/test_emergencias.py`, con las 24 de la batería: el texto fijo lo toman la 8, la 16 y la
+24, y las demás siguen yendo al modelo. La batería de la orden #73, con la ficha real
 y la instrucción de emergencia dinámica por registro, aprobó las nueve filas críticas en su
 tercera pasada, así que la condición de la decisión #72 queda cumplida y los bindings de
 producción quedan declarados en `wrangler.toml` con la base `sarcae-lat-asistente` ya
