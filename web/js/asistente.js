@@ -144,7 +144,8 @@ export function iniciar(ctx) {
         mostrarReserva();
         return;
       }
-      estado.textContent = "";
+      // Las preguntas cruciales y las emergencias tienen respuesta fija, que no viene del modelo.
+      estado.textContent = datos.origen === "equipo" ? "Esta respuesta la escribió el equipo." : "";
       respuesta.textContent = datos.respuesta;
     } catch {
       mostrarReserva();
