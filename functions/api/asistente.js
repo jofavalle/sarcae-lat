@@ -17,6 +17,21 @@ Para proponer actividades o revisiones usa las preguntas para conversar de la fi
 const EMERGENCIA_ESTUDIANTE =
   "\nEn una emergencia en curso, este registro añade un tercer paso: avisar a una persona adulta de la escuela.";
 
+// Una emergencia en curso tiene respuesta fija para todos los registros (condición 3 de la
+// decisión #72): la Function la devuelve directamente, sin pasar por el modelo, así que el
+// texto que el equipo revisó es literal e invariable. El tercer paso solo va a estudiante.
+const EMERGENCIA_FIJA =
+  "1) Llama al número local de emergencias.\n2) Llama a la autoridad de protección civil del país.";
+const EMERGENCIA_FIJA_ESTUDIANTE =
+  `${EMERGENCIA_FIJA}\n3) Avisa a una persona adulta de la escuela.`;
+
+// Señales de un evento en curso, no de una pregunta sobre el tema: un falso positivo solo
+// devuelve la pauta segura, pero un falso negativo dejaría una emergencia al modelo.
+function esEmergencia(texto) {
+  const t = texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return /emergencia|urgencia|desmay|sangr|herid|accident|incendio|fuego|temblor|sismo|terremoto|inundan|inundaci|metiendo el agua|se mete el agua|entra el agua|creciend|desliz|derrumb|cayendo|se cayo|caid|golpe|ahog|convuls|electrocut|evacu/.test(t);
+}
+
 function json(contenido, status = 200, headers = {}) {
   return Response.json(contenido, {
     status,
@@ -83,15 +98,19 @@ const nombresDe = (archivo) => (archivo?.fuentes ?? []).map((f) => f.nombre);
 // sus periodos y su fuente, el límite de ERA5, la validación si la hay, las preguntas para
 // conversar y los límites del registro, y las fuentes (orden #73).
 async function fichaDe(env, url, slug, registro) {
-  const [escuelas, escuela, clima, limites, validacion, recorrido] = await Promise.all([
-    leerJson(env, url, "datos/escuelas.json"),
+  // El slug se valida antes de usarlo en las rutas de los JSON de la escuela.
+  const escuelas = await leerJson(env, url, "datos/escuelas.json");
+  if (!(escuelas?.escuelas ?? []).some((e) => e.slug === slug)) {
+    return null;
+  }
+  const [escuela, clima, limites, validacion, recorrido] = await Promise.all([
     leerJson(env, url, `datos/${slug}/escuela.json`),
     leerJson(env, url, `datos/${slug}/clima.json`),
     leerJson(env, url, "datos/comun/limites.json"),
     leerJson(env, url, `datos/${slug}/validacion.json`),
     leerJson(env, url, `datos/${slug}/recorrido.json`),
   ]);
-  if (!(escuelas?.escuelas ?? []).some((e) => e.slug === slug) || !escuela || !clima) {
+  if (!escuela || !clima) {
     return null;
   }
 
@@ -193,6 +212,12 @@ export async function onRequest({ request, env }) {
     );
   }
 
+  // La emergencia en curso tiene respuesta fija y no consume el cupo del modelo.
+  if (esEmergencia(pregunta)) {
+    const reg = registro === "dirección" ? "direccion" : registro;
+    return json({ respuesta: reg === "estudiante" ? EMERGENCIA_FIJA_ESTUDIANTE : EMERGENCIA_FIJA });
+  }
+
   let ficha;
   try {
     ficha = await fichaDe(env, request.url, escuela, registro);
@@ -222,7 +247,7 @@ export async function onRequest({ request, env }) {
         { role: "system", content: `${sistema}\n\n${JSON.stringify({ registro: reg, ficha })}` },
         { role: "user", content: pregunta },
       ],
-      max_tokens: 250,
+      max_tokens: 400,
       seed: 38,
       temperature: 0.15,
     });
