@@ -10,6 +10,7 @@
 // Su CSS es estilo/mapa.css.
 
 import { posicionSol } from "./sol.js";
+import { PEDIDO } from "./mapa.js";
 import {
   FALTA, GRUPOS, ROTULO_CALOR, atribucion, atribucionCobertura, coma, edificioDeLaEscuela, estilo,
   fuentesCobertura, limitesDelMapa, luz, mezclar, rampa, resumenCalor, visibles,
@@ -18,7 +19,13 @@ import {
 const VENDOR = new URL("../vendor/maplibre-gl-6.20.0/", import.meta.url);
 const PESO = "unos 470 KB";
 const INCLINACION_3D = 55;
+// Cuánto deja inclinar el 3D: hasta 80°, casi a ras del suelo. Con 60°, el tope de MapLibre
+// por defecto, la vista no bajaba lo bastante para mirar los volúmenes de lado.
+const INCLINACION_MAX_3D = 80;
 const RUMBO_3D = -25;
+// Cuánto gira la vista cada pulsación de los botones de girar.
+const PASO_GIRO = 45;
+const COMO_GIRAR = "Para girar el mapa 3D, usa los botones de girar, arriba a la derecha, o arrastra con el botón derecho del ratón, o con Ctrl pulsado; arrastrar hacia arriba o hacia abajo lo inclina. En pantalla táctil, con dos dedos; con el teclado, con Mayús y las flechas.";
 // Lo que enseña cada vista al abrirse: unos 450 m alrededor de la escuela.
 const RADIO_M = 450;
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
@@ -180,6 +187,35 @@ function banderaEscuela() {
   return caja;
 }
 
+// Los botones de girar, bajo los de MapLibre: cada pulsación gira la vista PASO_GIRO grados
+// alrededor de su centro. Sin ellos, girar pedía el botón derecho o Ctrl, que no se adivinan,
+// y en un panel táctil sin ratón no había manera. Solo se ven en 3D: en 2D el mapa no gira.
+function controlGiro(mapa, color) {
+  // Una flecha en arco de tres cuartos de vuelta, con la punta hacia arriba. El rumbo de
+  // MapLibre crece cuando el mapa gira en contra del reloj en la pantalla.
+  const SENTIDOS = {
+    contrario: { texto: "en contra de las agujas del reloj", d: "M10 4.5A5.5 5.5 0 1 0 15.5 10M13.5 10.5 15.5 8.5 17.5 10.5" },
+    reloj: { texto: "en el sentido de las agujas del reloj", d: "M10 4.5A5.5 5.5 0 1 1 4.5 10M2.5 10.5 4.5 8.5 6.5 10.5" },
+  };
+  const boton = (sentido, paso) => {
+    const titulo = `Girar el mapa ${PASO_GIRO}° ${SENTIDOS[sentido].texto}`;
+    const b = html("button", { type: "button", class: "mapa-girar", title: titulo, "aria-label": titulo });
+    // La flecha, oscura sobre la caja blanca de MapLibre como sus iconos, en el color de
+    // --fondo-escena, y sin CSS propio, para no pesar en la primera pantalla: la clase de los
+    // iconos de MapLibre la estira a los 29 px del botón, y el viewBox de 29 la deja centrada.
+    b.innerHTML = `<svg class="maplibregl-ctrl-icon" viewBox="-4.5 -4.5 29 29" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${SENTIDOS[sentido].d}"/></svg>`;
+    b.addEventListener("click", () => {
+      const bearing = mapa.getBearing() + paso;
+      if (reducido()) mapa.jumpTo({ bearing });
+      else mapa.easeTo({ bearing, duration: 400 });
+    });
+    return b;
+  };
+  const caja = html("div", { class: "maplibregl-ctrl maplibregl-ctrl-group mapa-giro" },
+    boton("contrario", PASO_GIRO), boton("reloj", -PASO_GIRO));
+  return { caja, onAdd: () => caja, onRemove: () => caja.remove() };
+}
+
 // La leyenda y el texto
 
 const muestra = (clase, color) => html("span", { class: `muestra ${clase}`, style: color ? `--muestra: ${color}` : null, "aria-hidden": "true" });
@@ -219,7 +255,9 @@ function tablaCalor(calor, landsat) {
 function leyenda({ capa, vista, datos, calor, cobertura, c, estado }) {
   const titulo = html("h2", { class: "mapa-titulo" });
   const claves = html("ul", { class: "mapa-claves" });
-  const partes = [titulo, claves];
+  // En 3D, cómo se gira, justo debajo de las claves: arrastrar con el botón izquierdo solo
+  // desplaza, y los demás gestos no se adivinan.
+  const partes = [titulo, claves, vista === "3d" ? html("p", { class: "nota", texto: COMO_GIRAR }) : null].filter(Boolean);
   const limite = (texto) => texto && partes.push(html("p", { class: "mapa-limite", texto }));
 
   if (capa === "calor") {
@@ -332,6 +370,17 @@ function textoAlternativo({ datos, calor, cobertura, punto }) {
  */
 export async function montar(montaje, ctx) {
   const estado0 = ctx.estado;
+  // Otra escuela vuelve a cargar la página (app.js), y el mapa nuevo esperaría a su botón
+  // aunque la persona ya lo hubiera abierto. Como lo abrió, al salir se deja el indicador de
+  // ./mapa.js, el mismo que pone la portada, y el mapa de la escuela nueva se abre solo. Si la
+  // página vuelve desde la caché del navegador, no se recarga nada y el indicador se quita.
+  addEventListener("pagehide", () => {
+    try { sessionStorage.setItem(PEDIDO, "1"); } catch { /* el mapa esperará a su botón */ }
+  });
+  addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    try { sessionStorage.removeItem(PEDIDO); } catch { /* sin sessionStorage no hay indicador */ }
+  });
   const lienzo = html("div", { class: "mapa-lienzo" });
   const aviso = html("p", { class: "mapa-estado", role: "status", texto: `Cargando el mapa: MapLibre, ${PESO}, y las capas de la escuela…` });
   const escena = html("div", { class: "mapa-escena" },
@@ -391,7 +440,7 @@ export async function montar(montaje, ctx) {
       style: estilo({ capas: datos, urls, colores: c, punto, calor, sol: solDe(e), capa: e.capa, vista: e.vista, enEscuela: datos.enEscuela }),
       bounds: cajaAlrededor(punto, RADIO_M),
       maxBounds: [[limites[0], limites[1]], [limites[2], limites[3]]],
-      maxPitch: e.vista === "3d" ? 60 : 0,
+      maxPitch: e.vista === "3d" ? INCLINACION_MAX_3D : 0,
       attributionControl: { compact: true, customAttribution: urls.cobertura ? atribucionCobertura(datos.capas) : undefined },
       locale: LOCALE,
     });
@@ -400,6 +449,8 @@ export async function montar(montaje, ctx) {
     return sinMapa("El mapa no pudo arrancar en este navegador. Lo que enseña está en «El mapa, en texto», y la ficha y la maqueta genérica siguen disponibles.");
   }
   mapa.addControl(new maplibre.NavigationControl({ visualizePitch: true }), "top-right");
+  const giro = controlGiro(mapa, c.fondo);
+  mapa.addControl(giro, "top-right");
   // La bandera de la escuela (#127): un marcador HTML delgado, del mismo tamaño en pantalla a
   // cualquier zum, clavado en su punto y sobre el relieve en 3D. Sin texto: lo dice la leyenda.
   new maplibre.Marker({ element: banderaEscuela(), anchor: "bottom-left", offset: [-5, 1] })
@@ -434,9 +485,10 @@ export async function montar(montaje, ctx) {
 
   const ponerVista = (vista, animar) => {
     const en3d = vista === "3d";
-    // En 2D el mapa no se inclina; en 3D, hasta 60°.
-    mapa.setMaxPitch(en3d ? 60 : 0);
+    // En 2D el mapa no se inclina ni gira; en 3D, se inclina hasta INCLINACION_MAX_3D.
+    mapa.setMaxPitch(en3d ? INCLINACION_MAX_3D : 0);
     if (hay.relieve) mapa.setTerrain(en3d ? { source: "terreno", exaggeration: 1 } : null);
+    giro.caja.hidden = !en3d;
     for (const h of [mapa.dragRotate, mapa.touchPitch]) en3d ? h.enable() : h.disable();
     if (en3d) { mapa.touchZoomRotate.enableRotation(); mapa.keyboard.enableRotation(); }
     else { mapa.touchZoomRotate.disableRotation(); mapa.keyboard.disableRotation(); }

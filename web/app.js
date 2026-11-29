@@ -179,6 +179,15 @@ function enlazarMandos(ctx) {
   // Otra escuela vuelve a cargar la página: lo hace el botón y no el cambio del selector, que
   // con el teclado salta a cada flecha (WCAG 3.2.2).
   $("ver-escuela").addEventListener("click", () => ctx.cambiar({ escuela: $("escuela").value }));
+  // Mientras la elegida no sea la que se ve, el botón se resalta: falta pulsarlo. Al volver
+  // desde la caché del navegador, el selector vuelve a la que se ve.
+  const pendiente = () => $("ver-escuela").classList.toggle("boton-accion", $("escuela").value !== ctx.estado.escuela);
+  $("escuela").addEventListener("change", pendiente);
+  addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    $("escuela").value = ctx.estado.escuela;
+    pendiente();
+  });
   for (const nombre of ["registro", "capa", "vista"]) {
     for (const r of radios(nombre)) r.addEventListener("change", () => ctx.cambiar({ [nombre]: r.value }));
   }
