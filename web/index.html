@@ -52,9 +52,14 @@
         <p class="entrada">Para estudiantes, docentes y dirección. Mueve la hora, recorre las paradas de la maqueta y lleva sus preguntas a la clase o a la reunión.</p>
         <!-- La escuela y el registro son estado: los enlaza app.js y van en la URL. -->
         <div class="eleccion">
+          <!-- Elegir otra escuela no la abre: la abre el botón, porque abrirla vuelve a cargar la
+               página, y con el teclado cada flecha cambiaría de escuela (WCAG 3.2.2, orden #77). -->
           <div class="campo">
             <label class="rotulo" for="escuela">Escuela</label>
-            <select id="escuela" disabled></select>
+            <div class="campo-fila">
+              <select id="escuela" disabled></select>
+              <button type="button" class="boton" id="ver-escuela" disabled>Ver esta escuela</button>
+            </div>
           </div>
           <fieldset class="con-leyenda">
             <legend class="rotulo">Para quién es el texto</legend>

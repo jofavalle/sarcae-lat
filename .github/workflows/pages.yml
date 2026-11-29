@@ -1,0 +1,36 @@
+# La reserva del sitio en GitHub Pages, por si Cloudflare Pages falla durante la evaluación
+# (ADR-001, alojamiento). Publica `web/`, lo mismo que Cloudflare según wrangler.toml, y nada
+# más: `functions/` no existe en GitHub Pages, así que `api/asistente` no responde y la
+# interfaz enseña las respuestas de reserva. El sitio vive en /sarcae-lat/.
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un despliegue a la vez: el que llega espera al que está en curso, sin cancelarlo.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+      - id: despliegue
+        uses: actions/deploy-pages@v5

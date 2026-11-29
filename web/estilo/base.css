@@ -177,13 +177,16 @@ select:disabled { opacity: 0.6; cursor: default; }
 
 /* La escuela y el registro, en la columna de lectura. */
 .eleccion { display: grid; gap: var(--e-3); }
-.campo { display: grid; gap: var(--e-1); justify-items: start; min-width: 0; }
+.campo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-1); justify-items: start; min-width: 0; }
 .campo select {
   width: 100%;
   background: var(--superficie-2); border: 1px solid var(--borde); border-radius: var(--radio-1);
   padding: 4px var(--e-2); font-size: var(--t-pequeno); cursor: pointer;
 }
 .campo select option { background: var(--superficie-solida); color: var(--texto); }
+/* El selector de escuela y su botón, en una fila que se parte si no caben. */
+.campo-fila { display: flex; flex-wrap: wrap; gap: var(--e-2); width: 100%; }
+.campo-fila select { flex: 1 1 12rem; width: auto; min-width: 0; }
 
 /* minmax(0, 1fr): lo que lleva dentro no ensancha la columna ni la monta sobre la escena. */
 .capa-info { grid-area: info; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); align-content: start; }
@@ -311,7 +314,9 @@ fieldset.celda .segmentado { clear: both; justify-self: start; }
 .leyenda { font-size: var(--t-nota); color: var(--texto-2); max-width: 90ch; }
 
 /* Secciones bajo el escenario */
-.seccion { max-width: 1080px; margin: 0 auto; padding: var(--e-12) var(--e-8) 0; display: grid; gap: var(--e-4); }
+/* minmax(0, 1fr): una palabra o un campo largo no ensanchan la columna más que la pantalla, y
+   a 320 px no aparece el desplazamiento horizontal (WCAG 1.4.10, orden #77). */
+.seccion { max-width: 1080px; margin: 0 auto; padding: var(--e-12) var(--e-8) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); }
 .seccion h2 { font-size: var(--t-titulo); font-weight: 600; line-height: var(--interlineado-corto); }
 .entradilla { color: var(--texto-2); max-width: 68ch; }
 
@@ -334,7 +339,7 @@ fieldset.celda .segmentado { clear: both; justify-self: start; }
 .lista-paradas .pregunta-texto { color: var(--texto); padding-left: var(--e-3); border-left: 2px solid var(--accion); }
 .lista-paradas .pregunta-texto strong { display: block; font-size: var(--t-rotulo); color: var(--accion); font-weight: 600; }
 
-.pregunta { display: grid; gap: var(--e-2); max-width: 760px; }
+.pregunta { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-2); max-width: 760px; }
 .pregunta-fila { display: flex; gap: var(--e-2); padding: var(--e-2); background: var(--superficie-2); border: 1px solid var(--borde); border-radius: var(--radio-3); }
 .pregunta input { flex: 1; min-width: 0; padding: var(--e-2) var(--e-3); background: transparent; border: 0; }
 .pregunta input::placeholder { color: var(--texto-2); }
