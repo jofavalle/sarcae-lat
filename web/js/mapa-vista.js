@@ -11,8 +11,8 @@
 
 import { posicionSol } from "./sol.js";
 import {
-  FALTA, GRUPOS, ROTULO_CALOR, atribucion, atribucionCobertura, coma, estilo, fuentesCobertura,
-  limitesDelMapa, luz, mezclar, rampa, resumenCalor, visibles,
+  FALTA, GRUPOS, ROTULO_CALOR, atribucion, atribucionCobertura, coma, edificioDeLaEscuela, estilo,
+  fuentesCobertura, limitesDelMapa, luz, mezclar, rampa, resumenCalor, visibles,
 } from "./mapa-capas.js";
 
 const VENDOR = new URL("../vendor/maplibre-gl-6.20.0/", import.meta.url);
@@ -27,7 +27,7 @@ const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "
 // Los textos de los controles de MapLibre, en español.
 const LOCALE = {
   "AttributionControl.ToggleAttribution": "Mostrar u ocultar las fuentes",
-  "Map.Title": "Mapa del entorno de la escuela. Lo que enseña está también en texto, debajo.",
+  "Map.Title": "Mapa del entorno de la escuela. Lo que enseña está también en «El mapa, en texto».",
   "NavigationControl.ResetBearing": "Arrastrar para girar el mapa; pulsar para orientarlo al norte",
   "NavigationControl.ZoomIn": "Acercar",
   "NavigationControl.ZoomOut": "Alejar",
@@ -138,6 +138,7 @@ function colores() {
     sombra: c("--sombra-mapa"),
     muro: c("--muro-claro"),
     muroSupuesto: c("--muro-oscuro"),
+    accion: c("--accion"),
   };
 }
 
@@ -172,16 +173,31 @@ function cajaAlrededor(p, radio) {
   return [[p.lon - dLon, p.lat - dLat], [p.lon + dLon, p.lat + dLat]];
 }
 
+// La bandera de la escuela, en SVG: el asta en el color del texto y el paño en el de acento.
+function banderaEscuela() {
+  const caja = html("div", { class: "marca-escuela", "aria-hidden": "true" });
+  caja.innerHTML = '<svg viewBox="0 0 24 42" width="24" height="42"><line class="asta" x1="5" y1="3" x2="5" y2="40"/><path class="pano" d="M6 4 21 9.5 6 15Z"/><circle class="pie" cx="5" cy="40" r="2"/></svg>';
+  return caja;
+}
+
 // La leyenda y el texto
 
 const muestra = (clase, color) => html("span", { class: `muestra ${clase}`, style: color ? `--muestra: ${color}` : null, "aria-hidden": "true" });
 const clave = (m, texto) => html("li", {}, m, html("span", { texto }));
+
+// El edificio de la escuela (#127): el que contiene su punto o el más cercano, que no es todo
+// el predio.
+const textoEscuela = (e) => (e.como === "contiene"
+  ? "Edificio en el punto de la escuela (aproximado: no marca todo el predio)"
+  : `Edificio grande más cercano al punto de la escuela, a ${entero(Math.round(e.distancia))} m (aproximado: no marca todo el predio)`);
 
 function claveEdificios(datos, c) {
   if (!datos.edificios) return [html("li", { class: "falta", texto: FALTA.edificios })];
   const supuestos = datos.edificios.features.filter((f) => f.properties?.altura_supuesta).length;
   const lista = [clave(muestra("muestra-relleno", c.muro), supuestos ? "Edificio con altura estimada" : "Edificio")];
   if (supuestos) lista.push(clave(muestra("muestra-relleno", c.muroSupuesto), "Edificio sin dato de altura, dibujado con 3,0 m"));
+  if (datos.enEscuela) lista.unshift(clave(muestra("muestra-relleno", c.accion), textoEscuela(datos.enEscuela)));
+  lista.push(clave(muestra("muestra-aro", c.accion), "Aro y bandera de la escuela, en su punto"));
   return lista;
 }
 
@@ -265,6 +281,8 @@ function textoAlternativo({ datos, calor, cobertura, punto }) {
     entrada("Edificios",
       `${entero(ed.features.length)} contornos de edificios${supuestos ? `, ${entero(supuestos)} de ellos sin dato de altura y dibujados con 3,0 m` : ""}.`,
       alturas.length ? `Las alturas van de ${coma(Math.min(...alturas))} a ${coma(Math.max(...alturas))} m.` : null,
+      datos.enEscuela ? `En el color de acento: ${textoEscuela(datos.enEscuela).charAt(0).toLowerCase()}${textoEscuela(datos.enEscuela).slice(1)}. Lo rodea un aro, y una bandera señala el punto de la escuela.`
+        : "Ningún edificio está en el punto de la escuela ni a menos de 30 m: el punto lo señalan un aro y una bandera.",
       ed.metadatos?.limite);
   }
 
@@ -321,7 +339,14 @@ export async function montar(montaje, ctx) {
     lienzo, aviso);
   const caja = html("div", { class: "mapa-leyenda" });
   montaje.classList.add("con-mapa");
-  montaje.replaceChildren(escena, caja);
+  // La leyenda y el texto, en la columna lateral de Explorar si existe (orden #127).
+  const notas = document.getElementById("mapa-notas");
+  if (notas) {
+    montaje.replaceChildren(escena);
+    notas.replaceChildren(caja);
+  } else {
+    montaje.replaceChildren(escena, caja);
+  }
 
   const { datos, urls, cobertura: coberturaPng } = await cargarCapas(estado0.escuela);
   const limites = limitesDelMapa(datos);
@@ -329,6 +354,7 @@ export async function montar(montaje, ctx) {
   datos.nombre = punto?.nombre ?? "la escuela";
   const c = colores();
   const calor = resumenCalor(datos.calorGeojson, punto);
+  datos.enEscuela = punto ? edificioDeLaEscuela(datos.edificios, punto) : null;
   c.calor = calor ? rampa(c.neutro, c.calorToken, calor.clases.length) : [];
   const cobertura = coberturaPng ? await clasesPresentes(coberturaPng, datos.capas.clases ?? []) : null;
   const solDe = (e) => {
@@ -351,7 +377,7 @@ export async function montar(montaje, ctx) {
   };
   if (!punto || !limites) return sinMapa("Todavía no hay capas del mapa para esta escuela. La ficha y la maqueta genérica siguen disponibles.");
   if (!hayWebgl2()) {
-    return sinMapa("Este navegador no puede dibujar el mapa: le falta WebGL2, o tiene desactivada la aceleración por hardware. Lo que enseña el mapa está abajo, en texto, y la ficha y la maqueta genérica siguen disponibles.");
+    return sinMapa("Este navegador no puede dibujar el mapa: le falta WebGL2, o tiene desactivada la aceleración por hardware. Lo que enseña el mapa está en «El mapa, en texto», y la ficha y la maqueta genérica siguen disponibles.");
   }
 
   let maplibre;
@@ -362,7 +388,7 @@ export async function montar(montaje, ctx) {
     const e = ctx.estado;
     mapa = new maplibre.Map({
       container: lienzo,
-      style: estilo({ capas: datos, urls, colores: c, punto, calor, sol: solDe(e), capa: e.capa, vista: e.vista }),
+      style: estilo({ capas: datos, urls, colores: c, punto, calor, sol: solDe(e), capa: e.capa, vista: e.vista, enEscuela: datos.enEscuela }),
       bounds: cajaAlrededor(punto, RADIO_M),
       maxBounds: [[limites[0], limites[1]], [limites[2], limites[3]]],
       maxPitch: e.vista === "3d" ? 60 : 0,
@@ -371,14 +397,18 @@ export async function montar(montaje, ctx) {
     });
   } catch (error) {
     console.error(error);
-    return sinMapa("El mapa no pudo arrancar en este navegador. Lo que enseña está abajo, en texto, y la ficha y la maqueta genérica siguen disponibles.");
+    return sinMapa("El mapa no pudo arrancar en este navegador. Lo que enseña está en «El mapa, en texto», y la ficha y la maqueta genérica siguen disponibles.");
   }
   mapa.addControl(new maplibre.NavigationControl({ visualizePitch: true }), "top-right");
+  // La bandera de la escuela (#127): un marcador HTML delgado, del mismo tamaño en pantalla a
+  // cualquier zum, clavado en su punto y sobre el relieve en 3D. Sin texto: lo dice la leyenda.
+  new maplibre.Marker({ element: banderaEscuela(), anchor: "bottom-left", offset: [-5, 1] })
+    .setLngLat([punto.lon, punto.lat]).addTo(mapa);
   mapa.addControl(new maplibre.ScaleControl({ unit: "metric" }), "bottom-left");
   mapa.on("error", (ev) => console.warn("Mapa:", ev.error?.message ?? ev));
-  // Si tarda, se dice; si no llega nunca, la alternativa en texto sigue debajo.
+  // Si tarda, se dice; si no llega nunca, la alternativa en texto sigue al lado.
   const lento = setTimeout(() => {
-    aviso.textContent = "El mapa está tardando en cargar. Lo que enseña está también abajo, en texto.";
+    aviso.textContent = "El mapa está tardando en cargar. Lo que enseña está también en «El mapa, en texto».";
   }, 20000);
   await new Promise((ok) => mapa.once("load", ok));
   clearTimeout(lento);

@@ -34,6 +34,7 @@ Cada licencia se leyó en el sitio de quien produce el dato.
 | GHCNh v1, El Dorado (Bogotá, Colombia, `COI0000SKBO`) y La Chinita (Maracaibo, Venezuela, `VEI0000SVMC`) | NOAA NCEI | CC0 según la ficha del conjunto, pero el inventario sub-diario v3.0.0 de C3S y NCEI marca las dos estaciones como `non_commercial`: las series no se versionan y solo se publica la métrica (#46) | [Ficha de NCEI](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC01688) · [Lista de estaciones](https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-station-list.txt) | 2026-11-27 | Contraste de ERA5 contra estaciones de las réplicas |
 | Observaciones in situ de superficie terrestre v3.0.0 (`insitu-observations-surface-land`), Santa Ana/El Palmar (El Salvador, `ESI0000MSSA`) | C3S y NOAA NCEI; los datos de la estación son reportes de aeropuerto de la OACI (fuente 223) | CC BY 4.0 el conjunto, con su política de datos v3.0. El inventario sub-diario v3.0.0 marca la estación como `non_commercial`: la serie no se versiona y solo se publica la métrica (#39) | https://cds.climate.copernicus.eu/datasets/insitu-observations-surface-land | 2026-11-27 | Contraste horario de ERA5 en la escuela ancla, en el horario escolar |
 | Manual de Diseño Mi Nueva Escuela (2022) | MINEDUCYT, El Salvador | sin licencia declarada: solo se usan sus medidas y criterios, citando la página, y no se copian sus figuras | https://www.mined.gob.sv/licitacion/2023/46-2023-SDO/anexo2/MANUAL%20DE%20DISE%C3%91O-MI%20NUEVA%20ESCUELA.pdf | 2026-11-27 | Medidas de aulas y criterios de ventilación, sombra y aguas lluvias (`docs/refs/manual-mi-nueva-escuela.md`) |
+| Natural Earth 1:110m Cultural Vectors, Admin 0 – Countries, v5.1.2 (`ne_110m_admin_0_countries.geojson`, SHA-256 `6866c877…977f`) | Natural Earth, con el apoyo de NACIS | dominio público ([condiciones de uso](https://www.naturalearthdata.com/about/terms-of-use/)) | https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2 | 2026-11-28 | El globo de puntos de la portada (`web/img/globo.svg`, de `python -m src.globo`, #127) |
 
 No se usa el Copernicus DEM GLO-30. La licencia de su instancia pública, COP-DEM-GLO-30-F
 ("Full, Free & Open", p. 22 del PDF), permite reproducir, distribuir y adaptar gratis (art. 4 y
@@ -48,6 +49,11 @@ consultadas el 2026-11-27.
 
 Textos consultados el 2026-11-27. El control de atribución del mapa muestra el crédito de cada
 capa. En los recortes con CC BY 4.0 se indica también la licencia y qué se modificó.
+
+- **La imagen del mapa 3D de la portada** (`web/img/portada-3d.webp`, #127). La genera
+  `python -m src.captura` con el mapa 3D del sitio sobre la escuela ancla, así que contiene
+  datos de NASADEM, ESA WorldCover (CC BY 4.0) y Google Open Buildings (CC BY 4.0), recortados
+  y dibujados en volumen. Su pie, en la portada, cita las tres fuentes.
 
 - **Mistral Small 3.1 24B Instruct 2503**. Modelo de Mistral AI bajo Apache 2.0, usado por el
   asistente en Workers AI, con la ficha de cada escuela. [Ficha del modelo](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503)

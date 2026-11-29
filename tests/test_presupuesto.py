@@ -200,5 +200,6 @@ def test_la_primera_pantalla_lista_todo_lo_que_enlaza(tmp_path):
     assert not any(r.startswith("vendor/") for r in rutas)
 
 
-def test_la_primera_pantalla_cabe_en_150_kb(capsys):
-    assert presupuesto.main([str(WEB), "--lista", str(PRIMERA), "--limite-kb", "150"]) == 0
+def test_la_primera_pantalla_cabe_en_200_kb(capsys):
+    # El límite de la ADR-001, cambiado de 150 a 200 KB el 2026-11-28 (#127).
+    assert presupuesto.main([str(WEB), "--lista", str(PRIMERA), "--limite-kb", "200"]) == 0

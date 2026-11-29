@@ -1,16 +1,16 @@
 /* Estilo de web/js/mapa.js y mapa-vista.js: el mapa 2D y 3D (orden #66). Todo valor sale de
    tokens.css. El CSS de MapLibre se carga con el mapa, desde web/vendor/. */
 
-/* Con el mapa a la vista, el lienzo crece con él, y la maqueta genérica se aparta entera: su
-   leyenda, la sombra del patio y las rutas hipotéticas son de una escuela tipo, y no se
-   enseñan junto a una escuela concreta (docs/PLAN.md, sección 7). */
-.lienzo:has(> #mapa:not([hidden])) { aspect-ratio: auto; min-height: 0; }
+/* Con el mapa a la vista, la maqueta genérica se aparta entera: su leyenda, la sombra del
+   patio y las rutas hipotéticas son de una escuela tipo, y no se enseñan junto a una escuela
+   concreta (docs/PLAN.md, sección 7). El mapa llena el lienzo, y su leyenda va en
+   #mapa-notas, en la columna lateral (orden #127). */
 .lienzo:has(> #mapa:not([hidden])) > #maqueta { display: none; }
-#mapa { display: grid; gap: var(--e-4); align-content: start; }
+#mapa { display: grid; }
 
-.mapa-escena { position: relative; }
+.mapa-escena { position: relative; height: 100%; min-height: 0; }
 .mapa-lienzo {
-  height: clamp(320px, 62vh, 640px);
+  height: 100%;
   border: 1px solid var(--borde); border-radius: var(--radio-3); overflow: hidden;
   background: var(--fondo-escena);
 }
@@ -46,7 +46,7 @@
 
 /* Con la vista 2D o 3D en el enlace, el mapa espera a que se pida. */
 .mapa-pedir {
-  display: grid; place-content: center; gap: var(--e-2); min-height: 320px; padding: var(--e-8);
+  display: grid; place-content: center; gap: var(--e-2); height: 100%; padding: var(--e-8);
   border: 1px dashed var(--borde-fuerte); border-radius: var(--radio-3);
 }
 
@@ -63,6 +63,14 @@
 .muestra-sin-dato { border: 1px dashed var(--texto-2); }
 .muestra-escuela { border: 2px dashed var(--texto); border-radius: 0; }
 .muestra-escuela-punto { border-radius: 50%; border: 3px solid var(--texto); }
+.muestra-aro { border-radius: 50%; border: 2px dashed var(--muestra); }
+
+/* La bandera de la escuela (#127): delgada, y sin texto dentro del lienzo (ADR-001). */
+.marca-escuela { pointer-events: none; filter: drop-shadow(0 1px 2px var(--sombra-mapa)); }
+.marca-escuela svg { display: block; overflow: visible; }
+.marca-escuela .asta { stroke: var(--texto); stroke-width: 2; stroke-linecap: round; }
+.marca-escuela .pano { fill: var(--accion); stroke: color-mix(in oklab, var(--accion) 70%, var(--fondo)); stroke-width: 0.8; stroke-linejoin: round; }
+.marca-escuela .pie { fill: var(--accion); stroke: var(--texto); stroke-width: 1.2; }
 .mapa-limite {
   margin: 0; max-width: 70ch; padding-left: var(--e-3);
   border-left: 2px solid var(--borde-fuerte);
@@ -80,7 +88,3 @@
 .mapa-texto-lista dd { margin: 0; color: var(--texto-2); }
 .mapa-subtitulo { font-size: var(--t-rotulo); font-weight: 600; margin: var(--e-4) 0 var(--e-1); }
 .mapa-fuentes { margin: 0; padding-left: var(--e-5); color: var(--texto-2); display: grid; gap: var(--e-1); overflow-wrap: anywhere; }
-
-@media (max-width: 640px) {
-  .mapa-lienzo { height: clamp(280px, 75vw, 480px); }
-}

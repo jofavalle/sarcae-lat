@@ -1,0 +1,138 @@
+/* Estilo de la portada (js/portada.js) y de la guía de la primera visita (js/guia.js), orden
+   #127. Todo valor sale de tokens.css: el acento marca lo que se puede pulsar (los países y las
+   escuelas), y el sol, las marcas de las escuelas. */
+
+/* La portada: el texto a la izquierda y el globo a la derecha, del alto de la pantalla bajo la
+   cabecera. */
+.portada {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: max(34rem, calc(100dvh - var(--arriba, 5rem)));
+  background: var(--halo), var(--fondo-escena);
+  border-bottom: 1px solid var(--borde);
+  overflow: hidden;
+}
+.portada-texto {
+  position: relative; z-index: 1;
+  display: grid; align-content: center; gap: var(--e-3);
+  max-width: 38rem; justify-self: end;
+  padding: var(--e-6) var(--e-6) var(--e-6) clamp(var(--e-6), 5vw, var(--e-16));
+}
+/* El titular, en dos líneas como mucho: entre el título de sección y 1,25 veces el de portada,
+   para que la imagen y el botón quepan en la pantalla. */
+.portada h1 {
+  font-size: clamp(var(--t-titulo), 2.5vw, calc(var(--t-portada) * 1.25)); font-weight: 600;
+  line-height: var(--interlineado-corto); letter-spacing: -0.01em; max-width: 22ch;
+}
+.portada .entrada { max-width: 60ch; font-size: var(--t-pequeno); }
+.portada-vista {
+  display: grid; gap: var(--e-2); margin-top: var(--e-2);
+  padding: var(--e-2); border: 1px solid var(--borde); border-radius: var(--radio-3);
+  background: var(--superficie); box-shadow: var(--sombra-panel);
+}
+.portada-vista img { display: block; width: 100%; height: auto; border-radius: var(--radio-2); background: var(--fondo); }
+/* En una pantalla baja, la imagen pierde alto, recortada por arriba y por abajo, para que el
+   botón quepa sin desplazar: unas 29rem van a la cabecera, al texto, al pie y al botón. */
+@media (min-width: 901px) {
+  .portada-vista img { max-height: max(9rem, calc(100dvh - 29rem)); object-fit: cover; }
+}
+.portada-vista figcaption { padding: 0 var(--e-1) var(--e-1); font-size: var(--t-nota); color: var(--texto-2); }
+.portada-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-4); }
+
+/* El globo: pegado al borde derecho y recortado por la portada. --r es el ancho entre el alto
+   de su viewBox, que pone portada.js. */
+.portada-globo { position: relative; min-height: 0; container-type: size; }
+.globo-marco {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  height: min(106cqh, calc(100cqw / var(--r, 1)));
+  aspect-ratio: var(--r, 1);
+}
+.globo-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.globo-mar-luz { stop-color: color-mix(in oklab, var(--foco) 18%, var(--fondo-escena)); }
+.globo-mar-borde { stop-color: var(--fondo); }
+.globo-aire-0 { stop-color: var(--foco); stop-opacity: 0; }
+.globo-aire-1 { stop-color: var(--foco); stop-opacity: 0.16; }
+.globo-borde { fill: none; stroke: var(--borde-fuerte); stroke-width: 1; }
+/* Los puntos de tierra: más tenues hacia el borde, como en una esfera. */
+.globo-puntos { fill: none; stroke: var(--texto-2); stroke-linecap: round; }
+.globo-puntos.p1 { stroke-opacity: 0.22; }
+.globo-puntos.p2 { stroke-opacity: 0.38; }
+.globo-puntos.p3 { stroke-opacity: 0.55; }
+.globo-puntos.p4 { stroke-opacity: 0.72; }
+.globo-pais {
+  fill: var(--accion); fill-opacity: 0.5; stroke: var(--accion); stroke-width: 1.5; stroke-linejoin: round;
+  cursor: pointer; transition: fill-opacity var(--mov-rapido) var(--curva);
+}
+.globo-pais.encendido { fill-opacity: 0.9; }
+.globo-marca { fill: var(--sol); stroke: var(--superficie-solida); stroke-width: 2; cursor: pointer; }
+.globo-marca.encendida { stroke: var(--texto); }
+.globo-pulso {
+  fill: none; stroke: var(--sol); stroke-width: 2; pointer-events: none;
+  transform-box: fill-box; transform-origin: center;
+  animation: globo-latir 2.4s var(--curva) infinite;
+}
+@keyframes globo-latir {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(3.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .globo-pulso { animation: none; opacity: 0.45; }
+}
+
+/* Las escuelas: sin globo, una lista; con él, cada una junto a su marca, hacia su ancla. */
+.globo-escuelas { display: grid; gap: var(--e-2); }
+.con-globo .globo-escuelas { position: absolute; inset: 0; display: block; pointer-events: none; }
+.globo-escuelas li.en-globo { position: absolute; left: var(--x); top: var(--y); width: max-content; max-width: 15rem; pointer-events: auto; }
+.en-globo[data-ancla="no"] { transform: translate(calc(-100% - 10px), calc(-100% - 10px)); }
+.en-globo[data-ancla="ne"] { transform: translate(10px, calc(-100% - 10px)); }
+.en-globo[data-ancla="so"] { transform: translate(calc(-100% - 10px), 10px); }
+.en-globo[data-ancla="se"] { transform: translate(10px, 10px); }
+.en-globo[data-ancla="o"] { transform: translate(calc(-100% - 14px), -50%); }
+.en-globo[data-ancla="e"] { transform: translate(14px, -50%); }
+.globo-escuela {
+  display: grid; gap: 1px; padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--borde-fuerte); border-radius: var(--radio-2);
+  background: var(--superficie-fuerte);
+  -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque);
+  box-shadow: var(--sombra-panel);
+  color: var(--texto); text-decoration: none;
+  transition: border-color var(--mov-rapido) var(--curva);
+}
+.globo-escuela:hover, .globo-escuela:focus-visible { border-color: var(--accion); }
+.globo-nombre { font-size: var(--t-rotulo); font-weight: 600; line-height: var(--interlineado-corto); }
+.globo-lugar { font-size: var(--t-nota); color: var(--texto-2); }
+.globo-nota {
+  position: absolute; right: var(--e-6); bottom: var(--e-4); z-index: 1; max-width: 22rem;
+  padding: var(--e-1) var(--e-3); border-radius: var(--radio-2); background: var(--superficie-fuerte);
+}
+
+/* En una columna: el texto, y debajo el globo con las escuelas en lista. */
+@media (max-width: 900px) {
+  .portada { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .portada-texto { justify-self: stretch; max-width: none; padding: var(--e-8) var(--e-5) var(--e-4); }
+  .portada-globo { container-type: normal; display: grid; gap: var(--e-3); padding: 0 0 var(--e-6); }
+  .globo-marco { position: static; transform: none; height: auto; aspect-ratio: auto; }
+  .globo-svg { height: auto; }
+  .con-globo .globo-escuelas { position: static; display: grid; gap: var(--e-2); padding: var(--e-3) var(--e-5) 0; pointer-events: auto; }
+  .globo-escuelas li.en-globo { position: static; transform: none; width: auto; max-width: none; }
+  .globo-nota { position: static; max-width: none; margin: 0 var(--e-5); padding: 0; background: none; }
+}
+
+/* La guía de la primera visita: un <dialog> nativo, modal. */
+.guia {
+  width: min(32rem, calc(100vw - 2 * var(--e-4))); padding: 0;
+  border: 1px solid var(--borde-fuerte); border-radius: var(--radio-3);
+  background: var(--superficie-solida); color: var(--texto);
+  box-shadow: var(--sombra-panel);
+}
+.guia::backdrop {
+  background: color-mix(in srgb, var(--fondo) 70%, transparent);
+  -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque);
+}
+.guia-caja { display: grid; gap: var(--e-4); padding: var(--e-6); }
+.guia-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-1) var(--e-3); }
+.guia-paso { display: grid; gap: var(--e-2); }
+.guia-paso h2 { font-size: var(--t-titulo); font-weight: 600; line-height: var(--interlineado-corto); }
+.guia-paso p { color: var(--texto-2); }
+.guia-paso .nota { color: var(--texto-2); }
+.guia-acciones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-2); }
+.guia-pasar { display: flex; gap: var(--e-2); }

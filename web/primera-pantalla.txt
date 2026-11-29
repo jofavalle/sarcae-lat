@@ -1,7 +1,8 @@
 # Lo que carga la primera pantalla de la escuela ancla, sin el mapa ni la maqueta 3D, para
-# medirlo contra los 150 KB con gzip -9 de la ADR-001 (orden #64):
+# medirlo contra los 200 KB con gzip -9 de la ADR-001 (orden #64; el límite era de 150 KB hasta
+# la #127, que añadió la portada):
 #
-#   python -m src.presupuesto web --lista web/primera-pantalla.txt --limite-kb 150
+#   python -m src.presupuesto web --lista web/primera-pantalla.txt --limite-kb 200
 #
 # Una ruta por línea, relativa a web/. Quien añada un archivo a la primera pantalla lo añade
 # también aquí: tests/test_presupuesto.py comprueba que están todos los que enlazan index.html
@@ -11,6 +12,7 @@
 index.html
 estilo/tokens.css
 estilo/base.css
+estilo/portada.css
 estilo/ficha.css
 estilo/maqueta.css
 estilo/mapa.css
@@ -26,6 +28,10 @@ js/maqueta.js
 js/mapa.js
 js/recorrido.js
 js/asistente.js
+js/portada.js
+js/pantalla.js
+js/guia.js
+js/pestanas.js
 
 # Las fuentes tipográficas. IBM Plex Mono 400 puede no descargarse, porque la primera pantalla
 # solo usa la 500 para la hora; se cuenta igual, por si alguna pantalla la pide.
@@ -47,6 +53,11 @@ datos/comun/limites.json
 datos/comun/glosario.json
 datos/comun/maqueta-generica.json
 material/material.json
+
+# La portada (#127): el globo de puntos, que portada.js pide al abrir la página, y la imagen
+# del mapa 3D de la escuela ancla. Cuentan en la fila de imágenes de la ADR-001.
+img/globo.svg
+img/portada-3d.webp
 
 # Las respuestas de reserva del asistente (#73): js/asistente.js las pide al abrir la página,
 # porque las preguntas frecuentes se ven siempre.

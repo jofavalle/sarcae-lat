@@ -18,11 +18,17 @@ import * as maqueta from "./js/maqueta.js";
 import * as mapa from "./js/mapa.js";
 import * as recorrido from "./js/recorrido.js";
 import * as asistente from "./js/asistente.js";
+import * as portada from "./js/portada.js";
+import * as pantalla from "./js/pantalla.js";
+import * as guia from "./js/guia.js";
+// Las pestañas van las últimas: ven lo que dejaron los demás (#material sin material) y ponen
+// Anterior y Siguiente al final de cada sección ya llena (orden #127).
+import * as pestanas from "./js/pestanas.js";
 // sol.js no es un módulo con iniciar: es la función pura de la posición del sol, que importa
 // la maqueta. Se importa aquí para que entre en la primera pantalla con los demás.
 import "./js/sol.js";
 
-const MODULOS = { ficha, maqueta, mapa, recorrido, asistente };
+const MODULOS = { ficha, maqueta, mapa, recorrido, asistente, portada, pantalla, guia, pestanas };
 
 const REGISTROS = ["estudiante", "docente", "direccion"];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -43,10 +49,11 @@ const opcion = (lista) => (v) => (lista.includes(v) ? v : undefined);
 //   dia           día del año, de 1 a 366, para el sol de la maqueta (105 es el 15 de abril)
 //   hora          hora local, de 6 a 18, en cuartos de hora
 //   capa          sombra, calor o agua
-//   vista         maqueta, 2d o 3d
+//   vista         maqueta, 2d o 3d; 3d desde la #127, que abre Explorar en el mapa 3D
 //   parada        el id de una parada de recorrido.json, o null para la primera
 //   episodio      el índice de clima.json → episodios.lista, de 0 a 2, o null sin episodio
 //   horaEpisodio  la hora local del episodio, de 0 a 23, o null
+//   escenario     la situación de la maqueta (#127): calor, lluvia o evacuacion, o null
 const ESTADO = {
   escuela: { defecto: null, validar: (v) => (esSlug(v) ? v : undefined) },
   registro: { defecto: "docente", validar: opcion(REGISTROS) },
@@ -60,10 +67,11 @@ const ESTADO = {
     },
   },
   capa: { defecto: "sombra", validar: opcion(["sombra", "calor", "agua"]) },
-  vista: { defecto: "maqueta", validar: opcion(["maqueta", "2d", "3d"]) },
+  vista: { defecto: "3d", validar: opcion(["maqueta", "2d", "3d"]) },
   parada: { defecto: null, validar: (v) => (v === null || esSlug(v) ? v : undefined) },
   episodio: { defecto: null, validar: (v) => (v === null ? v : entero(0, 2)(v)) },
   horaEpisodio: { defecto: null, validar: (v) => (v === null ? v : entero(0, 23)(v)) },
+  escenario: { defecto: null, validar: (v) => (v === null || v === "" ? null : opcion(["calor", "lluvia", "evacuacion"])(v)) },
 };
 const SIEMPRE_EN_URL = ["escuela", "registro"];
 
@@ -250,4 +258,6 @@ async function arrancar() {
   }
 }
 
+// La pestaña del enlace se enseña antes de esperar los datos (js/pestanas.js).
+pestanas.preparar();
 arrancar();

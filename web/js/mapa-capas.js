@@ -57,6 +57,90 @@ export function contiene(geometria, lon, lat) {
     dentroDelAnillo(exterior, lon, lat) && !huecos.some((h) => dentroDelAnillo(h, lon, lat)));
 }
 
+// La escuela en el mapa (orden #127). Los edificios no dicen cuáles son de la escuela: se marca
+// el que contiene su punto o, si ninguno, el más grande de los que tienen el borde a menos de
+// CERCA_M (el más cercano, a igual tamaño): una escuela suele ser de los edificios grandes de su
+// manzana, y así no se marca un cobertizo vecino. Es una aproximación, que no marca todo el
+// predio, y la leyenda lo dice.
+const CERCA_M = 30;
+const M_POR_GRADO_LAT = 110540;
+const mPorGradoLon = (lat) => 111320 * Math.cos((lat * Math.PI) / 180);
+const anilloExterior = (g) => (g?.type === "Polygon" ? g.coordinates[0]
+  : g?.type === "MultiPolygon" ? g.coordinates[0][0] : null);
+const metros = (punto, [lon, lat]) =>
+  Math.hypot((lon - punto.lon) * mPorGradoLon(punto.lat), (lat - punto.lat) * M_POR_GRADO_LAT);
+
+// Un anillo en metros, con el punto en el origen: x al este, y al norte.
+const enMetros = (punto, anillo) => anillo.map(([lon, lat]) =>
+  [(lon - punto.lon) * mPorGradoLon(punto.lat), (lat - punto.lat) * M_POR_GRADO_LAT]);
+
+// La distancia del origen al borde de un anillo en metros.
+function distanciaAlBorde(m) {
+  let d = Infinity;
+  for (let i = 1; i < m.length; i++) {
+    const [ax, ay] = m[i - 1];
+    const [bx, by] = m[i];
+    const largo2 = (bx - ax) ** 2 + (by - ay) ** 2;
+    const t = largo2 ? Math.max(0, Math.min(1, -(ax * (bx - ax) + ay * (by - ay)) / largo2)) : 0;
+    d = Math.min(d, Math.hypot(ax + t * (bx - ax), ay + t * (by - ay)));
+  }
+  return d;
+}
+// El área de un anillo cerrado en metros, con la fórmula del lazo.
+const area = (m) => Math.abs(m.slice(1).reduce((t, [x, y], i) => t + m[i][0] * y - x * m[i][1], 0)) / 2;
+
+/**
+ * El edificio de la escuela: { indice, como, distancia }, con como "contiene" o "cercano" y la
+ * distancia en metros del punto al borde del edificio, o null si ninguno tiene el borde a menos
+ * de CERCA_M.
+ */
+export function edificioDeLaEscuela(edificios, punto) {
+  const features = edificios?.features ?? [];
+  if (!punto) return null;
+  const dentro = features.findIndex((f) => contiene(f.geometry, punto.lon, punto.lat));
+  if (dentro >= 0) return { indice: dentro, como: "contiene", distancia: 0 };
+  let mejor = null;
+  features.forEach((f, indice) => {
+    const anillo = anilloExterior(f.geometry);
+    if (!anillo?.length) return;
+    const m = enMetros(punto, anillo);
+    const distancia = distanciaAlBorde(m);
+    if (distancia > CERCA_M) return;
+    const a = area(m);
+    // El más grande; a un 10 % de tamaño, el más cercano.
+    if (!mejor || a > mejor.area * 1.1 || (a >= mejor.area / 1.1 && distancia < mejor.distancia)) {
+      mejor = { indice, como: "cercano", distancia, area: a };
+    }
+  });
+  return mejor && { indice: mejor.indice, como: mejor.como, distancia: mejor.distancia };
+}
+
+/** Los edificios con escuela: true en el de la escuela, sin tocar los datos cargados. */
+export function marcarEscuela(edificios, enEscuela) {
+  if (!edificios || !enEscuela) return edificios;
+  return {
+    ...edificios,
+    features: edificios.features.map((f, i) => (i === enEscuela.indice
+      ? { ...f, properties: { ...f.properties, escuela: true } } : f)),
+  };
+}
+
+/** Un círculo de `radio` metros alrededor del punto, como Polygon de `n` lados. */
+export function circulo(punto, radio, n = 64) {
+  const anillo = Array.from({ length: n + 1 }, (_, i) => {
+    const a = (2 * Math.PI * (i % n)) / n;
+    return [punto.lon + (radio * Math.cos(a)) / mPorGradoLon(punto.lat),
+      punto.lat + (radio * Math.sin(a)) / M_POR_GRADO_LAT];
+  });
+  return { type: "Polygon", coordinates: [anillo] };
+}
+
+/** El radio del aro: lo más lejano del edificio de la escuela más 10 m, o 25 m sin edificio. */
+export function radioDelAro(punto, edificios, enEscuela) {
+  const anillo = enEscuela ? anilloExterior(edificios?.features?.[enEscuela.indice]?.geometry) : null;
+  return anillo?.length ? 10 + Math.max(...anillo.map((v) => metros(punto, v))) : 25;
+}
+
 /** La caja [oeste, sur, este, norte] de una lista de posiciones, o null. */
 export function caja(posiciones) {
   if (!posiciones.length) return null;
@@ -215,6 +299,7 @@ export function visibles(capa, vista, hay) {
     agua: hay.agua && capa === "agua",
     planta: hay.edificios && !en3d,
     volumenes: hay.edificios && en3d,
+    aro: true,
   };
 }
 
@@ -226,14 +311,17 @@ export const GRUPOS = {
   agua: ["escorrentia", "puntos-bajos"],
   planta: ["planta"],
   volumenes: ["volumenes"],
+  aro: ["suelo-escuela", "aro-escuela"],
 };
 
 /**
  * El estilo de MapLibre: sin mapa base de terceros ni texto dentro del lienzo (ADR-001).
  * `capas` son los datos cargados, `urls` las de las teselas y la cobertura, `colores` los de
- * los tokens y `estado` la capa y la vista.
+ * los tokens y `estado` la capa y la vista. `enEscuela` es el edificio de la escuela, de
+ * edificioDeLaEscuela(); si no se pasa, se calcula.
  */
-export function estilo({ capas, urls, colores, punto, calor, sol, capa, vista }) {
+export function estilo({ capas, urls, colores, punto, calor, sol, capa, vista, enEscuela }) {
+  enEscuela ??= edificioDeLaEscuela(capas.edificios, punto);
   const hay = {
     relieve: !!capas.relieve,
     edificios: !!capas.edificios,
@@ -291,17 +379,33 @@ export function estilo({ capas, urls, colores, punto, calor, sol, capa, vista })
           "circle-radius": ["interpolate", ["linear"], ["sqrt", ["get", "area_m2"]], 8, 3, 30, 5, 150, 9] } },
     );
   }
+  // El edificio de la escuela, en el color de acento (#127): es el que se puede elegir y mirar.
+  const acento = colores.accion ?? colores.texto;
+  const esEscuela = ["==", ["get", "escuela"], true];
   if (hay.edificios) {
-    sources.edificios = { type: "geojson", data: capas.edificios, attribution: escapar(atribucion(capas.edificios.metadatos?.fuentes)) };
-    const color = ["case", ["==", ["get", "altura_supuesta"], true], colores.muroSupuesto, colores.muro];
+    sources.edificios = { type: "geojson", data: marcarEscuela(capas.edificios, enEscuela),
+      attribution: escapar(atribucion(capas.edificios.metadatos?.fuentes)) };
+    const color = ["case", esEscuela, acento, ["==", ["get", "altura_supuesta"], true], colores.muroSupuesto, colores.muro];
     layers.push(
       { id: "planta", type: "fill", source: "edificios", layout: ver(v.planta),
-        paint: { "fill-color": color, "fill-opacity": 0.9, "fill-outline-color": colores.fondo } },
+        paint: { "fill-color": color, "fill-opacity": 0.9,
+          "fill-outline-color": ["case", esEscuela, colores.texto ?? colores.fondo, colores.fondo] } },
       { id: "volumenes", type: "fill-extrusion", source: "edificios", layout: ver(v.volumenes),
         paint: { "fill-extrusion-color": color, "fill-extrusion-height": ["get", "altura"],
           "fill-extrusion-base": ["get", "base"], "fill-extrusion-opacity": 0.95 } },
     );
   }
+  // Un aro en el suelo alrededor de la escuela, para encontrarla aunque no haya edificio
+  // marcado. La bandera de su punto es un marcador HTML de ./mapa-vista.js, del mismo tamaño en
+  // pantalla a cualquier zum.
+  sources.aroEscuela = { type: "geojson",
+    data: { type: "Feature", properties: {}, geometry: circulo(punto, radioDelAro(punto, capas.edificios, enEscuela)) } };
+  layers.push(
+    { id: "suelo-escuela", type: "fill", source: "aroEscuela", layout: ver(v.aro),
+      paint: { "fill-color": acento, "fill-opacity": 0.16 } },
+    { id: "aro-escuela", type: "line", source: "aroEscuela", layout: { ...ver(v.aro), "line-cap": "round" },
+      paint: { "line-color": acento, "line-width": 3, "line-dasharray": [2, 1.2] } },
+  );
   sources.escuela = { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [punto.lon, punto.lat] } } };
   layers.push({ id: "escuela", type: "circle", source: "escuela",
     paint: { "circle-radius": 7, "circle-color": colores.fondo, "circle-opacity": 0.35,
