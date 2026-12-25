@@ -106,13 +106,13 @@ equipo: un cambio en ella se propone por PR, como cualquier otro. Lo de cada uno
 - En Windows se trabaja en PowerShell 7, no en la Windows PowerShell que trae el sistema: esa
   guarda con `>` en UTF-16, y la higiene lo rechaza. Se instala con
   `winget install --id Microsoft.PowerShell --source winget`.
-- Las reglas de `.claude/settings.json` se escriben para la herramienta Bash de Claude Code. Si en
-  una máquina los comandos pasan por otra herramienta, puede que no se apliquen: lo de "Lo que no
-  se hace" vale igual.
-- **`data/` está en `.gitignore` entero.** Un dato intermedio guardado ahí
-  desaparece del control de versiones sin avisar. Lo que se tiene que versionar va en
-  `recortes/`, donde `.gitignore` sí admite CSV y Parquet. La excepción prevista es
-  `!data/**/.gitkeep`.
+- Cada regla de órdenes de `.claude/settings.json` va en dos formas, `Bash(...)` y
+  `PowerShell(...)`, porque en Windows Claude Code tiene las dos herramientas y la regla de una no
+  vale para la otra. Una denegación nueva se escribe en las dos; todos los `rm` se cubren con
+  `PowerShell(Remove-Item *)`. La higiene falla si falta alguna.
+- **La carpeta `data/` de la raíz está en `.gitignore` entera** (`/data/`), sin excepciones. Un
+  dato intermedio guardado ahí desaparece del control de versiones sin avisar. Lo que se tiene
+  que versionar va en `recortes/`, donde `.gitignore` sí admite CSV y Parquet.
 - **El sitio del MINED (`mined.gob.sv`) no deja descargar a programas**: responde con una
   verificación de Cloudflare a `curl` y al lector web de los agentes. Sus documentos se bajan
   desde un navegador. El Manual de Diseño Mi Nueva Escuela, además, no trae sus anexos: sus

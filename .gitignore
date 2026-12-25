@@ -2,8 +2,9 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-data/
-!data/**/.gitkeep
+# Solo la carpeta data/ de la raíz: sin la barra inicial se ignoraría también el código que
+# viva en una carpeta con ese nombre, como src/data/.
+/data/
 *.csv
 *.parquet
 # Los recortes que el jurado necesita para reproducir el análisis sí se versionan (#21).

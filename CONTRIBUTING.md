@@ -33,9 +33,12 @@ entrega. En Windows, todo en PowerShell 7.
 4. **Escribir `/` y mirar la lista**: tienen que estar `/tomar-orden`, `/relevo` y
    `/revisar-pr`.
 5. **`/permissions`**: tienen que aparecer las denegaciones del proyecto, por ejemplo
-   `Bash(git add -A:*)`.
+   `Bash(git add -A:*)` y su gemela `PowerShell(git add -A *)`. En Windows, Claude Code puede
+   usar cualquiera de las dos herramientas, y una regla de Bash no vale para la otra.
 6. **Pedirle a Claude que ejecute `git clean -n`**: tiene que salir denegado. Si no lo
-   estuviera, esa orden solo lista y no borra nada, pero se avisa en la issue. Y pedirle que
+   estuviera, esa orden solo lista y no borra nada, pero se avisa en la issue. En Windows,
+   pedírselo por las dos herramientas, Bash y PowerShell, y también
+   `Remove-Item -Recurse -WhatIf .\tests` por PowerShell. Y pedirle que
    ejecute la higiene (`py .github/higiene.py`, o `python3`): tiene que correr sin preguntar.
    Si pregunta, la carpeta no está en confianza. `git status` no sirve para esto, porque
    Claude Code lo deja correr siempre.
