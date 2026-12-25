@@ -25,7 +25,8 @@ Y sobre el árbol de trabajo:
 6. que las skills de .agents/skills/ (las que leen Codex, OpenCode y Devin) sean idénticas,
    en las dos direcciones, a las de .claude/skills/ (las que lee Claude Code). Van copiadas
    porque no se admiten enlaces, y una copia que diverge da reglas distintas a cada agente;
-7. que cada denegación de .claude/settings.json, que es la fuente, esté repetida en la red
+7. que cada denegación Bash de .claude/settings.json, que es la fuente, tenga su gemela
+   PowerShell en el mismo deny (los rm se cubren con Remove-Item) y esté repetida en la red
    de las otras tres herramientas: en opencode.json como regla de shell "deny" sin ninguna
    regla de shell que no niegue detrás (gana la última que casa), en .codex/rules/ como
    prefix_rule "forbidden" y en .devin/config.json como Exec(...) en deny. Y cada lectura
@@ -229,6 +230,13 @@ def comprobar_redes(raiz):
         return problemas
     fuente = denegaciones_fuente(ajustes)
     lecturas = lecturas_fuente(ajustes)
+
+    negadas_powershell = set(ajustes.get("permissions", {}).get("deny", []))
+    gemelas = {"PowerShell(Remove-Item *)" if prefijo.split()[0] == "rm"
+               else f"PowerShell({prefijo} *)" for prefijo in fuente}
+    for regla in sorted(gemelas):
+        if regla not in negadas_powershell:
+            problemas.append(f'.claude/settings.json: falta "{regla}" en permissions.deny')
 
     if opencode is not None:
         # OpenCode casa con * cualquier ruta, así que ./**/.env se escribe *.env.

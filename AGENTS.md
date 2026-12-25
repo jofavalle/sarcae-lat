@@ -20,7 +20,8 @@ Claude Code lee `CLAUDE.md` por su cuenta.
    - Devin en la nube no tiene red en el repositorio: le quedan los ganchos y el aviso del CI.
    Las reglas casan prefijos, y la misma orden escrita de otra forma puede pasar: lo de "Lo que
    no se hace" en `CLAUDE.md` rige igual. Una denegación nueva se añade en las cuatro redes a la
-   vez; la higiene falla si falta en alguna.
+   vez, y en `.claude/settings.json` en sus dos formas, `Bash(...)` y `PowerShell(...)`; la
+   higiene falla si falta alguna.
 4. **Los ganchos de `.githooks/`** rechazan el commit en `main`, el push a `main`, el push
    forzado y el borrado de una rama remota. Al empezar, si `git config --get core.hooksPath`
    no imprime `.githooks`, actívalos con `git config core.hooksPath .githooks`. Nunca uses
